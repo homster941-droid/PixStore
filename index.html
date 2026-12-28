@@ -99,14 +99,18 @@ function save(){
 
 function renderBalance(){
   if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
-  document.getElementById("balanceValue").textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
+  const balEl = document.getElementById("balanceValue");
+  if(balEl) balEl.textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
   const headerAv = document.getElementById("headerAvatar");
-  headerAv.textContent = state.avatar;
-  headerAv.classList.toggle("is-vip", state.isVip);
+  if(headerAv){
+    headerAv.textContent = state.avatar;
+    headerAv.classList.toggle("is-vip", state.isVip);
+  }
 }
 
 function toast(message){
   const el=document.getElementById("toast");
+  if(!el) return;
   el.textContent=message;el.style.display="block";
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{el.style.display="none";},2500);
@@ -114,7 +118,7 @@ function toast(message){
 
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
 
@@ -154,8 +158,10 @@ const RARITY_STYLES = [
 function headerBack(){return '<button class="back" data-page="home">← Назад</button>';}
 
 function openPage(key){
-  document.getElementById("home").hidden=true;
-  const page=document.getElementById("page");page.hidden=false;
+  const home = document.getElementById("home");
+  const page = document.getElementById("page");
+  if(home) home.hidden=true;
+  if(page) page.hidden=false;
   document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
   window.scrollTo({top:0,behavior:"instant"});
   switch(key){
@@ -165,15 +171,17 @@ function openPage(key){
     case "shop":shopPage();break;
     case "bonus":bonusPage();break;
     case "rating":ratingPage();break;
-    case "vpn":page.innerHTML=headerBack()+'<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN — Бета-версия</p><div class="panel"><h3>VPN в разработке</h3><p class="muted">Мы готовим этот раздел в рамках бета-теста Pixel Store. Подключение серверов и тарифов появится в ближайших обновлениях.</p><span class="tag">Бета-тест</span></div>';break;
+    case "vpn":if(page) page.innerHTML=headerBack()+'<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN — Бета-версия</p><div class="panel"><h3>VPN в разработке</h3><p class="muted">Мы готовим этот раздел в рамках бета-теста Pixel Store. Подключение серверов и тарифов появится в ближайших обновлениях.</p><span class="tag">Бета-тест</span></div>';break;
     default:tab("home");
   }
 }
 
 function tab(key){
   if(key==="home"){
-    document.getElementById("home").hidden=false;
-    document.getElementById("page").hidden=true;
+    const home = document.getElementById("home");
+    const page = document.getElementById("page");
+    if(home) home.hidden=false;
+    if(page) page.hidden=true;
     document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="home"));
     window.scrollTo({top:0,behavior:"instant"});
   }else openPage(key);
@@ -181,6 +189,7 @@ function tab(key){
 
 function profilePage(){
   const page=document.getElementById("page");
+  if(!page) return;
   if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
 
   page.innerHTML=headerBack()+
@@ -231,7 +240,9 @@ function saveNickname(){
 }
 
 function shopPage(){
-  document.getElementById("page").innerHTML = headerBack() +
+  const page = document.getElementById("page");
+  if(!page) return;
+  page.innerHTML = headerBack() +
     '<h1>🛒 Магазин игры</h1><p class="sub">Покупай VIP-статус, наборы алмазов и эксклюзивные предметы.</p>' +
     '<div class="vip-card">' +
       '<div class="vip-pill">👑 Премиум-доступ</div>' +
@@ -313,6 +324,8 @@ function buyShopItem(id){
 }
 
 function gamesPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
   const previewCase = cases.find(c => c.id === previewCaseId);
   const previewHtml = previewCase
     ? '<div class="panel" style="border-color:rgba(192,132,252,0.55);margin-bottom:16px">' +
@@ -345,7 +358,7 @@ function gamesPage(){
       }).join("")
     : '<div class="empty">Инвентарь пуст. Открой кейс, чтобы выбить предметы!</div>';
 
-  document.getElementById("page").innerHTML = headerBack() +
+  page.innerHTML = headerBack() +
     '<h1>🎮 Игры и кейсы</h1><p class="sub">Испытай удачу в колесе фортуны и собирай редкие дропы.</p>' +
     previewHtml +
     '<div class="grid">' +
@@ -411,6 +424,12 @@ function openCase(caseId){
   const resultBox = document.getElementById("wheelResult");
   const sellBtn = document.getElementById("wheelSellBtn");
   const closeBtn = document.getElementById("wheelCloseBtn");
+
+  if(!modal || !disc || !resultBox || !sellBtn || !closeBtn){
+    gamesPage();
+    toast("Выпало: " + wonItem.name);
+    return;
+  }
 
   document.getElementById("wheelCaseTitle").textContent = c.title;
   document.getElementById("wheelCaseTheme").textContent = c.theme;
@@ -490,11 +509,13 @@ function sellAllItems(){
 }
 
 function bonusPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
   const today = getTodayKey();
   const claimed = state.lastDailyDate === today;
   const dailyReward = state.isVip ? 100 : 50;
 
-  document.getElementById("page").innerHTML = headerBack() +
+  page.innerHTML = headerBack() +
     '<h1>🎁 Бонусы и промокоды</h1><p class="sub">Забирай ежедневную награду и активируй промокоды бета-теста.</p>' +
     '<div class="daily-box">' +
       '<div>' +
@@ -554,13 +575,15 @@ function applyPromo(){
 }
 
 function ratingPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
   const myScore = state.diamonds + state.earned;
   const board = [
     ...LEADERBOARD_BOTS.map(bot => ({ ...bot, isMe: false })),
     { name: state.name, avatar: state.avatar, score: myScore, isVip: state.isVip, isMe: true }
   ].sort((a, b) => b.score - a.score);
 
-  document.getElementById("page").innerHTML = headerBack() +
+  page.innerHTML = headerBack() +
     '<h1>🏆 Рейтинг игроков</h1><p class="sub">Топ участников бета-теста по капиталу и продажам.</p>' +
     '<div class="panel">' +
       board.map((player, idx) =>
@@ -578,8 +601,10 @@ function ratingPage(){
 }
 
 function adminPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
   if(!adminUnlocked){
-    document.getElementById("page").innerHTML = headerBack() +
+    page.innerHTML = headerBack() +
       '<h1>🔐 Админ-панель</h1><p class="sub">Введи PIN-код разработчика (подсказка: 2804).</p>' +
       '<div class="panel">' +
         '<div class="field-row">' +
@@ -590,7 +615,7 @@ function adminPage(){
     return;
   }
 
-  document.getElementById("page").innerHTML = headerBack() +
+  page.innerHTML = headerBack() +
     '<h1>⚙️ Админ-панель</h1><p class="sub">Инструменты тестирования Pixel Store.</p>' +
     '<div class="panel">' +
       '<h3>Управление балансом</h3>' +
@@ -607,11 +632,37 @@ function adminPage(){
 }
 
 document.addEventListener("click", event => {
+  if(isSpinning) return;
+
+  if(event.target.closest("#wheelSellBtn")){
+    if(!lastWonItemId) return;
+    if(sellItem(lastWonItemId)){
+      lastWonItemId = null;
+      const modal = document.getElementById("wheelModal");
+      if(modal) modal.hidden = true;
+      const page = document.getElementById("page");
+      if(page && !page.hidden) gamesPage();
+    }
+    return;
+  }
+
+  if(event.target.closest("#wheelCloseBtn")){
+    const modal = document.getElementById("wheelModal");
+    if(modal) modal.hidden = true;
+    return;
+  }
+
   const pageTrigger = event.target.closest("[data-page]");
   if(pageTrigger){
     const target = pageTrigger.dataset.page;
     if(target === "home") tab("home");
     else openPage(target);
+    return;
+  }
+
+  const tabTrigger = event.target.closest("[data-tab]");
+  if(tabTrigger){
+    tab(tabTrigger.dataset.tab);
     return;
   }
 
@@ -650,12 +701,25 @@ document.addEventListener("click", event => {
   const actionBtn = event.target.closest("[data-action]");
   if(actionBtn){
     switch(actionBtn.dataset.action){
-      case "save-nickname": saveNickname(); break;
-      case "buy-vip": buyVip(); break;
-      case "sell-all": sellAllItems(); break;
-      case "close-preview": previewCaseId = null; gamesPage(); break;
-      case "claim-daily": claimDaily(); break;
-      case "apply-promo": applyPromo(); break;
+      case "save-nickname":
+        saveNickname();
+        break;
+      case "buy-vip":
+        buyVip();
+        break;
+      case "close-preview":
+        previewCaseId = null;
+        gamesPage();
+        break;
+      case "sell-all":
+        sellAllItems();
+        break;
+      case "claim-daily":
+        claimDaily();
+        break;
+      case "apply-promo":
+        applyPromo();
+        break;
       case "admin-login": {
         const pin = document.getElementById("adminPinInput")?.value.trim();
         if(pin === ADMIN_CODE){
@@ -676,33 +740,23 @@ document.addEventListener("click", event => {
         state.isVip = !state.isVip;
         save();
         adminPage();
-        toast(state.isVip ? "VIP выдан" : "VIP снят");
+        toast(state.isVip ? "VIP-статус выдан" : "VIP-статус снят");
         break;
       case "admin-reset":
         localStorage.removeItem("pixelStorSave");
         state = { ...defaultState, inventory: [], usedCodes: [], ownedShop: [] };
         save();
         adminPage();
-        toast("Прогресс сброшен");
+        toast("Аккаунт сброшен");
         break;
     }
+    return;
   }
 });
 
-document.getElementById("wheelSellBtn").addEventListener("click", () => {
-  if(isSpinning || !lastWonItemId) return;
-  sellItem(lastWonItemId);
-  lastWonItemId = null;
-  document.getElementById("wheelModal").hidden = true;
-  if(!document.getElementById("page").hidden) gamesPage();
-});
-
-document.getElementById("wheelCloseBtn").addEventListener("click", () => {
-  if(isSpinning) return;
-  lastWonItemId = null;
-  document.getElementById("wheelModal").hidden = true;
-  toast("Предмет оставлен в инвентаре");
-});
-
-renderBalance();
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", renderBalance);
+}else{
+  renderBalance();
+}
 </script>
