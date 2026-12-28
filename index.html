@@ -107,6 +107,7 @@
   .case p, .shop-card p { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
   .case-price { font-weight: 800; color: #e9d5ff; margin-bottom: 10px; font-size: 15px; }
   .case button, .shop-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  .case .preview-btn { background: var(--panel-2); color: #d8b4fe; margin-top: 6px; padding: 8px; font-size: 12px; }
   .shop-btn.owned { background: var(--panel-2); color: var(--muted); }
 
   /* VIP карточка */
@@ -442,7 +443,6 @@ function getTodayKey(){
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 
-/* Сбалансированные кейсы (RTP ~88%) */
 const cases = [
  {id:"tg1",title:"Telegram кейс",theme:"Telegram",icon:"✈️",cost:40,items:[
   ["Обычный подарок","🎁",26,.54],["Звёздный подарок","⭐",52,.28],["Редкий подарок","🌹",105,.14],["Коллекционный трофей","🏆",260,.04]]},
@@ -666,32 +666,28 @@ function gamesPage(){
           '<button data-sell-item="' + escapeHtml(item.id) + '">Продать +' + sellPrice + ' 💎</button>' +
         '</div>';
       }).join("")
-    : '<div class="empty">Инвентарь пуст. Открой кейс, чтобы выбить предметы!</div>';
+    : '<div class="empty">Инвентарь пуст. Открой любой кейс выше!</div>';
 
   page.innerHTML = headerBack() +
-    '<h1>🎮 Игры и кейсы</h1><p class="sub">Испытай удачу в колесе фортуны и собирай редкие дропы.</p>' +
+    '<h1>🎰 Кейсы</h1><p class="sub">Испытай удачу и собери редкую коллекцию.</p>' +
     previewHtml +
     '<div class="grid">' +
       cases.map(c =>
         '<div class="case">' +
+          '<span class="tag" style="align-self:center">' + escapeHtml(c.theme) + '</span>' +
           '<div class="case-art">' + c.icon + '</div>' +
           '<h3>' + escapeHtml(c.title) + '</h3>' +
-          '<p>' + escapeHtml(c.theme) + '</p>' +
           '<div class="case-price">' + c.cost + ' 💎</div>' +
-          '<div style="display:flex;gap:6px">' +
-            '<button style="flex:1" data-open-case="' + escapeHtml(c.id) + '">Открыть</button>' +
-            '<button style="width:38px;background:rgba(48,41,80,0.9);box-shadow:none;border:1px solid var(--line)" data-preview-case="' + escapeHtml(c.id) + '" aria-label="Состав кейса">👁️</button>' +
-          '</div>' +
+          '<button data-open-case="' + escapeHtml(c.id) + '">Открыть</button>' +
+          '<button class="preview-btn" data-preview-case="' + escapeHtml(c.id) + '">Состав кейса</button>' +
         '</div>'
       ).join("") +
     '</div>' +
-    '<div class="panel" style="margin-top:18px">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-        '<h3 style="margin:0">🎒 Инвентарь (' + state.inventory.length + ')</h3>' +
-        (state.inventory.length > 1 ? '<button class="primary" style="padding:7px 11px;font-size:11px" data-action="sell-all">Продать всё</button>' : '') +
-      '</div>' +
-      inventoryHtml +
-    '</div>';
+    '<div class="section-label" style="display:flex;justify-content:space-between;align-items:center">' +
+      '<span>Инвентарь (' + state.inventory.length + ')</span>' +
+      (state.inventory.length ? '<button style="padding:5px 10px;font-size:11px" data-action="sell-all">Продать всё</button>' : '') +
+    '</div>' +
+    '<div class="panel">' + inventoryHtml + '</div>';
 }
 
 function openCase(caseId){
@@ -699,7 +695,7 @@ function openCase(caseId){
   const c = cases.find(entry => entry.id === caseId);
   if(!c) return;
   if(state.diamonds < c.cost){
-    toast("Недостаточно алмазов для открытия кейса");
+    toast("Недостаточно алмазов для открытия");
     return;
   }
 
@@ -708,25 +704,24 @@ function openCase(caseId){
 
   const roll = Math.random();
   let acc = 0;
-  let winIndex = c.items.length - 1;
+  let winIdx = 0;
   for(let i = 0; i < c.items.length; i++){
     acc += c.items[i][3];
     if(roll <= acc){
-      winIndex = i;
+      winIdx = i;
       break;
     }
   }
-
-  const won = c.items[winIndex];
-  const wonItem = {
+  const won = c.items[winIdx];
+  const wonObj = {
     id: Date.now() + "_" + Math.random().toString(36).slice(2,7),
     name: won[0],
     icon: won[1],
     value: won[2],
     theme: c.theme
   };
-  state.inventory.unshift(wonItem);
-  lastWonItemId = wonItem.id;
+  state.inventory.unshift(wonObj);
+  lastWonItemId = wonObj.id;
   save();
 
   const modal = document.getElementById("wheelModal");
@@ -735,62 +730,55 @@ function openCase(caseId){
   const sellBtn = document.getElementById("wheelSellBtn");
   const closeBtn = document.getElementById("wheelCloseBtn");
 
-  if(!modal || !disc || !resultBox || !sellBtn || !closeBtn){
-    gamesPage();
-    toast("Выпало: " + wonItem.name);
-    return;
-  }
-
-  document.getElementById("wheelCaseTitle").textContent = c.title;
   document.getElementById("wheelCaseTheme").textContent = c.theme;
+  document.getElementById("wheelCaseTitle").textContent = c.title;
   document.getElementById("wheelHub").textContent = c.icon;
 
-  const angles = [45, 135, 225, 315];
-  disc.innerHTML = c.items.map((item, idx) => {
-    const deg = angles[idx];
-    return '<div class="wheel-sector" style="transform:rotate(' + deg + 'deg) translateY(-78px)">' +
-      '<div class="wheel-sector-icon">' + item[1] + '</div>' +
-      '<div class="wheel-sector-price">' + getSellPrice(item[2]) + ' 💎</div>' +
-    '</div>';
-  }).join("");
+  const coords = [
+    { top:"22px", left:"122px" },
+    { top:"122px", left:"122px" },
+    { top:"122px", left:"38px" },
+    { top:"22px", left:"38px" }
+  ];
+  disc.innerHTML = c.items.map((it, idx) =>
+    '<div class="wheel-sector" style="top:' + coords[idx].top + ';left:' + coords[idx].left + '">' +
+      '<div class="wheel-sector-icon">' + it[1] + '</div>' +
+      '<div class="wheel-sector-price">' + getSellPrice(it[2]) + ' 💎</div>' +
+    '</div>'
+  ).join("");
 
-  resultBox.classList.remove("won");
-  resultBox.innerHTML = '<span class="muted">Крутим колесо фортуны...</span>';
+  isSpinning = true;
   sellBtn.disabled = true;
   closeBtn.disabled = true;
-  modal.hidden = false;
-  isSpinning = true;
+  resultBox.innerHTML = '<span class="muted">Крутим колесо фортуны...</span>';
 
-  const targetSectorCenter = winIndex * 90 + 45;
-  const targetMod = (360 - targetSectorCenter) % 360;
-  const currentMod = ((wheelRotation % 360) + 360) % 360;
-  const delta = (targetMod - currentMod + 360) % 360;
-  const jitter = Math.floor(Math.random() * 36) - 18;
-  wheelRotation += 1800 + delta + jitter;
+  const sectorAngles = [315, 225, 135, 45];
+  const targetAngle = sectorAngles[winIdx];
+  wheelRotation += 1440 + ((targetAngle - (wheelRotation % 360) + 360) % 360);
 
   disc.style.transition = "none";
-  void disc.offsetWidth;
-  disc.style.transition = "transform 3.6s cubic-bezier(0.12, 0.85, 0.22, 1)";
+  disc.offsetHeight;
+  disc.style.transition = "transform 2.6s cubic-bezier(0.15, 0.85, 0.25, 1)";
   disc.style.transform = "rotate(" + wheelRotation + "deg)";
+  modal.hidden = false;
 
   setTimeout(() => {
     isSpinning = false;
-    const sellPrice = getSellPrice(wonItem.value);
-    const rarity = RARITY_STYLES[winIndex] || RARITY_STYLES[0];
-    resultBox.classList.add("won");
-    resultBox.innerHTML =
-      '<span style="font-size:12px;font-weight:800;color:' + rarity.color + '">' + rarity.label + ' дроп!</span>' +
-      '<div class="wheel-result-name">' + escapeHtml(wonItem.icon) + ' ' + escapeHtml(wonItem.name) + '</div>';
-    sellBtn.textContent = "Продать +" + sellPrice + " 💎";
     sellBtn.disabled = false;
     closeBtn.disabled = false;
-    if(!document.getElementById("page").hidden) gamesPage();
-  }, 3650);
+    const sellPrice = getSellPrice(wonObj.value);
+    const rarity = RARITY_STYLES[winIdx] || RARITY_STYLES[0];
+    resultBox.innerHTML =
+      '<span style="font-size:12px;color:' + rarity.color + ';font-weight:700">' + rarity.label + ' дроп!</span>' +
+      '<div class="wheel-result-name">' + wonObj.icon + ' ' + escapeHtml(wonObj.name) + '</div>';
+    sellBtn.textContent = "Продать за " + sellPrice + " 💎";
+    gamesPage();
+  }, 2650);
 }
 
-function sellItem(itemId){
-  const idx = state.inventory.findIndex(entry => entry.id === itemId);
-  if(idx === -1) return false;
+function sellInventoryItem(itemId){
+  const idx = state.inventory.findIndex(item => item.id === itemId);
+  if(idx === -1) return;
   const item = state.inventory[idx];
   const price = getSellPrice(item.value);
   state.inventory.splice(idx, 1);
@@ -798,63 +786,62 @@ function sellItem(itemId){
   state.sold += 1;
   state.earned += price;
   save();
-  toast("Продано: +" + price + " 💎");
-  return true;
+  toast("Продано за +" + price + " 💎");
+  if(!document.getElementById("page").hidden) gamesPage();
 }
 
 function sellAllItems(){
   if(!state.inventory.length) return;
   let total = 0;
-  const count = state.inventory.length;
   state.inventory.forEach(item => {
     total += getSellPrice(item.value);
+    state.sold += 1;
   });
   state.inventory = [];
   state.diamonds += total;
-  state.sold += count;
   state.earned += total;
   save();
   gamesPage();
-  toast("Продано предметов (" + count + "): +" + total + " 💎");
+  toast("Весь инвентарь продан за +" + total + " 💎");
 }
 
 function bonusPage(){
   const page = document.getElementById("page");
   if(!page) return;
-  const today = getTodayKey();
-  const claimed = state.lastDailyDate === today;
+  const claimedToday = state.lastDailyDate === getTodayKey();
   const dailyReward = state.isVip ? 100 : 50;
 
   page.innerHTML = headerBack() +
-    '<h1>🎁 Бонусы и промокоды</h1><p class="sub">Забирай ежедневную награду и активируй промокоды бета-теста.</p>' +
+    '<h1>🎁 Бонусы</h1><p class="sub">Забирай ежедневные награды и активируй промокоды.</p>' +
     '<div class="daily-box">' +
       '<div>' +
-        '<h3>Ежедневный бонус</h3>' +
-        '<p class="muted" style="margin:0">' + (state.isVip ? 'VIP-награда: 100 💎 каждый день' : 'Базовая награда: 50 💎 (с VIP — 100 💎)') + '</p>' +
+        '<h3 style="margin:0 0 4px">Ежедневный бонус</h3>' +
+        '<p class="muted" style="margin:0">Награда: <b>' + dailyReward + ' 💎</b> ' + (state.isVip ? '(VIP x2)' : '') + '</p>' +
       '</div>' +
-      (claimed
-        ? '<button class="shop-btn owned" style="width:auto;padding:12px 14px" disabled>Получено ✓</button>'
-        : '<button class="primary" data-action="claim-daily">Забрать +' + dailyReward + ' 💎</button>') +
+      (claimedToday
+        ? '<button disabled>Получено ✓</button>'
+        : '<button class="primary" data-action="claim-daily">Забрать</button>') +
     '</div>' +
     '<div class="panel">' +
-      '<h3>🎟️ Ввести промокод</h3>' +
-      '<p class="muted">Попробуй коды <b>START50</b>, <b>PIXEL100</b> или <b>BETA2026</b></p>' +
+      '<h3>🎟️ Промокоды</h3>' +
+      '<p class="muted">Введи секретный код, чтобы получить алмазы на баланс.</p>' +
       '<div class="field-row">' +
-        '<input class="field" id="promoInput" maxlength="20" placeholder="Введи промокод">' +
+        '<input class="field" id="promoInput" placeholder="Например: BETA2026" style="text-transform:uppercase">' +
         '<button class="primary" data-action="apply-promo">Активировать</button>' +
       '</div>' +
+      '<p class="muted" style="margin:12px 0 0">Доступные коды беты: <b>START50</b>, <b>PIXEL100</b>, <b>BETA2026</b></p>' +
     '</div>';
 }
 
 function claimDaily(){
   const today = getTodayKey();
   if(state.lastDailyDate === today){
-    toast("Ты уже забрал сегодняшний бонус");
+    toast("Вы уже забрали бонус сегодня");
     return;
   }
   const reward = state.isVip ? 100 : 50;
-  state.lastDailyDate = today;
   state.diamonds += reward;
+  state.lastDailyDate = today;
   save();
   bonusPage();
   toast("Получен ежедневный бонус +" + reward + " 💎");
@@ -865,11 +852,11 @@ function applyPromo(){
   if(!input) return;
   const code = input.value.trim().toUpperCase();
   if(!code){
-    toast("Введи промокод");
+    toast("Введите промокод");
     return;
   }
   if(state.usedCodes.includes(code)){
-    toast("Этот промокод уже использован");
+    toast("Этот промокод уже активирован");
     return;
   }
   const reward = PROMO_CODES[code];
@@ -887,26 +874,30 @@ function applyPromo(){
 function ratingPage(){
   const page = document.getElementById("page");
   if(!page) return;
-  const myScore = state.diamonds + state.earned;
-  const board = [
-    ...LEADERBOARD_BOTS.map(bot => ({ ...bot, isMe: false })),
+  const invValue = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
+  const myScore = state.diamonds + invValue + (state.opened * 15);
+
+  const list = [
+    ...LEADERBOARD_BOTS.map(b => ({ ...b, isMe: false })),
     { name: state.name, avatar: state.avatar, score: myScore, isVip: state.isVip, isMe: true }
   ].sort((a, b) => b.score - a.score);
 
   page.innerHTML = headerBack() +
-    '<h1>🏆 Рейтинг игроков</h1><p class="sub">Топ участников бета-теста по капиталу и продажам.</p>' +
+    '<h1>🏆 Рейтинг игроков</h1><p class="sub">Очки считаются из баланса, стоимости инвентаря и открытых кейсов.</p>' +
     '<div class="panel">' +
-      board.map((player, idx) =>
-        '<div class="leader' + (player.isMe ? ' is-me' : '') + '">' +
-          '<div class="rank">#' + (idx + 1) + '</div>' +
-          '<div style="font-size:24px">' + escapeHtml(player.avatar) + '</div>' +
+      list.map((player, index) => {
+        const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : "#" + (index + 1);
+        return '<div class="leader ' + (player.isMe ? "is-me" : "") + '">' +
+          '<div class="rank">' + medal + '</div>' +
+          '<div style="font-size:22px">' + escapeHtml(player.avatar) + '</div>' +
           '<div class="leader-name">' +
-            '<span>' + escapeHtml(player.name) + (player.isMe ? ' (Вы)' : '') + '</span>' +
+            '<span>' + escapeHtml(player.name) + '</span>' +
             (player.isVip ? '<span class="vip-tag">VIP</span>' : '') +
+            (player.isMe ? '<span class="tag" style="padding:2px 6px;font-size:10px">Вы</span>' : '') +
           '</div>' +
-          '<span class="tag">' + Number(player.score).toLocaleString("ru-RU") + ' 💎</span>' +
-        '</div>'
-      ).join("") +
+          '<strong>' + Number(player.score).toLocaleString("ru-RU") + ' ⭐</strong>' +
+        '</div>';
+      }).join("") +
     '</div>';
 }
 
@@ -915,133 +906,119 @@ function adminPage(){
   if(!page) return;
   if(!adminUnlocked){
     page.innerHTML = headerBack() +
-      '<h1>🔐 Админ-панель</h1><p class="sub">Введи PIN-код разработчика (подсказка: 2804).</p>' +
+      '<h1>⚙️ Админ-панель</h1><p class="sub">Введите PIN-код администратора для доступа.</p>' +
       '<div class="panel">' +
         '<div class="field-row">' +
-          '<input class="field" id="adminPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="PIN-код">' +
+          '<input class="field" id="adminPinInput" type="password" placeholder="PIN-код (2804)">' +
           '<button class="primary" data-action="admin-login">Войти</button>' +
         '</div>' +
       '</div>';
     return;
   }
-
   page.innerHTML = headerBack() +
-    '<h1>⚙️ Админ-панель</h1><p class="sub">Инструменты тестирования Pixel Store.</p>' +
+    '<h1>⚙️ Админ-панель</h1><p class="sub">Управление тестовым балансом и сброс прогресса.</p>' +
     '<div class="panel">' +
-      '<h3>Управление балансом</h3>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
-        '<button class="primary" data-action="admin-add-1000">+1 000 💎</button>' +
-        '<button class="gold-btn" data-action="admin-toggle-vip">' + (state.isVip ? 'Снять VIP' : 'Выдать VIP') + '</button>' +
+      '<h3>Начислить алмазы</h3>' +
+      '<div style="display:flex;gap:8px;margin-top:10px">' +
+        '<button style="flex:1" data-admin-add="100">+100 💎</button>' +
+        '<button style="flex:1" data-admin-add="1000">+1000 💎</button>' +
+        '<button style="flex:1" data-admin-add="5000">+5000 💎</button>' +
       '</div>' +
     '</div>' +
     '<div class="panel">' +
-      '<h3>Сброс прогресса</h3>' +
-      '<p class="muted">Удалит все сохранения бета-версии и вернёт стартовые 250 💎.</p>' +
-      '<button class="danger-btn" style="width:100%" data-action="admin-reset">Сбросить аккаунт</button>' +
+      '<h3>Сброс сохранения</h3>' +
+      '<p class="muted">Удалит весь прогресс, инвентарь и VIP-статус в этом браузере.</p>' +
+      '<button class="danger-btn" style="width:100%" data-action="reset-save">Сбросить прогресс</button>' +
     '</div>';
 }
 
-document.addEventListener("click", event => {
-  if(isSpinning) return;
-
-  if(event.target.closest("#wheelSellBtn")){
-    if(!lastWonItemId) return;
-    if(sellItem(lastWonItemId)){
-      lastWonItemId = null;
-      const modal = document.getElementById("wheelModal");
-      if(modal) modal.hidden = true;
-      const page = document.getElementById("page");
-      if(page && !page.hidden) gamesPage();
-    }
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest("[data-tab]");
+  if(tabBtn){
+    tab(tabBtn.dataset.tab);
     return;
   }
-
-  if(event.target.closest("#wheelCloseBtn")){
-    const modal = document.getElementById("wheelModal");
-    if(modal) modal.hidden = true;
-    return;
-  }
-
-  const pageBtn = event.target.closest("[data-page], [data-tab]");
+  const pageBtn = e.target.closest("[data-page]");
   if(pageBtn){
-    const target = pageBtn.dataset.page || pageBtn.dataset.tab;
-    tab(target);
+    openPage(pageBtn.dataset.page);
     return;
   }
-
-  const avatarBtn = event.target.closest("[data-avatar]");
+  const avatarBtn = e.target.closest("[data-avatar]");
   if(avatarBtn){
     chooseAvatar(avatarBtn.dataset.avatar);
     return;
   }
-
-  const shopBtn = event.target.closest("[data-buy-shop]");
-  if(shopBtn){
-    buyShopItem(shopBtn.dataset.buyShop);
+  const buyShopBtn = e.target.closest("[data-buy-shop]");
+  if(buyShopBtn){
+    buyShopItem(buyShopBtn.dataset.buyShop);
     return;
   }
-
-  const openCaseBtn = event.target.closest("[data-open-case]");
+  const openCaseBtn = e.target.closest("[data-open-case]");
   if(openCaseBtn){
     openCase(openCaseBtn.dataset.openCase);
     return;
   }
-
-  const previewBtn = event.target.closest("[data-preview-case]");
+  const previewBtn = e.target.closest("[data-preview-case]");
   if(previewBtn){
-    const id = previewBtn.dataset.previewCase;
-    previewCaseId = previewCaseId === id ? null : id;
+    previewCaseId = previewBtn.dataset.previewCase;
     gamesPage();
     return;
   }
-
-  const sellBtn = event.target.closest("[data-sell-item]");
+  const sellBtn = e.target.closest("[data-sell-item]");
   if(sellBtn){
-    if(sellItem(sellBtn.dataset.sellItem)) gamesPage();
+    sellInventoryItem(sellBtn.dataset.sellItem);
+    return;
+  }
+  const adminAddBtn = e.target.closest("[data-admin-add]");
+  if(adminAddBtn){
+    const amount = Number(adminAddBtn.dataset.adminAdd) || 0;
+    state.diamonds += amount;
+    save();
+    toast("Начислено +" + amount + " 💎");
     return;
   }
 
-  const actionBtn = event.target.closest("[data-action]");
+  const actionBtn = e.target.closest("[data-action]");
   if(actionBtn){
-    switch(actionBtn.dataset.action){
-      case "save-nickname": saveNickname(); break;
-      case "buy-vip": buyVip(); break;
-      case "close-preview": previewCaseId = null; gamesPage(); break;
-      case "sell-all": sellAllItems(); break;
-      case "claim-daily": claimDaily(); break;
-      case "apply-promo": applyPromo(); break;
-      case "admin-login": {
-        const pin = document.getElementById("adminPinInput");
-        if(pin && pin.value.trim() === ADMIN_CODE){
-          adminUnlocked = true;
-          adminPage();
-          toast("Доступ разрешён");
-        } else {
-          toast("Неверный PIN-код");
-        }
-        break;
-      }
-      case "admin-add-1000":
-        state.diamonds += 1000;
-        save();
-        toast("+1 000 💎 начислено");
-        break;
-      case "admin-toggle-vip":
-        state.isVip = !state.isVip;
-        save();
+    const act = actionBtn.dataset.action;
+    if(act === "save-nickname") saveNickname();
+    else if(act === "buy-vip") buyVip();
+    else if(act === "close-preview"){ previewCaseId = null; gamesPage(); }
+    else if(act === "sell-all") sellAllItems();
+    else if(act === "claim-daily") claimDaily();
+    else if(act === "apply-promo") applyPromo();
+    else if(act === "admin-login"){
+      const pin = document.getElementById("adminPinInput")?.value.trim();
+      if(pin === ADMIN_CODE){
+        adminUnlocked = true;
         adminPage();
-        toast(state.isVip ? "VIP выдан" : "VIP снят");
-        break;
-      case "admin-reset":
-        localStorage.removeItem("pixelStorSave");
-        state = loadState();
-        adminUnlocked = false;
-        save();
-        tab("home");
-        toast("Аккаунт сброшен");
-        break;
+        toast("Доступ разрешён");
+      }else{
+        toast("Неверный PIN-код");
+      }
+    }else if(act === "reset-save"){
+      localStorage.removeItem("pixelStorSave");
+      state = { ...defaultState, inventory:[], usedCodes:[], ownedShop:[] };
+      save();
+      adminPage();
+      toast("Прогресс сброшен");
     }
   }
+});
+
+document.getElementById("wheelSellBtn").addEventListener("click", () => {
+  if(isSpinning) return;
+  if(lastWonItemId){
+    sellInventoryItem(lastWonItemId);
+    lastWonItemId = null;
+  }
+  document.getElementById("wheelModal").hidden = true;
+});
+
+document.getElementById("wheelCloseBtn").addEventListener("click", () => {
+  if(isSpinning) return;
+  document.getElementById("wheelModal").hidden = true;
+  toast("Предмет оставлен в инвентаре");
 });
 
 renderBalance();
