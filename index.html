@@ -6,16 +6,16 @@
 <title>Pixel Store — Кейсы и игры</title>
 <style>
   :root {
-    --bg: #07060f;
-    --panel: rgba(23, 19, 43, 0.82);
-    --panel-solid: #16122b;
-    --panel-2: #221c42;
-    --panel-3: #2e2657;
-    --line: rgba(168, 85, 247, 0.22);
-    --line-bright: rgba(192, 132, 252, 0.45);
+    --bg: #05040a;
+    --panel: rgba(20, 17, 38, 0.72);
+    --panel-solid: #120f24;
+    --panel-2: rgba(34, 28, 66, 0.78);
+    --panel-3: #2d2459;
+    --line: rgba(168, 85, 247, 0.24);
+    --line-bright: rgba(216, 180, 254, 0.45);
     --text: #f8f7ff;
-    --muted: #9b93bd;
-    --accent: #9333ea;
+    --muted: #9890bd;
+    --accent: #8b5cf6;
     --accent-2: #ec4899;
     --cyan: #38bdf8;
     --gold: #fbbf24;
@@ -24,114 +24,139 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 15% 0%, rgba(147, 51, 234, 0.24) 0%, transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.16) 0%, transparent 42%),
-      radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
+      radial-gradient(ellipse 80% 45% at 15% -5%, rgba(139, 92, 246, 0.32) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 45% at 90% 10%, rgba(236, 72, 153, 0.22) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 50% at 50% 105%, rgba(56, 189, 248, 0.16) 0%, transparent 60%);
     background-attachment: fixed;
     color: var(--text);
-    padding: 76px 16px 104px;
+    padding: 78px 16px 108px;
     max-width: 520px;
     margin-inline: auto;
     min-height: 100vh;
   }
   [hidden] { display: none !important; }
 
+  /* Верхняя панель */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0;
     max-width: 520px; margin: 0 auto;
-    height: 64px; padding: 0 16px;
-    background: rgba(7, 6, 15, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    height: 66px; padding: 0 16px;
+    background: rgba(5, 4, 10, 0.75);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     display: flex; align-items: center; justify-content: space-between;
     z-index: 50;
   }
   .brand {
     display: flex; align-items: center; gap: 10px;
-    font-weight: 800; font-size: 17px; letter-spacing: -0.3px; cursor: pointer;
+    font-weight: 800; font-size: 18px; letter-spacing: -0.4px; cursor: pointer;
   }
   .brand-logo {
-    width: 36px; height: 36px; border-radius: 12px;
+    width: 38px; height: 38px; border-radius: 13px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; font-size: 19px;
-    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.45);
+    display: grid; place-items: center; font-size: 20px;
+    box-shadow: 0 4px 18px rgba(139, 92, 246, 0.5), inset 0 1px 1px rgba(255,255,255,0.35);
   }
   .balance-wrap {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(34, 28, 66, 0.9);
+    display: flex; align-items: center; gap: 9px;
+    background: linear-gradient(145deg, rgba(38, 30, 74, 0.92), rgba(22, 17, 46, 0.92));
     border: 1px solid var(--line-bright);
     padding: 6px 8px 6px 14px; border-radius: 99px;
     font-weight: 800; font-size: 14px;
-    cursor: pointer; transition: transform .12s, box-shadow .15s;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    cursor: pointer; transition: transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.1);
   }
+  .balance-wrap:hover { box-shadow: 0 4px 22px rgba(139, 92, 246, 0.35); }
   .balance-wrap:active { transform: scale(0.96); }
   .balance-plus {
-    width: 22px; height: 22px; border-radius: 50%;
+    width: 23px; height: 23px; border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff; font-size: 15px; font-weight: 800;
     display: grid; place-items: center; line-height: 1;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.45);
   }
 
-  h1 { font-size: 24px; margin: 4px 0 4px; letter-spacing: -0.4px; }
+  h1 {
+    font-size: 26px; margin: 4px 0 4px; letter-spacing: -0.5px;
+    background: linear-gradient(180deg, #ffffff 20%, #d8b4fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.2px; }
   h3 { font-size: 15px; margin: 0 0 4px; }
   .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
   .muted { color: var(--muted); font-size: 13px; }
-  .hint { color: var(--muted); font-size: 12px; text-align: center; margin-top: 12px; }
   .section-head {
     display: flex; align-items: center; justify-content: space-between;
     margin: 22px 0 10px;
   }
   .section-label {
     font-size: 12px; font-weight: 800; color: var(--muted);
-    text-transform: uppercase; letter-spacing: .9px; margin: 0;
+    text-transform: uppercase; letter-spacing: 1px; margin: 0;
   }
   .section-link {
-    font-size: 12px; font-weight: 700; color: #d8b4fe;
-    cursor: pointer; background: none; padding: 2px 6px;
+    font-size: 12px; font-weight: 700; color: #e9d5ff;
+    cursor: pointer; background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 4px 10px; border-radius: 99px;
   }
 
   .panel {
     background: var(--panel);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--line);
-    border-radius: 22px; padding: 16px; margin-bottom: 14px;
+    border-radius: 24px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .tag {
     display: inline-block; padding: 4px 10px; border-radius: 8px;
-    background: rgba(168, 85, 247, 0.18); color: #e9d5ff;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(192, 132, 252, 0.22);
+    color: #e9d5ff;
     font-size: 11px; font-weight: 700;
   }
   .vip-tag {
-    background: linear-gradient(135deg, #fbbf24, #d97706);
+    background: linear-gradient(135deg, #fde047, #f59e0b);
     color: #1a1200; font-size: 10px; font-weight: 900;
     padding: 2px 7px; border-radius: 6px; letter-spacing: .4px;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
   }
 
   button {
     font: inherit; cursor: pointer; border: none; border-radius: 14px;
     padding: 11px 16px; font-weight: 700; font-size: 14px;
     background: var(--panel-2); color: var(--text);
-    transition: transform .12s, opacity .15s, background .15s, box-shadow .15s;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform .14s, opacity .15s, background .15s, box-shadow .2s, border-color .2s;
   }
-  button:active { transform: scale(0.97); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button:hover { border-color: var(--line-bright); }
+  button:active { transform: scale(0.96); }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
   .primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
     color: #fff;
-    box-shadow: 0 6px 20px rgba(147, 51, 234, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 22px rgba(139, 92, 246, 0.42);
   }
+  .primary:hover { box-shadow: 0 8px 26px rgba(236, 72, 153, 0.5); }
   .gold-btn {
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    background: linear-gradient(135deg, #fde047, #f59e0b);
     color: #1f1400;
-    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 22px rgba(251, 191, 36, 0.32);
   }
-  .danger-btn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+  .cyan-btn {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.38);
+  }
+  .danger-btn { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
   .back {
     background: var(--panel); border: 1px solid var(--line);
     padding: 8px 14px; font-size: 13px; margin-bottom: 12px; border-radius: 12px;
@@ -139,73 +164,99 @@
 
   .field-row { display: flex; gap: 8px; margin-top: 8px; }
   .field {
-    flex: 1; min-width: 0; background: rgba(10, 8, 22, 0.85);
+    flex: 1; min-width: 0; background: rgba(8, 6, 18, 0.85);
     border: 1px solid var(--line); border-radius: 14px;
     padding: 11px 14px; color: var(--text); font: inherit; outline: none;
+    transition: border-color .2s, box-shadow .2s;
   }
-  .field:focus { border-color: var(--accent); }
+  .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18); }
 
-  .player-hero {
-    background: linear-gradient(145deg, rgba(45, 31, 84, 0.9) 0%, rgba(21, 17, 41, 0.95) 100%);
-    border: 1px solid var(--line-bright);
-    border-radius: 24px; padding: 18px; margin-bottom: 14px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-    position: relative; overflow: hidden;
-  }
-  .player-hero::before {
-    content: ""; position: absolute; top: -40px; right: -40px;
-    width: 130px; height: 130px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.25), transparent 70%);
+  /* Корона над аватаром */
+  .av-crown {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-8deg);
+    font-size: 20px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.75));
     pointer-events: none;
+    z-index: 3;
+    animation: crownFloat 2.6s ease-in-out infinite;
+  }
+  @keyframes crownFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-8deg); }
+    50% { transform: translateX(-50%) translateY(-2px) rotate(-3deg); }
+  }
+
+  /* Профиль-герой на главной */
+  .player-hero {
+    background: linear-gradient(145deg, rgba(44, 30, 86, 0.85) 0%, rgba(17, 13, 35, 0.94) 100%);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--line-bright);
+    border-radius: 26px; padding: 20px 18px 18px; margin-bottom: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
   }
   .player-top {
     display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
   }
   .player-av {
-    width: 56px; height: 56px; border-radius: 18px;
-    background: var(--panel-2); border: 2px solid var(--accent);
-    display: grid; place-items: center; font-size: 30px; flex-shrink: 0;
+    position: relative;
+    width: 58px; height: 58px; border-radius: 19px;
+    background: rgba(15, 12, 32, 0.9); border: 2px solid var(--accent);
+    display: grid; place-items: center; font-size: 31px; flex-shrink: 0;
     cursor: pointer;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
   }
-  .player-av.is-vip { border-color: var(--gold); box-shadow: 0 0 16px rgba(251, 191, 36, 0.4); }
+  .player-av.is-vip {
+    border-color: var(--gold);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+  }
   .player-meta { flex: 1; min-width: 0; }
   .player-name-row {
     display: flex; align-items: center; gap: 6px;
-    font-size: 17px; font-weight: 800; margin-bottom: 4px;
+    font-size: 18px; font-weight: 800; margin-bottom: 4px;
   }
   .player-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vip-timer-mini {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    margin-bottom: 4px;
+  }
   .lvl-bar-wrap { margin-top: 6px; }
   .lvl-labels {
     display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px;
+    font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 5px;
   }
   .lvl-track {
-    height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+    height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
   }
   .lvl-fill {
     height: 100%; border-radius: 99px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    transition: width .3s ease;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--cyan));
+    transition: width .35s ease;
   }
-  .hero-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+  .hero-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
 
   .quick-strip {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px;
   }
   .quick-tile {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 18px; padding: 12px 8px; text-align: center;
-    cursor: pointer; transition: transform .12s, border-color .15s, background .15s;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 20px; padding: 13px 8px; text-align: center;
+    cursor: pointer; transition: transform .14s, border-color .18s, background .18s;
     position: relative;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
   }
   .quick-tile:hover { border-color: var(--line-bright); background: rgba(34, 28, 66, 0.85); }
   .quick-tile:active { transform: scale(0.96); }
   .quick-dot {
-    position: absolute; top: 8px; right: 8px;
+    position: absolute; top: 9px; right: 9px;
     width: 8px; height: 8px; border-radius: 50%;
-    background: var(--green); box-shadow: 0 0 8px var(--green);
+    background: var(--green); box-shadow: 0 0 10px var(--green);
   }
-  .quick-tile-icon { font-size: 22px; margin-bottom: 4px; }
+  .quick-tile-icon { font-size: 23px; margin-bottom: 4px; }
   .quick-tile-label { font-size: 12px; font-weight: 700; }
 
   .h-scroll {
@@ -214,82 +265,126 @@
   }
   .h-scroll::-webkit-scrollbar { display: none; }
   .mini-case {
-    min-width: 142px; background: var(--panel); border: 1px solid var(--line);
-    border-radius: 20px; padding: 14px 12px; text-align: center;
+    min-width: 146px; background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 22px; padding: 14px 12px; text-align: center;
     display: flex; flex-direction: column; justify-content: space-between;
     flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  .mini-case-icon { font-size: 36px; margin: 4px 0 6px; }
+  .mini-case-icon { font-size: 38px; margin: 6px 0 6px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); }
   .mini-case-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
   .mini-case button { padding: 8px 10px; font-size: 12px; width: 100%; }
 
   .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .bento-card {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 22px; padding: 16px; text-align: left;
-    cursor: pointer; transition: transform .12s, border-color .15s;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 24px; padding: 16px; text-align: left;
+    cursor: pointer; transition: transform .14s, border-color .18s, box-shadow .18s;
     display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  .bento-card:hover { border-color: var(--line-bright); }
+  .bento-card:hover { border-color: var(--line-bright); box-shadow: 0 10px 26px rgba(139, 92, 246, 0.16); }
   .bento-card:active { transform: scale(0.97); }
   .bento-icon {
-    width: 42px; height: 42px; border-radius: 14px;
-    background: var(--panel-2); border: 1px solid var(--line);
-    display: grid; place-items: center; font-size: 21px; margin-bottom: 12px;
+    width: 44px; height: 44px; border-radius: 15px;
+    background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(236, 72, 153, 0.14));
+    border: 1px solid var(--line-bright);
+    display: grid; place-items: center; font-size: 22px; margin-bottom: 12px;
   }
   .bento-card h3 { font-size: 15px; margin: 0 0 3px; }
   .bento-card p { font-size: 12px; color: var(--muted); margin: 0; }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .case, .shop-card, .donate-card {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 20px; padding: 14px; text-align: center;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 22px; padding: 15px 13px; text-align: center;
     display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  .case-art { font-size: 42px; margin: 6px 0 8px; }
+  .case-art { font-size: 44px; margin: 8px 0 8px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
   .case p, .shop-card p, .donate-card p { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
   .case-price { font-weight: 800; color: #e9d5ff; margin-bottom: 10px; font-size: 15px; }
   .case button, .shop-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
   .case .preview-btn { background: var(--panel-2); color: #d8b4fe; margin-top: 6px; padding: 8px; font-size: 12px; }
   .shop-btn.owned { background: var(--panel-2); color: var(--muted); }
 
-  .donate-card {
-    border-color: rgba(251, 191, 36, 0.3);
-    background: linear-gradient(180deg, rgba(33, 25, 62, 0.9) 0%, rgba(20, 16, 38, 0.95) 100%);
+  /* Карточки доната */
+  .donate-banner {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(139, 92, 246, 0.25));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 22px; padding: 16px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 10px 28px rgba(14, 165, 233, 0.15);
   }
-  .donate-amount { font-size: 20px; font-weight: 800; color: #fff; margin: 4px 0; }
-  .donate-rub { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
-  .donate-disabled-btn {
-    width: 100%; background: var(--panel-2); color: var(--muted);
-    border: 1px solid rgba(255,255,255,0.08);
+  .donate-card {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: linear-gradient(180deg, rgba(28, 25, 58, 0.88) 0%, rgba(15, 13, 33, 0.95) 100%);
+    position: relative; overflow: hidden;
+  }
+  .donate-card::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 65%);
+    pointer-events: none;
+  }
+  .donate-amount { font-size: 21px; font-weight: 900; color: #fff; margin: 4px 0 6px; }
+  .donate-ask {
+    display: inline-block;
+    font-size: 12px; font-weight: 800; color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 5px 9px; border-radius: 10px;
+    margin-bottom: 12px; line-height: 1.3;
+  }
+  .donate-buy-btn {
+    width: 100%; padding: 10px 8px; font-size: 12px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
   }
 
   .vip-card {
-    background: linear-gradient(160deg, #2b1f47, #1d1533);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    border-radius: 22px; padding: 18px; margin-bottom: 16px;
+    background: linear-gradient(160deg, rgba(48, 33, 82, 0.9), rgba(24, 17, 46, 0.95));
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 24px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.12);
   }
   .vip-pill {
-    display: inline-block; background: rgba(251, 191, 36, 0.15);
-    color: var(--gold); font-size: 12px; font-weight: 700;
+    display: inline-block; background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: var(--gold); font-size: 12px; font-weight: 800;
     padding: 4px 10px; border-radius: 99px; margin-bottom: 8px;
   }
-  .vip-perks { margin: 10px 0 16px; padding-left: 18px; color: #e2d9f3; font-size: 13px; line-height: 1.6; }
+  .vip-status-box {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #fde68a;
+    font-weight: 700;
+  }
+  .vip-perks { margin: 10px 0 16px; padding-left: 18px; color: #e2d9f3; font-size: 13px; line-height: 1.65; }
 
   .avatar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .avatar-choice {
+    position: relative;
     aspect-ratio: 1; font-size: 21px; padding: 0;
     display: grid; place-items: center; border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: 13px;
   }
-  .avatar-choice.selected { border-color: var(--accent); background: #2f2454; }
+  .avatar-choice.selected { border-color: var(--accent); background: #2f2454; box-shadow: 0 0 14px rgba(139, 92, 246, 0.4); }
+  .avatar-choice.selected.has-vip { border-color: var(--gold); box-shadow: 0 0 16px rgba(251, 191, 36, 0.45); }
   .avatar-choice.locked { opacity: 0.42; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .stat {
     background: var(--panel); border: 1px solid var(--line);
-    border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px;
+    border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 4px;
   }
-  .stat strong { font-size: 18px; }
+  .stat strong { font-size: 19px; }
 
   .item {
     display: flex; align-items: center; gap: 12px;
@@ -297,17 +392,17 @@
   }
   .item:last-child { border-bottom: none; }
   .item-art {
-    width: 44px; height: 44px; border-radius: 12px; background: var(--panel-2);
+    width: 44px; height: 44px; border-radius: 13px; background: var(--panel-2);
     border: 1px solid var(--line); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
   }
   .item-info { flex: 1; min-width: 0; }
   .item-info b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item-info small { color: var(--muted); font-size: 12px; }
-  .item button { padding: 8px 11px; font-size: 12px; background: rgba(168, 85, 247, 0.2); color: #e9d5ff; }
+  .item button { padding: 8px 11px; font-size: 12px; background: rgba(139, 92, 246, 0.22); color: #e9d5ff; }
   .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 13px; }
 
   .daily-box {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
     padding: 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .ref-stats {
@@ -316,39 +411,47 @@
   }
   .leader {
     display: flex; align-items: center; gap: 10px;
-    padding: 10px 8px; border-radius: 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 12px 8px 10px; border-radius: 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
   }
-  .leader.is-me { background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(168, 85, 247, 0.4); }
+  .leader.is-me { background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.45); }
   .rank { width: 28px; font-weight: 800; color: var(--muted); }
+  .leader-av {
+    position: relative;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .leader-av .av-crown { top: -11px; font-size: 14px; }
   .leader-name { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
 
+  /* Нижняя навигация */
   .nav-wrap {
     position: fixed; bottom: 12px; left: 12px; right: 12px;
     max-width: 496px; margin: 0 auto; z-index: 50;
   }
   .nav {
-    height: 66px;
-    background: rgba(20, 16, 38, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    height: 68px;
+    background: rgba(16, 13, 32, 0.86);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
     display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 4px;
+    padding: 5px;
   }
   .nav button {
-    background: transparent; border-radius: 18px; padding: 4px 2px;
+    background: transparent; border: none; border-radius: 20px; padding: 4px 2px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     font-size: 10px; color: var(--muted); font-weight: 700; position: relative;
   }
   .nav button span:first-child { font-size: 20px; transition: transform .15s; }
   .nav button.active {
     color: #fff;
-    background: linear-gradient(180deg, rgba(168, 85, 247, 0.28) 0%, rgba(236, 72, 153, 0.14) 100%);
-    box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.35);
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.34) 0%, rgba(236, 72, 153, 0.16) 100%);
+    box-shadow: inset 0 0 0 1px rgba(216, 180, 254, 0.38);
   }
-  .nav button.active span:first-child { transform: scale(1.08); }
+  .nav button.active span:first-child { transform: scale(1.1); }
   .nav-badge {
     position: absolute; top: 5px; right: 16px;
     background: var(--accent-2); color: #fff;
@@ -356,15 +459,16 @@
     padding: 0 4px; border-radius: 99px; display: grid; place-items: center;
   }
 
+  /* Модальное окно колеса */
   .modal {
-    position: fixed; inset: 0; background: rgba(6, 4, 14, 0.88);
-    backdrop-filter: blur(10px); z-index: 100;
+    position: fixed; inset: 0; background: rgba(4, 3, 10, 0.88);
+    backdrop-filter: blur(12px); z-index: 100;
     display: flex; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-card {
     width: 100%; max-width: 380px; background: var(--panel-solid);
     border: 1px solid var(--line-bright); border-radius: 28px; padding: 20px; text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
   }
   .wheel-wrap {
     position: relative; width: 236px; height: 236px; margin: 18px auto;
@@ -382,7 +486,7 @@
       #1d1538 270deg 360deg
     );
     border: 4px solid var(--accent);
-    box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), inset 0 0 18px rgba(0,0,0,0.5);
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.42), inset 0 0 18px rgba(0,0,0,0.5);
     position: relative;
     will-change: transform;
   }
@@ -404,10 +508,10 @@
   .wheel-result-name { font-size: 16px; font-weight: 800; margin-top: 2px; }
 
   #toast {
-    position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
-    background: #2e2359; border: 1px solid var(--accent); color: #fff;
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+    background: #271d4d; border: 1px solid var(--line-bright); color: #fff;
     padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700;
-    z-index: 200; display: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    z-index: 200; display: none; white-space: nowrap; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
   }
 </style>
 </head>
@@ -429,12 +533,16 @@
 <main id="home">
   <div class="player-hero">
     <div class="player-top">
-      <div class="player-av" id="heroAvatar" data-tab="profile">👾</div>
+      <div class="player-av" id="heroAvatar" data-tab="profile">
+        <span class="av-crown" id="heroCrown" hidden>👑</span>
+        <span id="heroAvatarEmoji">👾</span>
+      </div>
       <div class="player-meta">
         <div class="player-name-row">
           <span class="player-name-text" id="heroName">Игрок Pixel</span>
           <span class="vip-tag" id="heroVipBadge" hidden>VIP</span>
         </div>
+        <div class="vip-timer-mini" id="heroVipTimer" hidden></div>
         <div class="lvl-bar-wrap">
           <div class="lvl-labels">
             <span id="heroLevelLabel">Уровень 1</span>
@@ -448,7 +556,7 @@
     </div>
     <div class="hero-actions">
       <button class="primary" data-page="games">🎰 Открыть кейсы</button>
-      <button data-page="donate">💳 Донат</button>
+      <button class="cyan-btn" data-page="donate">💎 Донат</button>
     </div>
   </div>
 
@@ -489,14 +597,14 @@
       <div class="bento-icon">🛒</div>
       <div>
         <h3>Магазин</h3>
-        <p>VIP, эмоции и аватары</p>
+        <p>VIP на 7 дней, эмоции и аватары</p>
       </div>
     </div>
     <div class="bento-card" data-page="donate">
-      <div class="bento-icon">💳</div>
+      <div class="bento-icon">💎</div>
       <div>
         <h3>Донат</h3>
-        <p>Покупка алмазов 💎</p>
+        <p>Покупка алмазов у @Donstion</p>
       </div>
     </div>
     <div class="bento-card" data-page="profile">
@@ -533,7 +641,7 @@
     <button class="active" data-tab="home"><span>🏠</span><span>Меню</span></button>
     <button data-tab="games"><span>🎰</span><span>Кейсы</span></button>
     <button data-tab="shop"><span>🛒</span><span>Магазин</span></button>
-    <button data-tab="bonus"><span>🎁</span><span>Бонусы</span></button>
+    <button data-tab="donate"><span>💎</span><span>Донат</span></button>
     <button data-tab="profile">
       <span>👤</span>
       <span>Профиль</span>
@@ -550,9 +658,13 @@ const SHOP_AVATARS = new Array("🥷","🐆","🥵","😶‍🌫️","😈");
 const ALL_AVATARS = BASE_AVATARS.concat(VIP_AVATARS, SHOP_AVATARS);
 
 const PROMO_CODES = { "PIXEL100": 100, "START50": 50, "BETA2026": 150 };
-const VIP_COST = 500;
+const VIP_COST = 350;
+const VIP_DAYS = 7;
+const VIP_DURATION_MS = VIP_DAYS * 24 * 60 * 60 * 1000;
 const REFERRAL_REWARD = 100;
 const STORAGE_KEY = "pixelStorSave";
+const DONATE_SELLER = "@Donstion";
+const DONATE_LINK = "https://t.me";
 
 const SHOP_ITEMS = new Array(
   { id:"avatar_hot", title:"Аватар «Жаркий»", desc:"Открывает эмоцию 🥵 в профиле", icon:"🥵", price:160, type:"unlock_avatar", avatar:"🥵", theme:"Эмоции" },
@@ -567,10 +679,10 @@ const SHOP_ITEMS = new Array(
 );
 
 const DONATE_PACKS = new Array(
-  { id:"don_100", amount:100, priceRub:"99 ₽", icon:"💎", tag:"Старт" },
-  { id:"don_300", amount:300, priceRub:"249 ₽", icon:"💠", tag:"Выгодно" },
-  { id:"don_750", amount:750, priceRub:"549 ₽", icon:"👑", tag:"Популярный" },
-  { id:"don_2000", amount:2000, priceRub:"1 290 ₽", icon:"🔥", tag:"Максимум" }
+  { id:"don_100", amount:100, icon:"💎", tag:"Старт" },
+  { id:"don_300", amount:300, icon:"💠", tag:"Выгодно" },
+  { id:"don_750", amount:750, icon:"👑", tag:"Популярный" },
+  { id:"don_2000", amount:2000, icon:"🔥", tag:"Максимум" }
 );
 
 const LEADERBOARD_BOTS = new Array(
@@ -584,17 +696,32 @@ const LEADERBOARD_BOTS = new Array(
 const defaultState = {
   diamonds:250, avatar:"👾", opened:0, sold:0, earned:0,
   inventory:new Array(), usedCodes:new Array(), ownedShop:new Array(), name:"Игрок Pixel",
-  isVip:false, lastDailyDate:"", refCode:"", invitedCount:0
+  vipUntil:0, lastDailyDate:"", refCode:"", invitedCount:0
 };
 
 let state = loadState();
 let toastTimer = null;
-let adminUnlocked = false;
 let isSpinning = false;
 let lastWonItemId = null;
 let wheelRotation = 0;
 let previewCaseId = null;
-const ADMIN_CODE = "2804";
+let activePage = "home";
+
+function hasActiveVip(){
+  return Number(state.vipUntil) > Date.now();
+}
+
+function formatVipRemaining(){
+  const ms = Number(state.vipUntil) - Date.now();
+  if(ms <= 0) return "";
+  const totalMinutes = Math.ceil(ms / 60000);
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const mins = totalMinutes % 60;
+  if(days > 0) return days + " д. " + hours + " ч.";
+  if(hours > 0) return hours + " ч. " + mins + " мин.";
+  return mins + " мин.";
+}
 
 function generateRefCode(){
   return "PX-" + Math.random().toString(36).substring(2, 8).toUpperCase();
@@ -607,7 +734,7 @@ function isAvatarUnlocked(avatar){
   if(avatar === "😈") return state.ownedShop.includes("avatar_devil");
   if(avatar === "🥷") return state.ownedShop.includes("avatar_ninja");
   if(avatar === "🐆") return state.ownedShop.includes("avatar_leopard");
-  if(state.isVip) return true;
+  if(hasActiveVip()) return true;
   if(avatar === "🐉" && state.ownedShop.includes("avatar_dragon")) return true;
   if(avatar === "⚡" && state.ownedShop.includes("avatar_bolt")) return true;
   return false;
@@ -641,6 +768,11 @@ function loadState(){
       ? saved.refCode.trim().slice(0, 16)
       : generateRefCode();
 
+    let vipUntil = numberOr(saved.vipUntil, 0);
+    if(!vipUntil && saved.isVip){
+      vipUntil = Date.now() + VIP_DURATION_MS;
+    }
+
     return {
       diamonds:numberOr(saved.diamonds,defaultState.diamonds),
       avatar,
@@ -651,7 +783,7 @@ function loadState(){
       usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):new Array(),
       ownedShop:Array.isArray(saved.ownedShop)?saved.ownedShop.filter(id=>typeof id==="string").slice(0,100):new Array(),
       name:typeof saved.name==="string"&&saved.name.trim()?saved.name.trim().slice(0,24):defaultState.name,
-      isVip:Boolean(saved.isVip),
+      vipUntil,
       lastDailyDate:typeof saved.lastDailyDate==="string"?saved.lastDailyDate:"",
       refCode,
       invitedCount:numberOr(saved.invitedCount, 0)
@@ -671,6 +803,14 @@ function save(){
 }
 
 function renderBalance(){
+  const vipActive = hasActiveVip();
+
+  if(state.vipUntil > 0 && !vipActive){
+    state.vipUntil = 0;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+    toast("Срок действия VIP-статуса истёк");
+  }
+
   if(!isAvatarUnlocked(state.avatar)){
     state.avatar = BASE_AVATARS.at(0);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
@@ -680,15 +820,27 @@ function renderBalance(){
   if(balEl) balEl.textContent = Number(state.diamonds).toLocaleString("ru-RU") + " 💎";
 
   const heroAv = document.getElementById("heroAvatar");
+  const heroAvEmoji = document.getElementById("heroAvatarEmoji");
+  const heroCrown = document.getElementById("heroCrown");
   if(heroAv){
-    heroAv.textContent = state.avatar;
-    heroAv.classList.toggle("is-vip", state.isVip);
+    heroAv.classList.toggle("is-vip", vipActive);
   }
+  if(heroAvEmoji) heroAvEmoji.textContent = state.avatar;
+  if(heroCrown) heroCrown.hidden = !vipActive;
+
   const heroName = document.getElementById("heroName");
   if(heroName) heroName.textContent = state.name;
 
   const heroVip = document.getElementById("heroVipBadge");
-  if(heroVip) heroVip.hidden = !state.isVip;
+  if(heroVip) heroVip.hidden = !vipActive;
+
+  const heroVipTimer = document.getElementById("heroVipTimer");
+  if(heroVipTimer){
+    heroVipTimer.hidden = !vipActive;
+    if(vipActive){
+      heroVipTimer.textContent = "👑 VIP активен ещё " + formatVipRemaining();
+    }
+  }
 
   const level = Math.floor(state.opened / 5) + 1;
   const progressInLvl = state.opened % 5;
@@ -717,18 +869,18 @@ function toast(message){
   if(!el) return;
   el.textContent=message;el.style.display="block";
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{el.style.display="none";},2500);
+  toastTimer=setTimeout(()=>{el.style.display="none";},2600);
 }
 
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"
   }[char]));
 }
 
 function getSellPrice(baseValue){
   const val = Number(baseValue) || 0;
-  return state.isVip ? Math.round(val * 1.2) : val;
+  return hasActiveVip() ? Math.round(val * 1.2) : val;
 }
 
 function getTodayKey(){
@@ -781,395 +933,323 @@ function renderHomeStrip(){
 function headerBack(){return '<button class="back" data-page="home">← В меню</button>';}
 
 function openPage(key){
+  activePage = key;
   const home = document.getElementById("home");
   const page = document.getElementById("page");
   if(home) home.hidden=true;
   if(page) page.hidden=false;
   document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
-  window.scrollTo({top:0,behavior:"instant"});
-  switch(key){
-    case "profile":profilePage();break;
-    case "admin":adminPage();break;
-    case "games":gamesPage();break;
-    case "shop":shopPage();break;
-    case "donate":donatePage();break;
-    case "bonus":bonusPage();break;
-    case "rating":ratingPage();break;
-    default:tab("home");
-  }
-}
+  window.scrollTo({top:0,behavior:"smooth"});
 
-function tab(key){
-  if(key==="home"){
-    const home = document.getElementById("home");
-    const page = document.getElementById("page");
-    if(home) home.hidden=false;
-    if(page) page.hidden=true;
-    document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="home"));
-    renderBalance();
-    window.scrollTo({top:0,behavior:"instant"});
-  }else openPage(key);
-}
+  const vipActive = hasActiveVip();
 
-function donatePage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-
-  const packsHtml = DONATE_PACKS.map(pack =>
-    '<div class="donate-card">' +
-      '<div>' +
-        '<span class="tag" style="background:rgba(251,191,36,0.16);color:var(--gold)">' + escapeHtml(pack.tag) + '</span>' +
-        '<div class="case-art">' + pack.icon + '</div>' +
-        '<div class="donate-amount">' + pack.amount.toLocaleString("ru-RU") + ' 💎</div>' +
-        '<div class="donate-rub">' + escapeHtml(pack.priceRub) + '</div>' +
-      '</div>' +
-      '<button class="donate-disabled-btn" data-donate-pack="' + pack.id + '">Недоступно</button>' +
-    '</div>'
-  ).join("");
-
-  page.innerHTML = headerBack() +
-    '<h1>💳 Донат</h1><p class="sub">Пополнение баланса кристаллов за реальные деньги.</p>' +
-    '<div class="panel" style="border-color:rgba(251,191,36,0.4)">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
-        '<span style="font-size:22px">🚧</span>' +
-        '<h3 style="margin:0">Оплата временно недоступна</h3>' +
-      '</div>' +
-      '<p class="muted" style="margin:0">Платёжный шлюз находится на стадии подключения в рамках бета-теста. Сейчас кристаллы можно получить бесплатно в разделе <b>Бонусы</b> или продавая предметы из кейсов.</p>' +
-    '</div>' +
-    '<div class="section-head"><span class="section-label">Пакеты кристаллов</span></div>' +
-    '<div class="grid">' + packsHtml + '</div>';
-}
-
-function profilePage(){
-  const page=document.getElementById("page");
-  if(!page) return;
-  if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS.at(0);
-
-  const avatarsHtml = ALL_AVATARS.map(av => {
-    const unlocked = isAvatarUnlocked(av);
-    const selected = state.avatar === av;
-    return '<button class="avatar-choice ' + (selected ? "selected" : "") + ' ' + (unlocked ? "" : "locked") + '" data-avatar="' + av + '">' + (unlocked ? escapeHtml(av) : "🔒") + '</button>';
-  }).join("");
-
-  const inventoryHtml = state.inventory.length ? state.inventory.map(item => {
-    const sellPrice = getSellPrice(item.value);
-    return '<div class="item">' +
-      '<div class="item-art">' + escapeHtml(item.icon) + '</div>' +
-      '<div class="item-info">' +
-        '<b>' + escapeHtml(item.name) + '</b>' +
-        '<small>' + escapeHtml(item.theme) + ' • Цена: ' + sellPrice + ' 💎</small>' +
-      '</div>' +
-      '<button data-sell="' + escapeHtml(item.id) + '">Продать</button>' +
-    '</div>';
-  }).join("") : '<div class="empty">Инвентарь пуст. Открой кейсы или загляни в магазин!</div>';
-
-  page.innerHTML = headerBack() +
-    '<h1>👤 Профиль</h1><p class="sub">Настрой свой никнейм, аватар и следи за статистикой.</p>' +
-    '<div class="panel">' +
-      '<div style="display:flex;align-items:center;gap:14px">' +
-        '<div style="width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:43px;background:#2b2145;border:2px solid ' + (state.isVip ? "#fbbf24" : "#a855f7") + '">' + escapeHtml(state.avatar) + '</div>' +
-        '<div>' +
-          '<h2 style="font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:7px">' + escapeHtml(state.name) + (state.isVip ? ' <span class="vip-tag">VIP</span>' : '') + '</h2>' +
-          '<span class="tag">' + (state.isVip ? "VIP Бета-тестер" : "Бета-тестер Pixel Store") + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:16px">' +
-        '<label class="muted" for="nicknameInput">Никнейм игрока</label>' +
-        '<div class="field-row">' +
-          '<input class="field" id="nicknameInput" maxlength="24" placeholder="Введи новый ник" value="' + escapeHtml(state.name) + '">' +
-          '<button class="primary" id="saveNameBtn">Сохранить</button>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:16px">' +
-        '<div class="muted" style="margin-bottom:8px">Выбор аватара (🔒 — VIP или Магазин)</div>' +
-        '<div class="avatar-grid">' + avatarsHtml + '</div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="section-head"><span class="section-label">Статистика</span></div>' +
-    '<div class="stats">' +
-      '<div class="stat"><span class="muted">Открыто кейсов</span><strong>' + state.opened + '</strong></div>' +
-      '<div class="stat"><span class="muted">Продано предметов</span><strong>' + state.sold + '</strong></div>' +
-      '<div class="stat"><span class="muted">Заработано 💎</span><strong>' + state.earned.toLocaleString("ru-RU") + '</strong></div>' +
-      '<div class="stat"><span class="muted">Приглашено друзей</span><strong>' + state.invitedCount + '</strong></div>' +
-    '</div>' +
-
-    '<div class="section-head">' +
-      '<span class="section-label">Инвентарь (' + state.inventory.length + ')</span>' +
-      (state.inventory.length ? '<button class="danger-btn" style="padding:6px 10px;font-size:12px" id="sellAllBtn">Продать всё</button>' : '') +
-    '</div>' +
-    '<div class="panel">' + inventoryHtml + '</div>' +
-
-    '<div style="text-align:center;margin-top:20px">' +
-      '<button style="font-size:12px;opacity:0.6" data-page="admin">⚙️ Панель разработчика</button>' +
-    '</div>';
-}
-
-function gamesPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-
-  const previewCase = cases.find(c => c.id === previewCaseId);
-  const previewHtml = previewCase ?
-    '<div class="panel" style="border-color:var(--accent)">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
-        '<h3 style="margin:0">Содержимое: ' + escapeHtml(previewCase.title) + '</h3>' +
-        '<button style="padding:4px 10px;font-size:12px" id="closePreviewBtn">✕</button>' +
-      '</div>' +
-      previewCase.items.map((it, idx) => {
-        const rarity = RARITY_STYLES.at(idx) || RARITY_STYLES.at(0);
-        return '<div class="item">' +
-          '<div class="item-art" style="border-color:' + rarity.color + '">' + it.icon + '</div>' +
-          '<div class="item-info">' +
-            '<b style="color:' + rarity.color + '">' + escapeHtml(it.name) + '</b>' +
-            '<small>' + rarity.label + ' • Шанс: ' + Math.round(it.chance * 100) + '% • ' + getSellPrice(it.val) + ' 💎</small>' +
+  if(key==="games"){
+    let previewHtml = "";
+    if(previewCaseId){
+      const pc = cases.find(x => x.id === previewCaseId);
+      if(pc){
+        previewHtml = '<div class="panel" style="border-color:var(--line-bright)">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+            '<b>Содержимое: ' + escapeHtml(pc.title) + '</b>' +
+            '<button style="padding:4px 10px;font-size:12px" data-close-preview>✕</button>' +
           '</div>' +
+          pc.items.map((it, idx) => {
+            const st = RARITY_STYLES[idx] || RARITY_STYLES[0];
+            return '<div class="item">' +
+              '<div class="item-art">' + it.icon + '</div>' +
+              '<div class="item-info"><b style="color:' + st.color + '">' + escapeHtml(it.name) + '</b>' +
+              '<small>' + st.label + ' • Шанс ' + Math.round(it.chance * 100) + '% • ' + getSellPrice(it.val) + ' 💎</small></div>' +
+            '</div>';
+          }).join("") +
         '</div>';
-      }).join("") +
-    '</div>' : "";
+      }
+    }
 
-  const casesHtml = cases.map(c =>
-    '<div class="case">' +
-      '<div>' +
-        '<span class="tag">' + escapeHtml(c.theme) + '</span>' +
-        '<div class="case-art">' + c.icon + '</div>' +
-        '<h3>' + escapeHtml(c.title) + '</h3>' +
-        '<p>4 редких награды</p>' +
-      '</div>' +
-      '<div>' +
-        '<div class="case-price">' + c.cost + ' 💎</div>' +
-        '<button data-open-case="' + c.id + '">Открыть</button>' +
-        '<button class="preview-btn" data-preview-case="' + c.id + '">Что внутри?</button>' +
-      '</div>' +
-    '</div>'
-  ).join("");
-
-  page.innerHTML = headerBack() +
-    '<h1>🎰 Кейсы</h1><p class="sub">Испытай удачу и выбей легендарный лут.</p>' +
-    previewHtml +
-    '<div class="grid">' + casesHtml + '</div>';
-}
-
-function shopPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-
-  const itemsHtml = SHOP_ITEMS.map(item => {
-    const isOneTime = item.type === "unlock_avatar";
-    const owned = isOneTime && state.ownedShop.includes(item.id);
-    return '<div class="shop-card">' +
-      '<div>' +
-        '<span class="tag">' + escapeHtml(item.theme) + '</span>' +
-        '<div class="case-art">' + item.icon + '</div>' +
-        '<h3>' + escapeHtml(item.title) + '</h3>' +
-        '<p>' + escapeHtml(item.desc) + '</p>' +
-      '</div>' +
-      '<div>' +
-        '<div class="case-price">' + (owned ? "Куплено" : item.price + " 💎") + '</div>' +
-        '<button class="shop-btn ' + (owned ? "owned" : "") + '" data-buy="' + item.id + '" ' + (owned ? "disabled" : "") + '>' +
-          (owned ? "В коллекции" : "Купить") +
-        '</button>' +
-      '</div>' +
-    '</div>';
-  }).join("");
-
-  page.innerHTML = headerBack() +
-    '<h1>🛒 Магазин</h1><p class="sub">VIP-статус, редкие эмоции, аватары и коллекционные предметы.</p>' +
-    '<div class="vip-card">' +
-      '<div class="vip-pill">👑 Премиум-доступ</div>' +
-      '<h2>VIP Статус</h2>' +
-      '<ul class="vip-perks">' +
-        '<li><b>+20% к цене продажи</b> всех предметов</li>' +
-        '<li>Доступ ко всем VIP-аватарам (👑, 🐉, ⚡)</li>' +
-        '<li>Золотая рамка профиля и значок в рейтинге</li>' +
-      '</ul>' +
-      '<button class="' + (state.isVip ? "" : "gold-btn") + '" style="width:100%" id="buyVipBtn" ' + (state.isVip ? "disabled" : "") + '>' +
-        (state.isVip ? "✅ VIP статус активен" : "Купить VIP за " + VIP_COST + " 💎") +
-      '</button>' +
-    '</div>' +
-    '<div class="section-head"><span class="section-label">Эмоции, аватары и предметы</span></div>' +
-    '<div class="grid">' + itemsHtml + '</div>' +
-    '<div class="hint">Нужны кристаллы? Загляни в раздел <b style="color:#d8b4fe;cursor:pointer" data-page="donate">Донат</b> или <b style="color:#d8b4fe;cursor:pointer" data-page="bonus">Бонусы</b>.</div>';
-}
-
-function bonusPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-
-  const claimedToday = state.lastDailyDate === getTodayKey();
-  const dailyReward = state.isVip ? 100 : 50;
-  const refLink = getReferralLink();
-  const totalRefEarned = (state.invitedCount * REFERRAL_REWARD).toLocaleString("ru-RU");
-
-  page.innerHTML = headerBack() +
-    '<h1>🎁 Бонусы</h1><p class="sub">Приглашай друзей, забирай ежедневные награды и вводи промокоды.</p>' +
-
-    '<div class="panel" style="border-color:rgba(52,211,153,0.35)">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' +
-        '<h3 style="margin:
+    page.innerHTML = headerBack() + '<h1>Кейсы</h1><p class="sub">Крути колесо фортуны и собирай редкие дропы</p>' +
+      previewHtml +
+      '<div class="grid">' + cases.map(c =>
+        '<div class="case">' +
+          '<div>' +
+            '<span class="tag">' + escapeHtml(c.theme) + '</span>' +
+            '<div class="case-art">' + c.icon + '</div>' +
+            '<h3>' + escapeHtml(c.title) + '</h3>' +
+            '<p>4 приза в колесе</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="case-price">' + c.cost + ' 💎</div>' +
+            '<button data-open-case
 Используйте код с осторожностью.
-0">🤝 Пригласить друга' +
-'+' + REFERRAL_REWARD + ' 💎 за друга' +
+="' + c.id + '">Открыть' +
+'Дропы' +
 '' +
-'Отправь эту ссылку другу — за каждого приглашённого игрока ты получишь +' + REFERRAL_REWARD + ' 💎.' +
+''
+).join("") + '';
+return;
+}
+if(key==="shop"){
+page.innerHTML = headerBack() + 'МагазинВременный VIP-статус, уникальные эмоции, аватары и сувениры' +
+'' +
+'👑 ПРИВИЛЕГИЯ НА ' + VIP_DAYS + ' ДНЕЙ' +
+'VIP-статус (' + VIP_DAYS + ' дней)' +
+(vipActive
+? '👑 Активен • Осталось: ' + formatVipRemaining() + ''
+: '') +
+'' +
+'Корона 👑 над аватаром в профиле и рейтинге' +
+'+20% к цене продажи всех предметов' +
+'Золотая рамка, значок VIP и эксклюзивные аватары' +
+'Увеличенный ежедневный бонус (+100 💎)' +
 '' +
 '' +
-'Копировать' +
+(vipActive
+? 'Продлить VIP ещё на ' + VIP_DAYS + ' дн. за ' + VIP_COST + ' 💎'
+: 'Купить VIP на ' + VIP_DAYS + ' дн. за ' + VIP_COST + ' 💎') +
+'' +
+'' +
+'' + SHOP_ITEMS.map(item => {
+const owned = item.type === "unlock_avatar" && state.ownedShop.includes(item.id);
+return '' +
+'' +
+'' + escapeHtml(item.theme) + '' +
+'' + item.icon + '' +
+'' + escapeHtml(item.title) + '' +
+'' + escapeHtml(item.desc) + '' +
+'' +
+'' +
+'' + item.price + ' 💎' +
+(owned
+? 'Куплено'
+: 'Купить') +
+'' +
+'';
+}).join("") + '';
+return;
+}
+if(key==="donate"){
+page.innerHTML = headerBack() + 'Покупка алмазов 💎Выберите нужный пакет кристаллов для пополнения баланса' +
+'' +
+'' +
+'💬 Оформление через менеджера' +
+'Актуальные цены уточняйте у ' + DONATE_SELLER + '' +
+'' +
+'Написать' +
+'' +
+'' + DONATE_PACKS.map(pack =>
+'' +
+'' +
+'' + escapeHtml(pack.tag) + '' +
+'' + pack.icon + '' +
+'' + pack.amount.toLocaleString("ru-RU") + ' 💎' +
+'Спрашивайте у ' + DONATE_SELLER + '' +
+'' +
+'Купить • ' + DONATE_SELLER + '' +
+''
+).join("") + '';
+return;
+}
+if(key==="bonus"){
+const claimedToday = state.lastDailyDate === getTodayKey();
+const dailyAmount = vipActive ? 100 : 50;
+page.innerHTML = headerBack() + 'Бонусы и друзьяЕжедневные награды, промокоды и рефералы' +
+'' +
+'' +
+'🎁 Ежедневный бонус' +
+'Награда сегодня: ' + dailyAmount + ' 💎' + (vipActive ? ' (VIP x2)' : '') + '' +
+'' +
+(claimedToday
+? 'Получено'
+: 'Забрать') +
+'' +
+'' +
+'🎟️ Активация промокода' +
+'Попробуй коды: START50, PIXEL100, BETA2026' +
+'' +
+'' +
+'ОК' +
+'' +
+'' +
+'' +
+'🤝 Пригласить друга' +
+'Твой личный код: ' + escapeHtml(state.refCode) + ' (+' + REFERRAL_REWARD + ' 💎 за друга)' +
+'' +
+'' +
+'Копия' +
 '' +
 '' +
 'Приглашено: ' + state.invitedCount + '' +
-'Получено: ' + totalRefEarned + ' 💎' +
-'' +
-'' +
-'<div class="daily-box">' +
-'<div>' +
-'<h3>Ежедневный бонус</h3>' +
-'<p class="muted" style="margin:0">Награда сегодня: <b>+' + dailyReward + ' 💎</b> ' + (state.isVip ? "(VIP x2)" : "") + '</p>' +
-'</div>' +
-'<button class="' + (claimedToday ? "" : "primary") + '" id="dailyBtn" ' + (claimedToday ? "disabled" : "") + '>' +
-(claimedToday ? "Получено" : "Забрать") +
-'</button>' +
-'</div>' +
-'<div class="panel">' +
-'<h3>Активация промокода</h3>' +
-'<p class="muted" style="margin:0 0 8px">Введи код, чтобы получить бонусные кристаллы.</p>' +
-'<div class="field-row">' +
-'<input class="field" id="promoInput" placeholder="Например: BETA2026" maxlength="20">' +
-'<button class="primary" id="promoBtn">Ввести</button>' +
-'</div>' +
-'<div class="hint">Доступные коды бета-теста: START50, PIXEL100, BETA2026</div>' +
-'</div>';
-}
-function ratingPage(){
-const page = document.getElementById("page");
-if(!page) return;
-const myScore = state.diamonds + state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
-const players = LEADERBOARD_BOTS.concat({
-name: state.name, avatar: state.avatar, score: myScore, isVip: state.isVip, isMe: true
-}).sort((a, b) => b.score - a.score);
-const listHtml = players.map((p, idx) =>
-'<div class="leader ' + (p.isMe ? "is-me" : "") + '">' +
-'#' + (idx + 1) + '' +
-'' + escapeHtml(p.avatar) + '' +
-'' +
-'' + escapeHtml(p.name) + '' +
-(p.isVip ? 'VIP' : '') +
-'' +
-'' + p.score.toLocaleString("ru-RU") + ' 💎' +
-''
-).join("");
-page.innerHTML = headerBack() +
-'🏆 РейтингТоп игроков по общей стоимости баланса и инвентаря.' +
-'' + listHtml + '';
-}
-function adminPage(){
-const page = document.getElementById("page");
-if(!page) return;
-if(!adminUnlocked){
-page.innerHTML = headerBack() +
-'⚙️ Доступ ограниченВведите PIN-код разработчика для управления бета-тестом.' +
-'' +
-'' +
-'' +
-'Войти' +
+'Бонус: ' + (state.invitedCount * REFERRAL_REWARD) + ' 💎' +
 '' +
 '';
 return;
 }
-page.innerHTML = headerBack() +
-'⚙️ Панель разработчикаИнструменты тестирования Pixel Store.' +
+if(key==="rating"){
+const myScore = state.earned + state.opened * 15;
+const board = LEADERBOARD_BOTS.concat([{ name:state.name + " (Вы)", avatar:state.avatar, score:myScore, isVip:vipActive, isMe:true }])
+.sort((a,b) => b.score - a.score);
+page.innerHTML = headerBack() + 'Рейтинг игроковТоп коллекционеров по очкам активности' +
 '' +
-'Баланс и прогресс' +
+board.map((u, idx) =>
 '' +
-'+1 000 💎' +
-'' + (state.isVip ? "Снять VIP" : "Выдать VIP") + '' +
-'+1 друг (+100 💎)' +
-'Сбросить сохранение' +
+'#' + (idx + 1) + '' +
+'' + (u.isVip ? '👑' : '') + '' + u.avatar + '' +
+'' + escapeHtml(u.name) + '' + (u.isVip ? 'VIP' : '') + '' +
+'' + u.score.toLocaleString("ru-RU") + ' pts' +
+''
+).join("") +
+'';
+return;
+}
+if(key==="profile"){
+const totalInvValue = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
+page.innerHTML = headerBack() + 'ПрофильНастройки аккаунта, аватары и твой инвентарь' +
+(vipActive
+? '' +
+'👑 VIP-статус активен' +
+'Осталось: ' + formatVipRemaining() + '' +
+''
+: '') +
+'' +
+'Имя игрока' +
+'' +
+'' +
+'Сохранить' +
+'' +
+'Выбор аватара' +
+'' +
+ALL_AVATARS.map(av => {
+const unlocked = isAvatarUnlocked(av);
+const selected = state.avatar === av;
+return '' +
+(selected && vipActive ? '👑' : '') +
+av +
+'';
+}).join("") +
+'' +
+'Закрытые аватары открываются в Магазине или с VIP-статусом.' +
+'' +
+'' +
+'Открыто кейсов' + state.opened + '' +
+'Продано дропов' + state.sold + '' +
+'Заработано 💎' + state.earned.toLocaleString("ru-RU") + '' +
+'Цена инвентаря' + totalInvValue.toLocaleString("ru-RU") + ' 💎' +
+'' +
+'' +
+'' +
+'🎒 Инвентарь (' + state.inventory.length + ')' +
+(state.inventory.length > 0 ? 'Продать всё (' + totalInvValue + ' 💎)' : '') +
+'' +
+(state.inventory.length === 0
+? 'Инвентарь пуст. Открой свой первый кейс!'
+: state.inventory.map(item =>
+'' +
+'' + item.icon + '' +
+'' + escapeHtml(item.name) + '' + escapeHtml(item.theme) + '' +
+'+' + getSellPrice(item.value) + ' 💎' +
+''
+).join("")) +
+'' +
+'' +
+'⚙️ Управление данными' +
+'' +
+'Сбросить прогресс' +
 '' +
 '';
+return;
+}
+}
+function goHome(){
+activePage = "home";
+const home = document.getElementById("home");
+const page = document.getElementById("page");
+if(page) page.hidden = true;
+if(home) home.hidden = false;
+document.querySelectorAll(".nav button").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === "home"));
+renderBalance();
+}
+function pickWeightedIndex(items){
+const r = Math.random();
+let acc = 0;
+for(let i = 0; i < items.length; i++){
+acc += items[i].chance;
+if(r <= acc) return i;
+}
+return 0;
 }
 function openCase(caseId){
 if(isSpinning) return;
-const c = cases.find(item => item.id === caseId);
+const c = cases.find(x => x.id === caseId);
 if(!c) return;
 if(state.diamonds < c.cost){
-toast("Недостаточно кристаллов 💎");
+toast("Недостаточно алмазов! Нужно " + c.cost + " 💎");
 return;
 }
 state.diamonds -= c.cost;
 state.opened += 1;
-const roll = Math.random();
-let acc = 0;
-let winIdx = c.items.length - 1;
-for(let i = 0; i < c.items.length; i++){
-acc += c.items.at(i).chance;
-if(roll <= acc){
-winIdx = i;
-break;
-}
-}
-const wonObj = c.items.at(winIdx);
-const wonItem = {
-id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-name: wonObj.name,
-icon: wonObj.icon,
-value: wonObj.val,
-theme: c.theme
-};
-state.inventory.unshift(wonItem);
-lastWonItemId = wonItem.id;
+isSpinning = true;
+const winIdx = pickWeightedIndex(c.items);
+const won = c.items[winIdx];
+const wonId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+lastWonItemId = wonId;
+state.inventory.unshift({
+id: wonId,
+name: won.name,
+icon: won.icon,
+value: won.val,
+theme: c.title
+});
 save();
 const modal = document.getElementById("wheelModal");
 const disc = document.getElementById("wheelDisc");
-const resultBox = document.getElementById("wheelResult");
+const resBox = document.getElementById("wheelResult");
 const sellBtn = document.getElementById("wheelSellBtn");
 const closeBtn = document.getElementById("wheelCloseBtn");
 document.getElementById("wheelCaseTheme").textContent = c.theme;
 document.getElementById("wheelCaseTitle").textContent = c.title;
 document.getElementById("wheelHub").textContent = c.icon;
-const sectorAngles = new Array(45, 135, 225, 315);
-disc.innerHTML = c.items.map((it, idx) => {
-const angle = sectorAngles.at(idx);
-const rad = (angle - 90) * (Math.PI / 180);
-const x = 114 + Math.cos(rad) * 70 - 35;
-const y = 114 + Math.sin(rad) * 70 - 22;
-return '' +
+const sectorCoords = [
+{ top:"24px", left:"128px" },
+{ top:"132px", left:"128px" },
+{ top:"132px", left:"32px" },
+{ top:"24px", left:"32px" }
+];
+disc.innerHTML = c.items.map((it, i) =>
+'' +
 '' + it.icon + '' +
 '' + getSellPrice(it.val) + ' 💎' +
-'';
-}).join("");
-isSpinning = true;
+''
+).join("");
+resBox.innerHTML = 'Крутим колесо...';
 sellBtn.disabled = true;
 closeBtn.disabled = true;
-resultBox.innerHTML = 'Колесо крутится...';
 modal.hidden = false;
-const currentNorm = ((wheelRotation % 360) + 360) % 360;
+const sectorCenterAngles = [45, 135, 225, 315];
+const targetAngle = (360 - sectorCenterAngles[winIdx]) % 360;
+const currentMod = ((wheelRotation % 360) + 360) % 360;
+const delta = (targetAngle - currentMod + 360) % 360;
+wheelRotation += 1440 + delta;
 disc.style.transition = "none";
-disc.style.transform = "rotate(" + currentNorm + "deg)";
-requestAnimationFrame(() => {
-requestAnimationFrame(() => {
-const targetAngle = (360 - sectorAngles.at(winIdx)) % 360;
-const deltaAngle = ((targetAngle - currentNorm) + 360) % 360;
-wheelRotation = currentNorm + 1800 + deltaAngle;
-disc.style.transition = "transform 3.4s cubic-bezier(0.12, 0.85, 0.22, 1)";
-disc.style.transform = "rotate(" + wheelRotation + "deg)";});
-});
+void disc.offsetWidth;
+disc.style.transition = "transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)";
+disc.style.transform = "rotate(" + wheelRotation + "deg)";
 setTimeout(() => {
 isSpinning = false;
+const style = RARITY_STYLES[winIdx] || RARITY_STYLES [0];
+const sellPrice = getSellPrice(won.val);
+resBox.innerHTML =
+'' + style.label + ' дроп!' +
+'' + won.icon + ' ' + escapeHtml(won.name) + '';
+sellBtn.textContent = "Продать за " + sellPrice + " 💎";
 sellBtn.disabled = false;
 closeBtn.disabled = false;
-const rarity = RARITY_STYLES.at(winIdx) || RARITY_STYLES.at(0);
-const sellPrice = getSellPrice(wonItem.value);
-sellBtn.textContent = "Продать за " + sellPrice + " 💎";
-resultBox.innerHTML =
-'' + rarity.label + ' дроп!' +
-'' + wonItem.icon + ' ' + escapeHtml(wonItem.name) + '';
-}, 3450);
+if(activePage === "profile"){
+openPage("profile");
 }
-function sellItem(itemId){
-const idx = state.inventory.findIndex(i => i.id === itemId);
+}, 3250);
+}
+function sellInventoryItem(itemId){
+const idx = state.inventory.findIndex(x => x.id === itemId);
 if(idx === -1) return false;
-const item = state.inventory.at(idx);
+const item = state.inventory[idx];
 const price = getSellPrice(item.value);
 state.inventory.splice(idx, 1);
 state.diamonds += price;
@@ -1179,206 +1259,217 @@ save();
 toast("Продано: +" + price + " 💎");
 return true;
 }
-document.addEventListener("click", (e) => {
-const target = e.target.closest("button, [data-page], [data-tab]");
-if(!target) return;
-if(target.dataset.tab){
-tab(target.dataset.tab);
-return;
-}
-if(target.dataset.page){
-openPage(target.dataset.page);
-return;
-}
-if(target.dataset.donatePack){
-toast("Покупка алмазов за деньги пока недоступна");
-return;
-}
-if(target.id === "copyRefBtn"){
-const input = document.getElementById("refLinkInput");
-const link = input ? input.value : getReferralLink();
+function contactSeller(packLabel){
+const msg = "Привет! Хочу узнать цену и купить алмазы в Pixel Store (" + packLabel + "). Мой код: " + state.refCode;
 if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(link).then(() => {
-toast("Ссылка скопирована! Отправь её другу");
-}).catch(() => {
-input?.select();
-document.execCommand("copy");
-toast("Ссылка скопирована!");
+navigator.clipboard.writeText(msg).catch(() => {});
+}
+toast("Спрашивайте у " + DONATE_SELLER + " • Текст скопирован");
+window.open(DONATE_LINK, "_blank", "noopener,noreferrer");
+}
+document.getElementById("wheelSellBtn").addEventListener("click", () => {
+if(isSpinning || !lastWonItemId) return;
+sellInventoryItem(lastWonItemId);
+lastWonItemId = null;
+document.getElementById("wheelModal").hidden = true;
+if(activePage === "profile"){
+openPage("profile");
+}
 });
-} else if(input){
-input.select();
-document.execCommand("copy");
-toast("Ссылка скопирована!");
-}
+document.getElementById("wheelCloseBtn").addEventListener("click", () => {
+if(isSpinning) return;
+document.getElementById("wheelModal").hidden = true;
+toast("Предмет сохранён в инвентарь");
+});
+document.addEventListener("click", event => {
+const target = event.target.closest("[data-tab],[data-page],[data-open-case],[data-preview-case],[data-close-preview],[data-buy-shop],[data-buy-vip],[data-donate-pack],[data-contact-seller],[data-claim-daily],[data-apply-promo],[data-copy-ref],[data-save-name],[data-pick-avatar],[data-sell-item],[data-sell-all],[data-reset-save]");
+if(!target) return;
+if(target.dataset.tab !== undefined){
+const tab = target.dataset.tab;
+if(tab === "home") goHome();
+else openPage(tab);
 return;
 }
-if(target.id === "saveNameBtn"){
-const input = document.getElementById("nicknameInput");
-const val = input ? input.value.trim() : "";
-if(!val){ toast("Введи непустой никнейм"); return; }
-state.name = val.slice(0, 24);
+if(target.dataset.page !== undefined){
+const pg = target.dataset.page;
+if(pg === "home") goHome();
+else openPage(pg);
+return;
+}
+if(target.dataset.openCase !== undefined){
+openCase(target.dataset.openCase);
+return;
+}
+if(target.dataset.previewCase !== undefined){
+previewCaseId = previewCaseId === target.dataset.previewCase ? null : target.dataset.previewCase;
+openPage("games");
+return;
+}
+if(target.dataset.closePreview !== undefined){
+previewCaseId = null;
+openPage("games");
+return;
+}
+if(target.dataset.buyVip !== undefined){
+if(state.diamonds < VIP_COST){
+toast("Недостаточно алмазов! Нужно " + VIP_COST + " 💎");
+return;
+}
+state.diamonds -= VIP_COST;
+const baseTime = hasActiveVip() ? Number(state.vipUntil) : Date.now();
+state.vipUntil = baseTime + VIP_DURATION_MS;
 save();
-profilePage();
-toast("Никнейм обновлён!");
+toast("👑 VIP активирован на " + VIP_DAYS + " дней!");
+openPage("shop");
 return;
 }
-if(target.dataset.avatar){
-const av = target.dataset.avatar;
+if(target.dataset.buyShop !== undefined){
+const item = SHOP_ITEMS.find(x => x.id === target.dataset.buyShop);
+if(!item) return;
+if(item.type === "unlock_avatar" && state.ownedShop.includes(item.id)){
+toast("Уже куплено!");
+return;
+}
+if(state.diamonds < item.price){
+toast("Недостаточно алмазов! Нужно " + item.price + " 💎");
+return;
+}
+state.diamonds -= item.price;
+if(item.type === "unlock_avatar"){
+state.ownedShop.push(item.id);
+state.avatar = item.avatar;
+toast("Аватар " + item.avatar + " открыт и установлен!");
+} else if(item.type === "inventory"){
+state.inventory.unshift({
+id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+name: item.title,
+icon: item.icon,
+value: item.value,
+theme: "Магазин"
+});
+toast("Предмет добавлен в инвентарь!");
+}
+save();
+openPage("shop");
+return;
+}
+if(target.dataset.donatePack !== undefined){
+const pack = DONATE_PACKS.find(p => p.id === target.dataset.donatePack);
+const label = pack ? (pack.amount + " 💎") : "алмазы";
+contactSeller(label);
+return;
+}
+if(target.dataset.contactSeller !== undefined){
+contactSeller(target.dataset.contactSeller);
+return;
+}
+if(target.dataset.claimDaily !== undefined){
+const today = getTodayKey();
+if(state.lastDailyDate === today){
+toast("Сегодня бонус уже получен");
+return;
+}
+const reward = hasActiveVip() ? 100 : 50;
+state.lastDailyDate = today;
+state.diamonds += reward;
+save();
+toast("Получен ежедневный бонус: +" + reward + " 💎");
+openPage("bonus");
+return;
+}
+if(target.dataset.applyPromo !== undefined){
+const input = document.getElementById("promoInput");
+const code = (input ? input.value : "").trim().toUpperCase();
+if(!code){
+toast("Введи промокод");
+return;
+}
+if(state.usedCodes.includes(code)){
+toast("Этот промокод уже активирован");
+return;
+}
+if(!Object.prototype.hasOwnProperty.call(PROMO_CODES, code)){
+toast("Неверный промокод");
+return;
+}
+const bonus = PROMO_CODES[code];
+state.usedCodes.push(code);
+state.diamonds += bonus;
+save();
+toast("Промокод активирован: +" + bonus + " 💎");
+openPage("bonus");
+return;
+}
+if(target.dataset.copyRef !== undefined){
+const link = getReferralLink();
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(link).then(() => toast("Ссылка скопирована!")).catch(() => toast("Код: " + state.refCode));
+} else {
+toast("Твой код: " + state.refCode);
+}
+return;
+}
+if(target.dataset.saveName !== undefined){
+const input = document.getElementById("nameInput");
+const newName = (input ? input.value : "").trim().slice(0, 24);
+if(!newName){
+toast("Имя не может быть пустым");
+return;
+}
+state.name = newName;
+save();
+toast("Имя сохранено!");
+openPage("profile");
+return;
+}
+if(target.dataset.pickAvatar !== undefined){
+const av = target.dataset.pickAvatar;
 if(!isAvatarUnlocked(av)){
-toast("Этот аватар доступен в Магазине или с VIP");
+toast("Этот аватар закрыт. Купи его в Магазине!");
 return;
 }
 state.avatar = av;
 save();
-profilePage();
-toast("Аватар изменён!");
+toast("Аватар обновлён!");
+openPage("profile");
 return;
 }
-if(target.dataset.sell){
-if(sellItem(target.dataset.sell)) profilePage();
+if(target.dataset.sellItem !== undefined){
+if(sellInventoryItem(target.dataset.sellItem)){
+openPage("profile");
+}
 return;
 }
-if(target.id === "sellAllBtn"){
-if(!state.inventory.length) return;
-let total = 0;
-state.inventory.forEach(item => { total += getSellPrice(item.value); });
-state.sold += state.inventory.length;
-state.earned += total;
+if(target.dataset.sellAll !== undefined){
+if(state.inventory.length === 0) return;
+const total = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
+const count = state.inventory.length;
+state.inventory = [];
 state.diamonds += total;
-state.inventory = new Array();
+state.sold += count;
+state.earned += total;
 save();
-profilePage();
-toast("Всё продано: +" + total + " 💎");
+toast("Продано " + count + " предм. за " + total + " 💎");
+openPage("profile");
 return;
 }
-if(target.dataset.openCase){
-openCase(target.dataset.openCase);
-return;
-}
-if(target.dataset.previewCase){
-previewCaseId = previewCaseId === target.dataset.previewCase ? null : target.dataset.previewCase;
-gamesPage();
-return;
-}
-if(target.id === "closePreviewBtn"){
-previewCaseId = null;
-gamesPage();
-return;
-}
-if(target.id === "wheelSellBtn" && !isSpinning){
-if(lastWonItemId) sellItem(lastWonItemId);
-lastWonItemId = null;
-document.getElementById("wheelModal").hidden = true;
-return;
-}
-if(target.id === "wheelCloseBtn" && !isSpinning){
-lastWonItemId = null;
-document.getElementById("wheelModal").hidden = true;
-toast("Предмет сохранён в инвентарь");
-return;
-}
-if(target.id === "buyVipBtn"){
-if(state.isVip) return;
-if(state.diamonds < VIP_COST){ toast("Недостаточно кристаллов 💎"); return; }
-state.diamonds -= VIP_COST;
-state.isVip = true;
-save();
-shopPage();
-toast("Поздравляем! VIP статус активирован 👑");
-return;
-}
-if(target.dataset.buy){
-const item = SHOP_ITEMS.find(i => i.id === target.dataset.buy);
-if(!item) return;
-if(state.diamonds < item.price){ toast("Недостаточно кристаллов 💎"); return; }
-state.diamonds -= item.price;
-if(item.type === "unlock_avatar"){
-if(!state.ownedShop.includes(item.id)) state.ownedShop.push(item.id);
-state.avatar = item.avatar;
-toast("Аватар «" + item.title + "» разблокирован и установлен!");
-} else if(item.type === "inventory"){
-state.inventory.unshift({
-id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-name: item.title,
-icon: item.icon,
-value: item.value,
-theme: item.theme
-});
-toast("Куплено: " + item.title);
-}
-save();
-shopPage();
-return;
-}
-if(target.id === "dailyBtn"){
-const today = getTodayKey();
-if(state.lastDailyDate === today) return;
-const reward = state.isVip ? 100 : 50;
-state.lastDailyDate = today;
-state.diamonds += reward;
-save();
-bonusPage();
-toast("Ежедневный бонус: +" + reward + " 💎");
-return;
-}
-if(target.id === "promoBtn"){
-const input = document.getElementById("promoInput");
-const code = input ? input.value.trim().toUpperCase() : "";
-if(!code){ toast("Введи промокод"); return; }
-if(!PROMO_CODES[code]){ toast("Неверный промокод"); return; }
-if(state.usedCodes.includes(code)){ toast("Этот код уже использован"); return; }
-const reward = PROMO_CODES[code];
-state.usedCodes.push(code);
-state.diamonds += reward;
-save();
-bonusPage();
-toast("Промокод активирован: +" + reward + " 💎");
-return;
-}
-if(target.id === "adminUnlockBtn"){
-const pin = document.getElementById("adminPinInput")?.value.trim();
-if(pin === ADMIN_CODE){
-adminUnlocked = true;
-adminPage();
-toast("Доступ разрешён");
-} else {
-toast("Неверный PIN-код");
-}
-return;
-}
-if(target.id === "adminAddDiamonds"){
-state.diamonds += 1000;
-save();
-toast("+1 000 💎 начислено");
-return;
-}
-if(target.id === "adminToggleVip"){
-state.isVip = !state.isVip;
-save();
-adminPage();
-toast(state.isVip ? "VIP выдан" : "VIP снят");
-return;
-}
-if(target.id === "adminAddRef"){
-state.invitedCount += 1;
-state.diamonds += REFERRAL_REWARD;
-save();
-toast("Друг засчитан: +" + REFERRAL_REWARD + " 💎");
-return;
-}
-if(target.id === "adminReset"){
+if(target.dataset.resetSave !== undefined){
 localStorage.removeItem(STORAGE_KEY);
 state = loadState();
 save();
-tab("home");
 toast("Прогресс сброшен");
+goHome();
+return;
 }
 });
-document.addEventListener("keydown", (e) => {
-if(e.key !== "Enter") return;
-if(e.target.id === "nicknameInput") document.getElementById("saveNameBtn")?.click();
-if(e.target.id === "promoInput") document.getElementById("promoBtn")?.click();
-if(e.target.id === "adminPinInput") document.getElementById("adminUnlockBtn")?.click();
-});
+setInterval(() => {
+renderBalance();
+if(activePage === "shop" || activePage === "profile"){
+openPage(activePage);
+}
+}, 30000);
 renderHomeStrip();
 renderBalance();
+
+
+
