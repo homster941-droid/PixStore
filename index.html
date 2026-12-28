@@ -492,6 +492,7 @@
   }
   .wheel-sector {
     position: absolute; text-align: center; width: 70px;
+    transform: translate(-50%, -50%);
   }
   .wheel-sector-icon { font-size: 26px; }
   .wheel-sector-price { font-size: 11px; font-weight: 700; color: #e9d5ff; }
@@ -652,9 +653,9 @@
 
 <script>
 "use strict";
-const BASE_AVATARS = new Array("👾","🤖","👻","🐸","🦊","🐼");
-const VIP_AVATARS = new Array("👑","🐉","⚡");
-const SHOP_AVATARS = new Array("🥷","🐆","🥵","😶‍🌫️","😈");
+const BASE_AVATARS = ["👾","🤖","👻","🐸","🦊","🐼"];
+const VIP_AVATARS = ["👑","🐉","⚡"];
+const SHOP_AVATARS = ["🥷","🐆","🥵","😶‍🌫️","😈"];
 const ALL_AVATARS = BASE_AVATARS.concat(VIP_AVATARS, SHOP_AVATARS);
 
 const PROMO_CODES = { "PIXEL100": 100, "START50": 50, "BETA2026": 150 };
@@ -662,11 +663,94 @@ const VIP_COST = 350;
 const VIP_DAYS = 7;
 const VIP_DURATION_MS = VIP_DAYS * 24 * 60 * 60 * 1000;
 const REFERRAL_REWARD = 100;
+const DAILY_REWARD = 60;
+const CASES_PER_LEVEL = 5;
 const STORAGE_KEY = "pixelStorSave";
 const DONATE_SELLER = "@Donstion";
 const DONATE_LINK = "https://t.me";
 
-const SHOP_ITEMS = new Array(
+const CASES = [
+  {
+    id: "case_starter",
+    title: "Стартовый кейс",
+    theme: "Базовый",
+    icon: "📦",
+    price: 50,
+    items: [
+      { name: "Пиксельный щит", icon: "🛡️", value: 30, weight: 40 },
+      { name: "Лазерный бластер", icon: "🔫", value: 55, weight: 30 },
+      { name: "Неоновый скейт", icon: "🛹", value: 90, weight: 20 },
+      { name: "Золотой джойстик", icon: "🕹️", value: 160, weight: 10 }
+    ]
+  },
+  {
+    id: "case_cyber",
+    title: "Кибер-бокс",
+    theme: "Киберпанк",
+    icon: "💠",
+    price: 120,
+    items: [
+      { name: "Чип памяти", icon: "💾", value: 70, weight: 40 },
+      { name: "Кибер-визор", icon: "🥽", value: 130, weight: 30 },
+      { name: "Плазменный меч", icon: "🗡️", value: 220, weight: 20 },
+      { name: "Нейро-ядро", icon: "🔮", value: 380, weight: 10 }
+    ]
+  },
+  {
+    id: "case_neon",
+    title: "Неоновый драйв",
+    theme: "Стиль",
+    icon: "🎆",
+    price: 200,
+    items: [
+      { name: "Неон-кроссовки", icon: "👟", value: 120, weight: 40 },
+      { name: "Диджей-пульт", icon: "🎧", value: 210, weight: 30 },
+      { name: "Спорткар X1", icon: "🏎️", value: 360, weight: 20 },
+      { name: "Голо-корона", icon: "👑", value: 600, weight: 10 }
+    ]
+  },
+  {
+    id: "case_space",
+    title: "Космо-капсула",
+    theme: "Космос",
+    icon: "🛸",
+    price: 350,
+    items: [
+      { name: "Лунный камень", icon: "🪨", value: 210, weight: 40 },
+      { name: "Скафандр Альфа", icon: "🧑‍🚀", value: 370, weight: 30 },
+      { name: "Звёздный крейсер", icon: "🚀", value: 620, weight: 20 },
+      { name: "Чёрная дыра", icon: "🌌", value: 1050, weight: 10 }
+    ]
+  },
+  {
+    id: "case_dragon",
+    title: "Сокровище Дракона",
+    theme: "Фэнтези",
+    icon: "🐉",
+    price: 550,
+    items: [
+      { name: "Чешуя дракона", icon: "鱗", value: 330, weight: 40 },
+      { name: "Магический посох", icon: "🪄", value: 580, weight: 30 },
+      { name: "Яйцо феникса", icon: "🥚", value: 980, weight: 20 },
+      { name: "Сердце огня", icon: "❤️‍🔥", value: 1650, weight: 10 }
+    ]
+  },
+  {
+    id: "case_vip",
+    title: "Элитный сейф",
+    theme: "Легендарный",
+    icon: "🏆",
+    price: 900,
+    items: [
+      { name: "Платиновый слиток", icon: "🪙", value: 550, weight: 40 },
+      { name: "Квантовый куб", icon: "🧊", value: 950, weight: 30 },
+      { name: "Трон Императора", icon: "🪑", value: 1600, weight: 20 },
+      { name: "Артефакт Pixel", icon: "💎", value: 2800, weight: 10 }
+    ]
+  }
+];
+
+const SHOP_ITEMS = [
   { id:"avatar_hot", title:"Аватар «Жаркий»", desc:"Открывает эмоцию 🥵 в профиле", icon:"🥵", price:160, type:"unlock_avatar", avatar:"🥵", theme:"Эмоции" },
   { id:"avatar_fog", title:"Аватар «В облаках»", desc:"Открывает эмоцию 😶‍🌫️ в профиле", icon:"😶‍🌫️", price:190, type:"unlock_avatar", avatar:"😶‍🌫️", theme:"Эмоции" },
   { id:"avatar_devil", title:"Аватар «Демон»", desc:"Открывает эмоцию 😈 в профиле", icon:"😈", price:210, type:"unlock_avatar", avatar:"😈", theme:"Эмоции" },
@@ -676,26 +760,26 @@ const SHOP_ITEMS = new Array(
   { id:"avatar_bolt", title:"Аватар «Молния»", desc:"Открывает редкий аватар ⚡ в профиле", icon:"⚡", price:180, type:"unlock_avatar", avatar:"⚡", theme:"Аватары" },
   { id:"item_blade", title:"Клинок «Кибер-ночь»", desc:"Коллекционный предмет в инвентарь", icon:"⚔️", price:220, type:"inventory", value:200, theme:"Предметы" },
   { id:"item_crown", title:"Корона Императора", desc:"Редкий сувенир с высокой ценой продажи", icon:"🏆", price:400, type:"inventory", value:380, theme:"Предметы" }
-);
+];
 
-const DONATE_PACKS = new Array(
-  { id:"don_100", amount:100, icon:"💎", tag:"Старт" },
-  { id:"don_300", amount:300, icon:"💠", tag:"Выгодно" },
-  { id:"don_750", amount:750, icon:"👑", tag:"Популярный" },
-  { id:"don_2000", amount:2000, icon:"🔥", tag:"Максимум" }
-);
+const DONATE_PACKS = [
+  { id:"don_100", amount:100, icon:"💎", tag:"Старт", priceText:"99 ₽" },
+  { id:"don_300", amount:300, icon:"💠", tag:"Выгодно", priceText:"249 ₽" },
+  { id:"don_750", amount:750, icon:"👑", tag:"Популярный", priceText:"549 ₽" },
+  { id:"don_2000", amount:2000, icon:"🔥", tag:"Максимум", priceText:"1 290 ₽" }
+];
 
-const LEADERBOARD_BOTS = new Array(
+const LEADERBOARD_BOTS = [
   { name:"CyberWolf", avatar:"🐉", score:2450, isVip:true },
   { name:"NeonStrike", avatar:"⚡", score:1820, isVip:true },
   { name:"ShadowFox", avatar:"🦊", score:1340, isVip:false },
   { name:"GhostPixel", avatar:"👻", score:890, isVip:false },
   { name:"BotMaster", avatar:"🤖", score:540, isVip:false }
-);
+];
 
 const defaultState = {
   diamonds:250, avatar:"👾", opened:0, sold:0, earned:0,
-  inventory:new Array(), usedCodes:new Array(), ownedShop:new Array(), name:"Игрок Pixel",
+  inventory:[], usedCodes:[], ownedShop:[], name:"Игрок Pixel",
   vipUntil:0, lastDailyDate:"", refCode:"", invitedCount:0
 };
 
@@ -706,6 +790,33 @@ let lastWonItemId = null;
 let wheelRotation = 0;
 let previewCaseId = null;
 let activePage = "home";
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+}
+
+function getTodayKey(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function canClaimDaily(){
+  return state.lastDailyDate !== getTodayKey();
+}
 
 function hasActiveVip(){
   return Number(state.vipUntil) > Date.now();
@@ -734,7 +845,7 @@ function isAvatarUnlocked(avatar){
   if(avatar === "😈") return state.ownedShop.includes("avatar_devil");
   if(avatar === "🥷") return state.ownedShop.includes("avatar_ninja");
   if(avatar === "🐆") return state.ownedShop.includes("avatar_leopard");
-  if(hasActiveVip()) return true;
+  if(hasActiveVip() && VIP_AVATARS.includes(avatar)) return true;
   if(avatar === "🐉" && state.ownedShop.includes("avatar_dragon")) return true;
   if(avatar === "⚡" && state.ownedShop.includes("avatar_bolt")) return true;
   return false;
@@ -755,7 +866,7 @@ function loadState(){
         icon:typeof item.icon==="string"?item.icon.slice(0,12):"🎁",
         value:numberOr(item.value),
         theme:typeof item.theme==="string"?item.theme.slice(0,40):"Pixel Store"
-      })):new Array();
+      })):[];
 
     let avatar = defaultState.avatar;
     if(typeof saved.avatar === "string" && ALL_AVATARS.includes(saved.avatar)){
@@ -780,8 +891,8 @@ function loadState(){
       sold:numberOr(saved.sold),
       earned:numberOr(saved.earned),
       inventory,
-      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):new Array(),
-      ownedShop:Array.isArray(saved.ownedShop)?saved.ownedShop.filter(id=>typeof id==="string").slice(0,100):new Array(),
+      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):[],
+      ownedShop:Array.isArray(saved.ownedShop)?saved.ownedShop.filter(id=>typeof id==="string").slice(0,100):[],
       name:typeof saved.name==="string"&&saved.name.trim()?saved.name.trim().slice(0,24):defaultState.name,
       vipUntil,
       lastDailyDate:typeof saved.lastDailyDate==="string"?saved.lastDailyDate:"",
@@ -789,7 +900,7 @@ function loadState(){
       invitedCount:numberOr(saved.invitedCount, 0)
     };
   }catch(error){
-    return {...defaultState,inventory:new Array(),usedCodes:new Array(),ownedShop:new Array(),refCode:generateRefCode()};
+    return {...defaultState,inventory:[],usedCodes:[],ownedShop:[],refCode:generateRefCode()};
   }
 }
 
@@ -812,7 +923,7 @@ function renderBalance(){
   }
 
   if(!isAvatarUnlocked(state.avatar)){
-    state.avatar = BASE_AVATARS.at(0);
+    state.avatar = BASE_AVATARS[0];
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
   }
 
@@ -822,9 +933,7 @@ function renderBalance(){
   const heroAv = document.getElementById("heroAvatar");
   const heroAvEmoji = document.getElementById("heroAvatarEmoji");
   const heroCrown = document.getElementById("heroCrown");
-  if(heroAv){
-    heroAv.classList.toggle("is-vip", vipActive);
-  }
+  if(heroAv) heroAv.classList.toggle("is-vip", vipActive);
   if(heroAvEmoji) heroAvEmoji.textContent = state.avatar;
   if(heroCrown) heroCrown.hidden = !vipActive;
 
@@ -837,26 +946,31 @@ function renderBalance(){
   const heroVipTimer = document.getElementById("heroVipTimer");
   if(heroVipTimer){
     heroVipTimer.hidden = !vipActive;
-    if(vipActive){
-      heroVipTimer.textContent = "👑 VIP активен ещё " + formatVipRemaining();
-    }
+    if(vipActive) heroVipTimer.textContent = "👑 VIP активен ещё " + formatVipRemaining();
   }
 
-  const level = Math.floor(state.opened / 5) + 1;
-  const progressInLvl = state.opened % 5;
+  // Прогресс уровня
+  const level = Math.floor(state.opened / CASES_PER_LEVEL) + 1;
+  const currentProgress = state.opened % CASES_PER_LEVEL;
+  const pct = Math.round((currentProgress / CASES_PER_LEVEL) * 100);
+
   const lvlLabel = document.getElementById("heroLevelLabel");
   const lvlProg = document.getElementById("heroLevelProgress");
   const lvlFill = document.getElementById("heroLevelFill");
   if(lvlLabel) lvlLabel.textContent = "Уровень " + level;
-  if(lvlProg) lvlProg.textContent = progressInLvl + " / 5 кейсов";
-  if(lvlFill) lvlFill.style.width = ((progressInLvl / 5) * 100) + "%";
+  if(lvlProg) lvlProg.textContent = currentProgress + " / " + CASES_PER_LEVEL + " кейсов";
+  if(lvlFill) lvlFill.style.width = pct + "%";
 
+  // Бейджи и счётчики
   const dailyDot = document.getElementById("dailyDot");
-  if(dailyDot) dailyDot.hidden = (state.lastDailyDate === getTodayKey());
+  if(dailyDot) dailyDot.hidden = !canClaimDaily();
 
   const invCount = state.inventory.length;
-  const homeInv = document.getElementById("homeInvCount");
-  if(homeInv) homeInv.textContent = invCount + " предм.";
+  const homeInvCount = document.getElementById("homeInvCount");
+  if(homeInvCount){
+    homeInvCount.textContent = invCount + " " + pluralize(invCount, "предмет", "предмета", "предметов");
+  }
+
   const navBadge = document.getElementById("navInvBadge");
   if(navBadge){
     navBadge.hidden = invCount === 0;
@@ -864,390 +978,311 @@ function renderBalance(){
   }
 }
 
-function toast(message){
-  const el=document.getElementById("toast");
-  if(!el) return;
-  el.textContent=message;el.style.display="block";
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{el.style.display="none";},2600);
+function pluralize(n, one, few, many){
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if(mod100 >= 11 && mod100 <= 19) return many;
+  if(mod10 === 1) return one;
+  if(mod10 >= 2 && mod10 <= 4) return few;
+  return many;
 }
 
-function escapeHtml(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"
-  }[char]));
-}
-
-function getSellPrice(baseValue){
-  const val = Number(baseValue) || 0;
-  return hasActiveVip() ? Math.round(val * 1.2) : val;
-}
-
-function getTodayKey(){
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-
-function getReferralLink(){
-  const baseUrl = window.location.href.split("?").at(0).split("#").at(0);
-  return baseUrl + "?ref=" + encodeURIComponent(state.refCode);
-}
-
-const cases = new Array(
- {id:"tg1",title:"Telegram кейс",theme:"Telegram",icon:"✈️",cost:40,items:new Array(
-  {name:"Обычный подарок",icon:"🎁",val:26,chance:.54},{name:"Звёздный подарок",icon:"⭐",val:52,chance:.28},{name:"Редкий подарок",icon:"🌹",val:105,chance:.14},{name:"Коллекционный трофей",icon:"🏆",val:260,chance:.04})},
- {id:"so1",title:"Оружейный кейс",theme:"Standoff 2",icon:"🔫",cost:60,items:new Array(
-  {name:"Скин «Пиксель»",icon:"🔫",val:38,chance:.54},{name:"Перчатки «Графит»",icon:"🧤",val:75,chance:.28},{name:"Нож «Неон»",icon:"🗡️",val:155,chance:.14},{name:"Керамбит «Плазма»",icon:"💠",val:380,chance:.04})},
- {id:"tg2",title:"Премиум кейс",theme:"Telegram",icon:"👑",cost:100,items:new Array(
-  {name:"Эмодзи-подарок",icon:"💝",val:65,chance:.52},{name:"Премиум бант",icon:"🎀",val:125,chance:.29},{name:"Золотой слиток",icon:"💛",val:260,chance:.15},{name:"Алмазная звезда",icon:"💎",val:620,chance:.04})},
- {id:"so2",title:"Кейс «Аркана»",theme:"Standoff 2",icon:"🔮",cost:140,items:new Array(
-  {name:"Граффити «Тень»",icon:"🎨",val:90,chance:.52},{name:"Эпический скин",icon:"🔫",val:175,chance:.29},{name:"Нож «Фантом»",icon:"🗡️",val:360,chance:.15},{name:"Аркана «Дракон»",icon:"🌟",val:880,chance:.04})},
- {id:"tg3",title:"Космо-кейс",theme:"Telegram",icon:"🚀",cost:180,items:new Array(
-  {name:"Спутник",icon:"🛰️",val:115,chance:.53},{name:"Планета",icon:"🪐",val:225,chance:.29},{name:"Чёрная дыра",icon:"🌀",val:460,chance:.14},{name:"Галактика",icon:"🌌",val:1150,chance:.04})},
- {id:"so3",title:"Кибер-кейс",theme:"Standoff 2",icon:"⚡",cost:220,items:new Array(
-  {name:"Кибер-брелок",icon:"🔌",val:140,chance:.53},{name:"Перчатки «Вольт»",icon:"🧤",val:275,chance:.29},{name:"Клинок «Омега»",icon:"⚔️",val:560,chance:.14},{name:"Мифический сет",icon:"👑",val:1400,chance:.04})}
-);
-
-const RARITY_STYLES = new Array(
-  { label:"Обычный", color:"#60a5fa" },
-  { label:"Редкий", color:"#a855f7" },
-  { label:"Эпический", color:"#f472b6" },
-  { label:"Легендарный", color:"#fbbf24" }
-);
-
-function renderHomeStrip(){
+function renderHomeCases(){
   const strip = document.getElementById("homeCasesStrip");
   if(!strip) return;
-  strip.innerHTML = cases.slice(0, 4).map(c =>
-    '<div class="mini-case">' +
-      '<div>' +
-        '<span class="tag">' + escapeHtml(c.theme) + '</span>' +
-        '<div class="mini-case-icon">' + c.icon + '</div>' +
-        '<div class="mini-case-title">' + escapeHtml(c.title) + '</div>' +
-      '</div>' +
-      '<button class="primary" data-open-case="' + c.id + '">' + c.cost + ' 💎</button>' +
-    '</div>'
-  ).join("");
+  strip.innerHTML = CASES.slice(0, 4).map(c => `
+    <div class="mini-case">
+      <div>
+        <span class="tag">${escapeHtml(c.theme)}</span>
+        <div class="mini-case-icon">${c.icon}</div>
+        <div class="mini-case-title">${escapeHtml(c.title)}</div>
+      </div>
+      <button class="primary" data-open-case="${c.id}">${c.price} 💎</button>
+    </div>
+  `).join("");
 }
 
-function headerBack(){return '<button class="back" data-page="home">← В меню</button>';}
+function navigate(target){
+  if(isSpinning) return;
+  activePage = target;
 
-function openPage(key){
-  activePage = key;
-  const home = document.getElementById("home");
-  const page = document.getElementById("page");
-  if(home) home.hidden=true;
-  if(page) page.hidden=false;
-  document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === target);
+  });
 
-  const vipActive = hasActiveVip();
+  const homeEl = document.getElementById("home");
+  const pageEl = document.getElementById("page");
 
-  if(key==="games"){
-    let previewHtml = "";
-    if(previewCaseId){
-      const pc = cases.find(x => x.id === previewCaseId);
-      if(pc){
-        previewHtml = '<div class="panel" style="border-color:var(--line-bright)">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
-            '<b>Содержимое: ' + escapeHtml(pc.title) + '</b>' +
-            '<button style="padding:4px 10px;font-size:12px" data-close-preview>✕</button>' +
-          '</div>' +
-          pc.items.map((it, idx) => {
-            const st = RARITY_STYLES[idx] || RARITY_STYLES[0];
-            return '<div class="item">' +
-              '<div class="item-art">' + it.icon + '</div>' +
-              '<div class="item-info"><b style="color:' + st.color + '">' + escapeHtml(it.name) + '</b>' +
-              '<small>' + st.label + ' • Шанс ' + Math.round(it.chance * 100) + '% • ' + getSellPrice(it.val) + ' 💎</small></div>' +
-            '</div>';
-          }).join("") +
-        '</div>';
-      }
-    }
+  if(target === "home"){
+    homeEl.hidden = false;
+    pageEl.hidden = true;
+    renderBalance();
+    renderHomeCases();
+    return;
+  }
 
-    page.innerHTML = headerBack() + '<h1>Кейсы</h1><p class="sub">Крути колесо фортуны и собирай редкие дропы</p>' +
-      previewHtml +
-      '<div class="grid">' + cases.map(c =>
-        '<div class="case">' +
-          '<div>' +
-            '<span class="tag">' + escapeHtml(c.theme) + '</span>' +
-            '<div class="case-art">' + c.icon + '</div>' +
-            '<h3>' + escapeHtml(c.title) + '</h3>' +
-            '<p>4 приза в колесе</p>' +
-          '</div>' +
-          '<div>' +
-            '<div class="case-price">' + c.cost + ' 💎</div>' +
-            '<button data-open-case
+  homeEl.hidden = true;
+  pageEl.hidden = false;
+  renderPage(target);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPage(pageName){
+  const pageEl = document.getElementById("page");
+  if(!pageEl) return;
+
+  if(pageName === "games"){
+    const previewCase = CASES.find(c => c.id === previewCaseId);
+    pageEl.innerHTML = `
+      <button class="back" data-tab="home">← На главную</button>
+      <h1>🎰 Кейсы</h1>
+      <p class="sub">Испытай удачу в колесе фортуны. VIP даёт +15% к продаже предметов!</p>
+
+      ${previewCase ? `
+        <div class="panel" style="border-color: var(--line-bright)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3>Содержимое: ${escapeHtml(previewCase.title)}</h3>
+            <button style="padding:4px 
 Используйте код с осторожностью.
-="' + c.id + '">Открыть' +
-'Дропы' +
-'' +
-''
-).join("") + '';
+10px;font-size:12px" data-preview-case="">Закрыть ✕
+
+${previewCase.items.map(it => `
+${it.icon}
+${escapeHtml(it.name)}
+Шанс: \({it.weight}\% • Цена: \){getSellPrice(it.value)} 💎
+`).join("")}  
+` : ""}${CASES.map(c => `
+${escapeHtml(c.theme)}
+${c.icon}
+${escapeHtml(c.title)}
+${c.items.length} приза внутри
+${c.price} 💎
+Открыть
+Что внутри?
+`).join("")}
+`;
 return;
 }
-if(key==="shop"){
-page.innerHTML = headerBack() + 'МагазинВременный VIP-статус, уникальные эмоции, аватары и сувениры' +
-'' +
-'👑 ПРИВИЛЕГИЯ НА ' + VIP_DAYS + ' ДНЕЙ' +
-'VIP-статус (' + VIP_DAYS + ' дней)' +
-(vipActive
-? '👑 Активен • Осталось: ' + formatVipRemaining() + ''
-: '') +
-'' +
-'Корона 👑 над аватаром в профиле и рейтинге' +
-'+20% к цене продажи всех предметов' +
-'Золотая рамка, значок VIP и эксклюзивные аватары' +
-'Увеличенный ежедневный бонус (+100 💎)' +
-'' +
-'' +
-(vipActive
-? 'Продлить VIP ещё на ' + VIP_DAYS + ' дн. за ' + VIP_COST + ' 💎'
-: 'Купить VIP на ' + VIP_DAYS + ' дн. за ' + VIP_COST + ' 💎') +
-'' +
-'' +
-'' + SHOP_ITEMS.map(item => {
+if(pageName === "shop"){
+const vipActive = hasActiveVip();
+pageEl.innerHTML = `
+← На главную
+🛒 Магазин
+Эксклюзивные аватары, эмоции, сувениры и VIP-привилегии
+👑 PIXEL VIP • ${VIP_DAYS} ДНЕЙ
+VIP-статус на неделю
+${vipActive ? <div class="vip-status-box">✨ Статус активен! Осталось: ${formatVipRemaining()}</div> : ""}
+• Золотая корона 👑 над аватаром и в рейтинге
+• Доступ ко всем VIP-аватарам (👑, 🐉, ⚡)
+• +15% к цене продажи любых предметов
+• Увеличенный бонус дня (+100 💎 вместо ${DAILY_REWARD} 💎)
+${vipActive ? Продлить на ${VIP_DAYS} дн. за ${VIP_COST} 💎 : Купить VIP за ${VIP_COST} 💎}
+${SHOP_ITEMS.map(item => {
 const owned = item.type === "unlock_avatar" && state.ownedShop.includes(item.id);
-return '' +
-'' +
-'' + escapeHtml(item.theme) + '' +
-'' + item.icon + '' +
-'' + escapeHtml(item.title) + '' +
-'' + escapeHtml(item.desc) + '' +
-'' +
-'' +
-'' + item.price + ' 💎' +
-(owned
-? 'Куплено'
-: 'Купить') +
-'' +
-'';
-}).join("") + '';
+return `
+${escapeHtml(item.theme)}
+${item.icon}
+${escapeHtml(item.title)}
+${escapeHtml(item.desc)}
+${item.price} 💎
+${owned ? "Куплено ✓" : "Купить"}
+`;
+}).join("")}
+`;
 return;
 }
-if(key==="donate"){
-page.innerHTML = headerBack() + 'Покупка алмазов 💎Выберите нужный пакет кристаллов для пополнения баланса' +
-'' +
-'' +
-'💬 Оформление через менеджера' +
-'Актуальные цены уточняйте у ' + DONATE_SELLER + '' +
-'' +
-'Написать' +
-'' +
-'' + DONATE_PACKS.map(pack =>
-'' +
-'' +
-'' + escapeHtml(pack.tag) + '' +
-'' + pack.icon + '' +
-'' + pack.amount.toLocaleString("ru-RU") + ' 💎' +
-'Спрашивайте у ' + DONATE_SELLER + '' +
-'' +
-'Купить • ' + DONATE_SELLER + '' +
-''
-).join("") + '';
+if(pageName === "donate"){
+pageEl.innerHTML = `
+← На главную
+💎 Донат
+Пополнение алмазов через официального продавца
+ПРОВЕРЕННЫЙ ПРОДАВЕЦ
+Покупка через ${escapeHtml(DONATE_SELLER)}
+Выберите пакет ниже — текст заказа скопируется автоматически
+💠
+${DONATE_PACKS.map(pack => `
+${escapeHtml(pack.tag)}
+${pack.icon}
+${pack.amount.toLocaleString("ru-RU")} 💎
+Стоимость: ${escapeHtml(pack.priceText)}
+Написать ${escapeHtml(DONATE_SELLER)}
+`).join("")}
+🎟️ Активировать промокод
+Есть код от администратора или из розыгрыша? Введите его ниже:
+Активировать
+`;
 return;
 }
-if(key==="bonus"){
-const claimedToday = state.lastDailyDate === getTodayKey();
-const dailyAmount = vipActive ? 100 : 50;
-page.innerHTML = headerBack() + 'Бонусы и друзьяЕжедневные награды, промокоды и рефералы' +
-'' +
-'' +
-'🎁 Ежедневный бонус' +
-'Награда сегодня: ' + dailyAmount + ' 💎' + (vipActive ? ' (VIP x2)' : '') + '' +
-'' +
-(claimedToday
-? 'Получено'
-: 'Забрать') +
-'' +
-'' +
-'🎟️ Активация промокода' +
-'Попробуй коды: START50, PIXEL100, BETA2026' +
-'' +
-'' +
-'ОК' +
-'' +
-'' +
-'' +
-'🤝 Пригласить друга' +
-'Твой личный код: ' + escapeHtml(state.refCode) + ' (+' + REFERRAL_REWARD + ' 💎 за друга)' +
-'' +
-'' +
-'Копия' +
-'' +
-'' +
-'Приглашено: ' + state.invitedCount + '' +
-'Бонус: ' + (state.invitedCount * REFERRAL_REWARD) + ' 💎' +
-'' +
-'';
+if(pageName === "bonus"){
+const claimable = canClaimDaily();
+const dailyAmt = hasActiveVip() ? 100 : DAILY_REWARD;
+pageEl.innerHTML = `
+← На главную
+🎁 Бонусы и друзья
+Забирайте ежедневные алмазы и приглашайте друзей
+Ежедневный подарок
+${claimable
+? Доступно сейчас: <b>+${dailyAmt} 💎</b> ${hasActiveVip() ? "(VIP-бонус)" : ""}
+: "Вы уже забрали бонус сегодня. Приходите завтра!"}
+${claimable ? "Забрать" : "Получено ✓"}
+РЕФЕРАЛЬНАЯ ПРОГРАММА
+Приглашай друзей — получай +${REFERRAL_REWARD} 💎
+Поделитесь своим кодом с другом. За каждого приглашённого игрока начисляется награда.
+Копировать
+Приглашено друзей: ${state.invitedCount}
+Заработано: ${(state.invitedCount * REFERRAL_REWARD).toLocaleString("ru-RU")} 💎
+🎟️ Промокод
+Активируйте бонусный код на алмазы:
+ОК
+`;
 return;
 }
-if(key==="rating"){
-const myScore = state.earned + state.opened * 15;
-const board = LEADERBOARD_BOTS.concat([{ name:state.name + " (Вы)", avatar:state.avatar, score:myScore, isVip:vipActive, isMe:true }])
-.sort((a,b) => b.score - a.score);
-page.innerHTML = headerBack() + 'Рейтинг игроковТоп коллекционеров по очкам активности' +
-'' +
-board.map((u, idx) =>
-'' +
-'#' + (idx + 1) + '' +
-'' + (u.isVip ? '👑' : '') + '' + u.avatar + '' +
-'' + escapeHtml(u.name) + '' + (u.isVip ? 'VIP' : '') + '' +
-'' + u.score.toLocaleString("ru-RU") + ' pts' +
-''
-).join("") +
-'';
+if(pageName === "rating"){
+const vipActive = hasActiveVip();
+const myScore = state.earned + state.opened * 50 + (vipActive ? 300 : 0);
+const list = LEADERBOARD_BOTS.map(b => ({ ...b, isMe: false }))
+.concat([{ name: state.name, avatar: state.avatar, score: myScore, isVip: vipActive, isMe: true }])
+.sort((a, b) => b.score - a.score);
+pageEl.innerHTML = `
+← На главную
+🏆 Рейтинг игроков
+Очки начисляются за открытые кейсы, заработок и VIP-статус
+${list.map((player, idx) => `
+${idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "#" + (idx + 1)}
+${player.isVip ? <span class="av-crown">👑</span> : ""}
+${player.avatar}
+${escapeHtml(player.name)}
+${player.isVip ? <span class="vip-tag">VIP</span> : ""}
+${player.isMe ? <span class="tag" style="padding:2px 6px;font-size:10px">ВЫ</span> : ""}
+${player.score.toLocaleString("ru-RU")} ⭐
+`).join("")}
+`;
 return;
 }
-if(key==="profile"){
-const totalInvValue = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
-page.innerHTML = headerBack() + 'ПрофильНастройки аккаунта, аватары и твой инвентарь' +
-(vipActive
-? '' +
-'👑 VIP-статус активен' +
-'Осталось: ' + formatVipRemaining() + '' +
-''
-: '') +
-'' +
-'Имя игрока' +
-'' +
-'' +
-'Сохранить' +
-'' +
-'Выбор аватара' +
-'' +
-ALL_AVATARS.map(av => {
+if(pageName === "profile"){
+const vipActive = hasActiveVip();
+const totalInvValue = state.inventory.reduce((sum, it) => sum + getSellPrice(it.value), 0);
+pageEl.innerHTML = `
+← На главную
+👤 Профиль
+Настройка персонажа, статистика и ваш инвентарь
+Имя игрока
+Сохранить
+Выбор аватара
+${ALL_AVATARS.map(av => {
 const unlocked = isAvatarUnlocked(av);
 const selected = state.avatar === av;
-return '' +
-(selected && vipActive ? '👑' : '') +
-av +
-'';
-}).join("") +
-'' +
-'Закрытые аватары открываются в Магазине или с VIP-статусом.' +
-'' +
-'' +
-'Открыто кейсов' + state.opened + '' +
-'Продано дропов' + state.sold + '' +
-'Заработано 💎' + state.earned.toLocaleString("ru-RU") + '' +
-'Цена инвентаря' + totalInvValue.toLocaleString("ru-RU") + ' 💎' +
-'' +
-'' +
-'' +
-'🎒 Инвентарь (' + state.inventory.length + ')' +
-(state.inventory.length > 0 ? 'Продать всё (' + totalInvValue + ' 💎)' : '') +
-'' +
-(state.inventory.length === 0
-? 'Инвентарь пуст. Открой свой первый кейс!'
-: state.inventory.map(item =>
-'' +
-'' + item.icon + '' +
-'' + escapeHtml(item.name) + '' + escapeHtml(item.theme) + '' +
-'+' + getSellPrice(item.value) + ' 💎' +
-''
-).join("")) +
-'' +
-'' +
-'⚙️ Управление данными' +
-'' +
-'Сбросить прогресс' +
-'' +
-'';
-return;
+return `
+${av}
+`;
+}).join("")}
+Закрытые аватары можно открыть в Магазине или с VIP-статусом.
+Открыто кейсов${state.opened}
+Продано предметов${state.sold}
+Заработано${state.earned.toLocaleString("ru-RU")} 💎
+Статус${vipActive ? "👑 VIP" : "Обычный"}
+🎒 Инвентарь (${state.inventory.length})
+${state.inventory.length > 0 ? <button class="gold-btn" style="padding:7px 12px;font-size:12px" id="sellAllBtn">Продать всё (${totalInvValue} 💎)</button> : ""}
+${state.inventory.length === 0
+? <div class="empty">Инвентарь пуст. Откройте пару кейсов!</div>
+: state.inventory.map(item => {
+const sellPrice = getSellPrice(item.value);
+return `
+${item.icon}
+${escapeHtml(item.name)}
+escapeHtml(item.theme) • Продажа: {sellPrice} 💎
+Продать
+`;
+}).join("")}
+Сбросить прогресс
+`;}
 }
+function getSellPrice(baseValue){
+return hasActiveVip() ? Math.round(baseValue * 1.15) : baseValue;
 }
-function goHome(){
-activePage = "home";
-const home = document.getElementById("home");
-const page = document.getElementById("page");
-if(page) page.hidden = true;
-if(home) home.hidden = false;
-document.querySelectorAll(".nav button").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === "home"));
-renderBalance();
-}
-function pickWeightedIndex(items){
-const r = Math.random();
-let acc = 0;
+function pickWeightedItem(items){
+const totalWeight = items.reduce((sum, it) => sum + it.weight, 0);
+let r = Math.random() * totalWeight;
 for(let i = 0; i < items.length; i++){
-acc += items[i].chance;
-if(r <= acc) return i;
+r -= items[i].weight;
+if(r <= 0) return i;
 }
 return 0;
 }
 function openCase(caseId){
 if(isSpinning) return;
-const c = cases.find(x => x.id === caseId);
-if(!c) return;
-if(state.diamonds < c.cost){
-toast("Недостаточно алмазов! Нужно " + c.cost + " 💎");
+const caseData = CASES.find(c => c.id === caseId);
+if(!caseData) return;
+if(state.diamonds < caseData.price){
+toast("Недостаточно алмазов! Пополните баланс 💎");
 return;
 }
-state.diamonds -= c.cost;
+state.diamonds -= caseData.price;
 state.opened += 1;
-isSpinning = true;
-const winIdx = pickWeightedIndex(c.items);
-const won = c.items[winIdx];
-const wonId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-lastWonItemId = wonId;
-state.inventory.unshift({
-id: wonId,
-name: won.name,
-icon: won.icon,
-value: won.val,
-theme: c.title
-});
+const wonIndex = pickWeightedItem(caseData.items);
+const wonItem = caseData.items[wonIndex];
+const itemInstance = {
+id: "itm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+name: wonItem.name,
+icon: wonItem.icon,
+value: wonItem.value,
+theme: caseData.title
+};
+state.inventory.unshift(itemInstance);
+lastWonItemId = itemInstance.id;
 save();
+showWheelModal(caseData, wonIndex, itemInstance);
+}
+function showWheelModal(caseData, wonIndex, itemInstance){
 const modal = document.getElementById("wheelModal");
-const disc = document.getElementById("wheelDisc");
-const resBox = document.getElementById("wheelResult");
+const themeEl = document.getElementById("wheelCaseTheme");
+const titleEl = document.getElementById("wheelCaseTitle");
+const discEl = document.getElementById("wheelDisc");
+const hubEl = document.getElementById("wheelHub");
+const resEl = document.getElementById("wheelResult");
 const sellBtn = document.getElementById("wheelSellBtn");
 const closeBtn = document.getElementById("wheelCloseBtn");
-document.getElementById("wheelCaseTheme").textContent = c.theme;
-document.getElementById("wheelCaseTitle").textContent = c.title;
-document.getElementById("wheelHub").textContent = c.icon;
-const sectorCoords = [
-{ top:"24px", left:"128px" },
-{ top:"132px", left:"128px" },
-{ top:"132px", left:"32px" },
-{ top:"24px", left:"32px" }
-];
-disc.innerHTML = c.items.map((it, i) =>
-'' +
-'' + it.icon + '' +
-'' + getSellPrice(it.val) + ' 💎' +
-''
-).join("");
-resBox.innerHTML = 'Крутим колесо...';
+isSpinning = true;
+themeEl.textContent = caseData.theme;
+titleEl.textContent = caseData.title;
+hubEl.textContent = caseData.icon;
+resEl.innerHTML = <span class="muted">Крутим колесо удачи...</span>;
 sellBtn.disabled = true;
 closeBtn.disabled = true;
-modal.hidden = false;
-const sectorCenterAngles = [45, 135, 225, 315];
-const targetAngle = (360 - sectorCenterAngles[winIdx]) % 360;
-const currentMod = ((wheelRotation % 360) + 360) % 360;
-const delta = (targetAngle - currentMod + 360) % 360;
-wheelRotation += 1440 + delta;
-disc.style.transition = "none";
-void disc.offsetWidth;
-disc.style.transition = "transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)";
-disc.style.transform = "rotate(" + wheelRotation + "deg)";
+// Размещаем 4 сектора по кругу (45°, 135°, 225°, 315°)
+const radius = 74;
+const center = 114;
+discEl.innerHTML = caseData.items.map((it, idx) => {
+const angleDeg = idx * 90 + 45;
+const rad = (angleDeg - 90) * (Math.PI / 180);
+const x = center + radius * Math.cos(rad);
+const y = center + radius * Math.sin(rad);
+return `
+${it.icon}
+${getSellPrice(it.value)} 💎
+`;
+}).join("");
+// Сброс анимации перед стартом
+discEl.style.transition = "none";
+const currentMod = wheelRotation % 360;
+discEl.style.transform = rotate(\({currentMod}deg); void discEl.offsetWidth; // принудительный reflow  // Целевой угол так, чтобы центр сектора wonIndex (wonIndex*90 + 45) оказался наверху (0°) const targetSectorAngle = wonIndex * 90 + 45; const desiredMod = (360 - targetSectorAngle) % 360; const delta = ((desiredMod - currentMod) + 360) % 360; wheelRotation = currentMod + 360 * 5 + delta;  modal.hidden = false; discEl.style.transition = "transform 3.4s cubic-bezier(0.14, 0.85, 0.22, 1)"; discEl.style.transform = rotate(\){wheelRotation}deg);
 setTimeout(() => {
 isSpinning = false;
-const style = RARITY_STYLES[winIdx] || RARITY_STYLES [0];
-const sellPrice = getSellPrice(won.val);
-resBox.innerHTML =
-'' + style.label + ' дроп!' +
-'' + won.icon + ' ' + escapeHtml(won.name) + '';
-sellBtn.textContent = "Продать за " + sellPrice + " 💎";
+const sellPrice = getSellPrice(itemInstance.value);
+resEl.innerHTML = `
+Ваш выигрыш:
+${itemInstance.icon} escapeHtml(itemInstance.name) ({sellPrice} 💎)
+; sellBtn.textContent = Продать за ${sellPrice} 💎`;
 sellBtn.disabled = false;
-closeBtn.disabled = false;
-if(activePage === "profile"){
-openPage("profile");
+closeBtn.disabled = false;}, 3450);
 }
-}, 3250);
+function closeWheelModal(){
+if(isSpinning) return;
+document.getElementById("wheelModal").hidden = true;
+if(activePage !== "home") renderPage(activePage);
 }
 function sellInventoryItem(itemId){
-const idx = state.inventory.findIndex(x => x.id === itemId);
+const idx = state.inventory.findIndex(it => it.id === itemId);
 if(idx === -1) return false;
 const item = state.inventory[idx];
 const price = getSellPrice(item.value);
@@ -1256,220 +1291,222 @@ state.diamonds += price;
 state.sold += 1;
 state.earned += price;
 save();
-toast("Продано: +" + price + " 💎");
+toast(Продано: +${price} 💎);
 return true;
 }
-function contactSeller(packLabel){
-const msg = "Привет! Хочу узнать цену и купить алмазы в Pixel Store (" + packLabel + "). Мой код: " + state.refCode;
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(msg).catch(() => {});
-}
-toast("Спрашивайте у " + DONATE_SELLER + " • Текст скопирован");
-window.open(DONATE_LINK, "_blank", "noopener,noreferrer");
-}
-document.getElementById("wheelSellBtn").addEventListener("click", () => {
-if(isSpinning || !lastWonItemId) return;
-sellInventoryItem(lastWonItemId);
-lastWonItemId = null;
-document.getElementById("wheelModal").hidden = true;
-if(activePage === "profile"){
-openPage("profile");
-}
-});
-document.getElementById("wheelCloseBtn").addEventListener("click", () => {
-if(isSpinning) return;
-document.getElementById("wheelModal").hidden = true;
-toast("Предмет сохранён в инвентарь");
-});
-document.addEventListener("click", event => {
-const target = event.target.closest("[data-tab],[data-page],[data-open-case],[data-preview-case],[data-close-preview],[data-buy-shop],[data-buy-vip],[data-donate-pack],[data-contact-seller],[data-claim-daily],[data-apply-promo],[data-copy-ref],[data-save-name],[data-pick-avatar],[data-sell-item],[data-sell-all],[data-reset-save]");
-if(!target) return;
-if(target.dataset.tab !== undefined){
-const tab = target.dataset.tab;
-if(tab === "home") goHome();
-else openPage(tab);
-return;
-}
-if(target.dataset.page !== undefined){
-const pg = target.dataset.page;
-if(pg === "home") goHome();
-else openPage(pg);
-return;
-}
-if(target.dataset.openCase !== undefined){
-openCase(target.dataset.openCase);
-return;
-}
-if(target.dataset.previewCase !== undefined){
-previewCaseId = previewCaseId === target.dataset.previewCase ? null : target.dataset.previewCase;
-openPage("games");
-return;
-}
-if(target.dataset.closePreview !== undefined){
-previewCaseId = null;
-openPage("games");
-return;
-}
-if(target.dataset.buyVip !== undefined){
-if(state.diamonds < VIP_COST){
-toast("Недостаточно алмазов! Нужно " + VIP_COST + " 💎");
-return;
-}
-state.diamonds -= VIP_COST;
-const baseTime = hasActiveVip() ? Number(state.vipUntil) : Date.now();
-state.vipUntil = baseTime + VIP_DURATION_MS;
-save();
-toast("👑 VIP активирован на " + VIP_DAYS + " дней!");
-openPage("shop");
-return;
-}
-if(target.dataset.buyShop !== undefined){
-const item = SHOP_ITEMS.find(x => x.id === target.dataset.buyShop);
+function buyShopItem(itemId){
+const item = SHOP_ITEMS.find(s => s.id === itemId);
 if(!item) return;
 if(item.type === "unlock_avatar" && state.ownedShop.includes(item.id)){
-toast("Уже куплено!");
+toast("Этот аватар уже куплен!");
 return;
 }
 if(state.diamonds < item.price){
-toast("Недостаточно алмазов! Нужно " + item.price + " 💎");
+toast("Недостаточно алмазов 💎");
 return;
 }
 state.diamonds -= item.price;
 if(item.type === "unlock_avatar"){
 state.ownedShop.push(item.id);
 state.avatar = item.avatar;
-toast("Аватар " + item.avatar + " открыт и установлен!");
+toast(Аватар ${item.avatar} разблокирован и установлен!);
 } else if(item.type === "inventory"){
 state.inventory.unshift({
-id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+id: "shop_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
 name: item.title,
 icon: item.icon,
 value: item.value,
 theme: "Магазин"
 });
-toast("Предмет добавлен в инвентарь!");
+toast(${item.title} добавлен в инвентарь!);
 }
 save();
-openPage("shop");
+renderPage("shop");
+}
+function buyVip(){
+if(state.diamonds < VIP_COST){
+toast(Нужно ${VIP_COST} 💎 для покупки VIP);
 return;
 }
-if(target.dataset.donatePack !== undefined){
-const pack = DONATE_PACKS.find(p => p.id === target.dataset.donatePack);
-const label = pack ? (pack.amount + " 💎") : "алмазы";
-contactSeller(label);
-return;
-}
-if(target.dataset.contactSeller !== undefined){
-contactSeller(target.dataset.contactSeller);
-return;
-}
-if(target.dataset.claimDaily !== undefined){
-const today = getTodayKey();
-if(state.lastDailyDate === today){
-toast("Сегодня бонус уже получен");
-return;
-}
-const reward = hasActiveVip() ? 100 : 50;
-state.lastDailyDate = today;
-state.diamonds += reward;
+state.diamonds -= VIP_COST;
+const baseTime = hasActiveVip() ? Number(state.vipUntil) : Date.now();
+state.vipUntil = baseTime + VIP_DURATION_MS;
 save();
-toast("Получен ежедневный бонус: +" + reward + " 💎");
-openPage("bonus");
-return;
+toast(👑 VIP активирован на ${VIP_DAYS} дней!);
+renderPage("shop");
 }
-if(target.dataset.applyPromo !== undefined){
+function handleDonatePack(packId){
+const pack = DONATE_PACKS.find(p => p.id === packId);
+if(!pack) return;
+const orderText = Привет! Хочу купить пакет ${pack.amount} 💎 (${pack.priceText}) в Pixel Store. Мой код: ${state.refCode};
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(orderText).catch(() => {});
+}
+toast("Текст заказа скопирован! Открываем Telegram...");
+setTimeout(() => {
+window.open(DONATE_LINK, "_blank", "noopener");
+}, 500);
+}
+function applyPromo(){
 const input = document.getElementById("promoInput");
-const code = (input ? input.value : "").trim().toUpperCase();
+if(!input) return;
+const code = input.value.trim().toUpperCase();
 if(!code){
-toast("Введи промокод");
+toast("Введите промокод");
 return;
 }
 if(state.usedCodes.includes(code)){
-toast("Этот промокод уже активирован");
+toast("Этот промокод уже использован");
 return;
 }
-if(!Object.prototype.hasOwnProperty.call(PROMO_CODES, code)){
+const reward = PROMO_CODES[code];
+if(!reward){
 toast("Неверный промокод");
 return;
 }
-const bonus = PROMO_CODES[code];
 state.usedCodes.push(code);
-state.diamonds += bonus;
+state.diamonds += reward;
 save();
-toast("Промокод активирован: +" + bonus + " 💎");
-openPage("bonus");
+input.value = "";
+toast(🎉 Промокод активирован: +${reward} 💎);
+}
+function claimDaily(){
+if(!canClaimDaily()){
+toast("Бонус уже получен сегодня!");
 return;
 }
-if(target.dataset.copyRef !== undefined){
-const link = getReferralLink();
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(link).then(() => toast("Ссылка скопирована!")).catch(() => toast("Код: " + state.refCode));
-} else {
-toast("Твой код: " + state.refCode);
-}
-return;
-}
-if(target.dataset.saveName !== undefined){
-const input = document.getElementById("nameInput");
-const newName = (input ? input.value : "").trim().slice(0, 24);
-if(!newName){
-toast("Имя не может быть пустым");
-return;
-}
-state.name = newName;
+const reward = hasActiveVip() ? 100 : DAILY_REWARD;
+state.lastDailyDate = getTodayKey();
+state.diamonds += reward;
 save();
-toast("Имя сохранено!");
-openPage("profile");
+toast(🎁 Получен бонус дня: +${reward} 💎);
+renderPage("bonus");
+}
+// Единое делегирование кликов
+document.addEventListener("click", (e) => {
+const tabTarget = e.target.closest("[data-tab]");
+if(tabTarget){
+navigate(tabTarget.dataset.tab);
 return;
 }
-if(target.dataset.pickAvatar !== undefined){
-const av = target.dataset.pickAvatar;
+const pageTarget = e.target.closest("[data-page]");
+if(pageTarget){
+navigate(pageTarget.dataset.page);
+return;
+}
+const openCaseBtn = e.target.closest("[data-open-case]");
+if(openCaseBtn){
+openCase(openCaseBtn.dataset.openCase);
+return;
+}
+const previewBtn = e.target.closest("[data-preview-case]");
+if(previewBtn){
+const id = previewBtn.dataset.previewCase;
+previewCaseId = (previewCaseId === id || !id) ? null : id;
+renderPage("games");
+return;
+}
+const buyShopBtn = e.target.closest("[data-buy-shop]");
+if(buyShopBtn){
+buyShopItem(buyShopBtn.dataset.buyShop);
+return;
+}
+const donateBtn = e.target.closest("[data-donate-pack]");
+if(donateBtn){
+handleDonatePack(donateBtn.dataset.donatePack);
+return;
+}
+const avatarBtn = e.target.closest("[data-select-avatar]");
+if(avatarBtn){
+const av = avatarBtn.dataset.selectAvatar;
 if(!isAvatarUnlocked(av)){
-toast("Этот аватар закрыт. Купи его в Магазине!");
+toast("Сначала откройте этот аватар в Магазине или купите VIP");
 return;
 }
 state.avatar = av;
 save();
+renderPage("profile");
 toast("Аватар обновлён!");
-openPage("profile");
 return;
 }
-if(target.dataset.sellItem !== undefined){
-if(sellInventoryItem(target.dataset.sellItem)){
-openPage("profile");
+const sellItemBtn = e.target.closest("[data-sell-item]");
+if(sellItemBtn){
+if(sellInventoryItem(sellItemBtn.dataset.sellItem)){
+renderPage("profile");
 }
 return;
 }
-if(target.dataset.sellAll !== undefined){
+if(e.target.id === "buyVipBtn"){
+buyVip();
+return;
+}
+if(e.target.id === "applyPromoBtn"){
+applyPromo();
+return;
+}
+if(e.target.id === "claimDailyBtn"){
+claimDaily();
+return;
+}
+if(e.target.id === "copyRefBtn"){
+const refInput = document.getElementById("myRefCodeInput");
+if(refInput){
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(refInput.value).catch(() => {});
+}
+toast("Реферальный код скопирован!");
+}
+return;
+}
+if(e.target.id === "saveNameBtn"){
+const nameInput = document.getElementById("nameInput");
+const newName = nameInput ? nameInput.value.trim() : "";
+if(!newName){
+toast("Введите корректное имя");
+return;
+}
+state.name = newName.slice(0, 24);
+save();
+renderPage("profile");
+toast("Имя сохранено!");
+return;
+}
+if(e.target.id === "sellAllBtn"){
 if(state.inventory.length === 0) return;
-const total = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
+const total = state.inventory.reduce((sum, it) => sum + getSellPrice(it.value), 0);
 const count = state.inventory.length;
 state.inventory = [];
 state.diamonds += total;
 state.sold += count;
 state.earned += total;
 save();
-toast("Продано " + count + " предм. за " + total + " 💎");
-openPage("profile");
+renderPage("profile");
+toast(Продано ${count} шт. за ${total} 💎);
 return;
 }
-if(target.dataset.resetSave !== undefined){
+if(e.target.id === "resetProgressBtn"){
 localStorage.removeItem(STORAGE_KEY);
 state = loadState();
 save();
+renderPage("profile");
 toast("Прогресс сброшен");
-goHome();
 return;
 }
-});
-setInterval(() => {
-renderBalance();
-if(activePage === "shop" || activePage === "profile"){
-openPage(activePage);
+if(e.target.id === "wheelSellBtn"){
+if(lastWonItemId && sellInventoryItem(lastWonItemId)){
+lastWonItemId = null;
 }
-}, 30000);
-renderHomeStrip();
+closeWheelModal();
+return;
+}
+if(e.target.id === "wheelCloseBtn"){
+closeWheelModal();
+}
+});
+// Инициализация при запуске
 renderBalance();
+renderHomeCases();
+
 
 
 
