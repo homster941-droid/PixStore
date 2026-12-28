@@ -666,67 +666,53 @@ document.addEventListener("click", event => {
     return;
   }
 
-  const avatarBtn = event.target.closest("[data-avatar]");
-  if(avatarBtn){
-    chooseAvatar(avatarBtn.dataset.avatar);
+  const avatarTrigger = event.target.closest("[data-avatar]");
+  if(avatarTrigger){
+    chooseAvatar(avatarTrigger.dataset.avatar);
     return;
   }
 
-  const buyShopBtn = event.target.closest("[data-buy-shop]");
-  if(buyShopBtn){
-    buyShopItem(buyShopBtn.dataset.buyShop);
+  const buyShopTrigger = event.target.closest("[data-buy-shop]");
+  if(buyShopTrigger){
+    buyShopItem(buyShopTrigger.dataset.buyShop);
     return;
   }
 
-  const openCaseBtn = event.target.closest("[data-open-case]");
-  if(openCaseBtn){
-    openCase(openCaseBtn.dataset.openCase);
+  const openCaseTrigger = event.target.closest("[data-open-case]");
+  if(openCaseTrigger){
+    openCase(openCaseTrigger.dataset.openCase);
     return;
   }
 
-  const previewCaseBtn = event.target.closest("[data-preview-case]");
-  if(previewCaseBtn){
-    const id = previewCaseBtn.dataset.previewCase;
-    previewCaseId = (previewCaseId === id) ? null : id;
+  const previewCaseTrigger = event.target.closest("[data-preview-case]");
+  if(previewCaseTrigger){
+    previewCaseId = previewCaseTrigger.dataset.previewCase;
     gamesPage();
     return;
   }
 
-  const sellItemBtn = event.target.closest("[data-sell-item]");
-  if(sellItemBtn){
-    if(sellItem(sellItemBtn.dataset.sellItem)) gamesPage();
+  const sellItemTrigger = event.target.closest("[data-sell-item]");
+  if(sellItemTrigger){
+    if(sellItem(sellItemTrigger.dataset.sellItem)) gamesPage();
     return;
   }
 
-  const actionBtn = event.target.closest("[data-action]");
-  if(actionBtn){
-    switch(actionBtn.dataset.action){
-      case "save-nickname":
-        saveNickname();
-        break;
-      case "buy-vip":
-        buyVip();
-        break;
-      case "close-preview":
-        previewCaseId = null;
-        gamesPage();
-        break;
-      case "sell-all":
-        sellAllItems();
-        break;
-      case "claim-daily":
-        claimDaily();
-        break;
-      case "apply-promo":
-        applyPromo();
-        break;
+  const actionTrigger = event.target.closest("[data-action]");
+  if(actionTrigger){
+    switch(actionTrigger.dataset.action){
+      case "save-nickname": saveNickname(); break;
+      case "buy-vip": buyVip(); break;
+      case "close-preview": previewCaseId = null; gamesPage(); break;
+      case "sell-all": sellAllItems(); break;
+      case "claim-daily": claimDaily(); break;
+      case "apply-promo": applyPromo(); break;
       case "admin-login": {
-        const pin = document.getElementById("adminPinInput")?.value.trim();
-        if(pin === ADMIN_CODE){
+        const pin = document.getElementById("adminPinInput");
+        if(pin && pin.value === ADMIN_CODE){
           adminUnlocked = true;
           adminPage();
           toast("Доступ разрешён");
-        }else{
+        } else {
           toast("Неверный PIN-код");
         }
         break;
@@ -734,29 +720,25 @@ document.addEventListener("click", event => {
       case "admin-add-1000":
         state.diamonds += 1000;
         save();
-        toast("Начислено +1 000 💎");
+        adminPage();
+        toast("+1 000 💎 начислено");
         break;
       case "admin-toggle-vip":
         state.isVip = !state.isVip;
         save();
         adminPage();
-        toast(state.isVip ? "VIP-статус выдан" : "VIP-статус снят");
+        toast(state.isVip ? "VIP выдан" : "VIP снят");
         break;
       case "admin-reset":
         localStorage.removeItem("pixelStorSave");
-        state = { ...defaultState, inventory: [], usedCodes: [], ownedShop: [] };
+        state = loadState();
         save();
         adminPage();
         toast("Аккаунт сброшен");
         break;
     }
-    return;
   }
 });
 
-if(document.readyState === "loading"){
-  document.addEventListener("DOMContentLoaded", renderBalance);
-}else{
-  renderBalance();
-}
+renderBalance();
 </script>
