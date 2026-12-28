@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -83,7 +83,7 @@ main,.page{max-width:540px;margin:auto}
 [hidden]{display:none!important}
 @media(min-width:700px){body{max-width:540px;margin:auto;border-left:1px solid #292932;border-right:1px solid #292932;min-height:100vh}.nav{left:50%;transform:translateX(-50%)}}
 @media(max-width:360px){.balance{padding:14px}.balance-value{font-size:22px}.primary{padding:10px;font-size:12px}.banner-icon{right:10px;font-size:63px}.banner h2{font-size:24px}}
- </style>
+  </style>
 </head>
 <body>
 <header class="header">
@@ -136,11 +136,28 @@ let toastTimer = null;
 function loadState(){
   try{
     const saved = JSON.parse(localStorage.getItem("pixelStorSave") || "{}");
-    return {...defaultState,...saved,
-      inventory:Array.isArray(saved.inventory)?saved.inventory:[],
-      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes:[]
+    const numberOr = (value,fallback=0) => {
+      const number=Number(value);
+      return Number.isFinite(number)?Math.max(0,Math.floor(number)):fallback;
     };
-  }catch(error){ return {...defaultState}; }
+    const inventory=Array.isArray(saved.inventory)?saved.inventory
+      .filter(item=>item&&typeof item==="object")
+      .map((item,index)=>({
+        id:typeof item.id==="string"?item.id:String(index),
+        name:typeof item.name==="string"?item.name.slice(0,80):"Предмет",
+        icon:typeof item.icon==="string"?item.icon.slice(0,12):"🎁",
+        value:numberOr(item.value),
+        theme:typeof item.theme==="string"?item.theme.slice(0,40):"Pixel Stor"
+      })):[];
+    return {
+      diamonds:numberOr(saved.diamonds,defaultState.diamonds),
+      avatar:Number.isInteger(saved.avatar)&&saved.avatar>=0&&saved.avatar<AVATARS.length?saved.avatar:0,
+      opened:numberOr(saved.opened),sold:numberOr(saved.sold),earned:numberOr(saved.earned),
+      inventory,
+      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):[],
+      name:typeof saved.name==="string"?saved.name.slice(0,32):defaultState.name
+      };
+  }catch(error){ return {...defaultState,inventory:[],usedCodes:[]}; }
 }
 function save(){
   try{localStorage.setItem("pixelStorSave",JSON.stringify(state));}
@@ -164,7 +181,7 @@ function escapeHtml(value){
 }
 const cases = [
  {id:"so1",title:"Оружейный кейс",theme:"Standoff 2",icon:"🔫",cost:50,items:[
-   ["Скин «Пиксель»","🔫",30,.55],["Перчатки","🧤",65,.27],["Нож «Неон»","🗡️",130,.14],["Редкий нож","💠",350,.04]]},
+  ["Скин «Пиксель»","🔫",30,.55],["Перчатки","🧤",65,.27],["Нож «Неон»","🗡️",130,.14],["Редкий нож","💠",350,.04]]},
  {id:"so2",title:"Кейс «Аркана»",theme:"Standoff 2",icon:"💎",cost:100,items:[
   ["Граффити","🎨",55,.5],["Эпический скин","🔫",120,.3],["Нож «Фантом»","🗡️",250,.16],["Легендарный дроп","🌟",600,.04]]},
  {id:"tg1",title:"Telegram кейс",theme:"Telegram",icon:"✈️",cost:40,items:[
@@ -173,7 +190,7 @@ const cases = [
   ["Эмодзи-подарок","💝",50,.5],["Премиум подарок","🎀",110,.3],["Золотой подарок","💛",240,.16],["Супер редкий подарок","💎",550,.04]]}
 ];
 
-function headerBack(){return '<button class="back" onclick="tab(\\'home\\')">← Назад</button>';}
+function headerBack(){return '<button class="back" onclick="tab(\'home\')">← Назад</button>';}
 function openPage(key){
   document.getElementById("home").hidden=true;
   const page=document.getElementById("page");page.hidden=false;
@@ -202,7 +219,7 @@ function profilePage(){
   '<h1>👤 Профиль</h1><p class="sub">Выбери аватар и следи за своей статистикой.</p>'+
   '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:43px;background:#302744;border:2px solid #a56aff">'+
   escapeHtml(AVATARS[state.avatar]||AVATARS[0])+'</div><div><h2 style="font-size:20px;margin:0 0 8px">'+escapeHtml(state.name)+'</h2><span class="tag">Участник Pixel Stor</span></div></div>'+
-  '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
+    '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
   AVATARS.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" onclick="chooseAvatar('+index+')" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
   '</div></div><div class="stats">'+
   '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
@@ -210,12 +227,12 @@ function profilePage(){
   '<div class="stat"><span class="muted">Продано предметов</span><strong>'+state.sold+'</strong></div>'+
   '<div class="stat"><span class="muted">Получено с продаж</span><strong>'+state.earned+' 💎</strong></div></div>'+
   '<p class="hint">Статистика и баланс сохраняются только в этом браузере на устройстве.</p>';
-  }
+}
 function chooseAvatar(index){state.avatar=index;save();profilePage();toast("Аватар обновлён");}
 function gamesPage(){
   document.getElementById("page").innerHTML=headerBack()+
   '<h1>🎮 Кейсы</h1><p class="sub">Выбирай кейс, открывай за алмазы и продавай выпавшие предметы обратно.</p>'+
-  '<div class="grid">'+cases.map(item=>'<div class="case"><div class="case-art">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.theme+'</p><p>Цена: <b>'+item.cost+' 💎</b></p><button onclick="openCase(\\''+item.id+'\\')">Открыть кейс</button></div>').join("")+
+  '<div class="grid">'+cases.map(item=>'<div class="case"><div class="case-art">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.theme+'</p><p>Цена: <b>'+item.cost+' 💎</b></p><button onclick="openCase(\''+item.id+'\')">Открыть кейс</button></div>').join("")+
   '</div><div class="panel" style="margin-top:18px"><h3>🎒 Мой инвентарь</h3><div id="inventory"></div></div>'+
   '<p class="hint">Выпадения случайные и демонстрационные. Предметы существуют только внутри этого макета, не являются предметами Standoff 2 или Telegram и не имеют денежной стоимости.</p>';
   renderInventory();
@@ -232,7 +249,11 @@ function openCase(id){
 function renderInventory(){
   const el=document.getElementById("inventory");if(!el)return;
   if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return;}
-  el.innerHTML=state.inventory.map(item=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button onclick="sellItem(\\''+escapeHtml(item.id)+'\\')">Продать</button></div>').join("");
+  el.innerHTML=state.inventory.map((item,index)=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button onclick="sellItemAt('+index+')">Продать</button></div>').join("");
+}
+function sellItemAt(index){
+  if(!Number.isInteger(index)index<0index>=state.inventory.length)return;
+  sellItem(state.inventory[index].id);
 }
 function sellItem(id){
   const index=state.inventory.findIndex(item=>String(item.id)===String(id));if(index<0)return;
@@ -244,25 +265,10 @@ function bonusPage(){
   '<h1>🎁 Бонусы</h1><p class="sub">Введи промокод и получи алмазы на баланс.</p>'+
   '<div class="panel"><h3>Промокод</h3><input class="field" id="promoInput" placeholder="Например, Open" autocomplete="off" maxlength="30">'+
   '<button class="primary" style="width:100%;margin-top:12px" onclick="redeemPromo()">Активировать</button>'+
-  '<p class="hint">Каждый промокод можно использовать один раз на этом устройстве.</p></div>'+
+    '<p class="hint">Каждый промокод можно использовать один раз на этом устройстве.</p></div>'+
   '<div class="panel"><h3>Доступные промокоды</h3><div class="item"><div class="item-info"><b>Open</b><small>Бонус за активацию</small></div><b>+50 💎</b></div>'+
   '<div class="item"><div class="item-info"><b>2026</b><small>Новогодний бонус</small></div><b>+80 💎</b></div></div>'+
   '<div class="panel"><h3>Использованные коды</h3><p class="muted">'+(state.usedCodes.length?state.usedCodes.map(escapeHtml).join(", "):"Пока нет использованных промокодов.")+'</p></div>';
 }
 function redeemPromo(){
-  const input=document.getElementById("promoInput");const code=input.value.trim();
-  const rewards={Open:50,"2026":80};
-  if(!Object.prototype.hasOwnProperty.call(rewards,code)){toast("Промокод не найден");return;}
-  if(state.usedCodes.includes(code)){toast("Этот промокод уже использован");return;}
-  state.usedCodes.push(code);state.diamonds+=rewards[code];save();bonusPage();toast("Начислено "+rewards[code]+" 💎");
-  }
-function ratingPage(){
-  const demo=[{name:"Shadow",diamonds:1250},{name:"PixelKing",diamonds:980},{name:"Nova",diamonds:720},
-    {name:state.name,diamonds:state.diamonds,you:true},{name:"Star",diamonds:180}];
-  demo.sort((a,b)=>b.diamonds-a.diamonds);
-  document.getElementById("page").innerHTML=headerBack()+
-  '<h1>🏆 Лидеры по алмазам</h1><p class="sub">Демонстрационный рейтинг. Остальные игроки — примеры, не реальные аккаунты.</p>'+
-  '<div class="panel">'+demo.map((player,index)=>'<div class="leader"><span class="rank">#'+(index+1)+'</span><div class="leader-name"><b>'+escapeHtml(player.name)+'</b>'+(player.you?' <span class="tag">Ты</span>':"")+'</div><b>'+Number(player.diamonds).toLocaleString("ru-RU")+' 💎</b></div>').join("")+'</div>';
-}
-renderBalance();
-</s
+  const input=document.getElementById("promoInput");const code=input.value.trim(
