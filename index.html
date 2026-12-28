@@ -1,61 +1,268 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14121c"><title>Pixel Stor</title>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111019">
+<title>Pixel Stor</title>
 <style>
-:root{--bg:#101014;--card:#1d1b27;--line:#39334e;--muted:#aaa8bd;--purple:#a56aff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:94px}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}button:disabled{opacity:.45;cursor:not-allowed}
-.header{height:70px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;background:#19191e;border-bottom:1px solid #292932}.logo{font-size:23px;font-weight:800}.logo span{color:var(--purple)}.profile-short{position:absolute;right:17px;width:43px;height:43px;border-radius:50%;overflow:hidden;border:2px solid #b18aff;background:#302348;padding:0}.profile-short img{width:100%;height:100%;object-fit:cover}
-main{max-width:520px;margin:auto}.balance{margin:17px;padding:17px;border-radius:23px;background:linear-gradient(120deg,#292438,#171722);border:1px solid #49405e;display:flex;align-items:center;justify-content:space-between;gap:10px}.balance-label{color:var(--muted);font-size:13px}.balance-value{font-size:25px;font-weight:800;margin-top:5px}.balance-icon{font-size:34px}.balance-info{display:flex;align-items:center;gap:10px}.primary{background:linear-gradient(120deg,#8651ed,#5427c4);padding:12px 15px;border-radius:14px;font-weight:bold}.quick{display:flex;gap:10px;overflow:auto;padding:0 17px 17px}.quick button{min-width:57px;height:57px;border-radius:16px;background:#242333;border:1px solid var(--line);font-size:25px}
-.content{padding:0 17px}.banner{height:153px;border-radius:23px;margin-bottom:15px;padding:20px;position:relative;overflow:hidden;border:1px solid #ffffff25;display:flex;align-items:center;cursor:pointer}.banner h2{font-size:28px;margin:0 0 8px}.banner p{color:#ddd;font-size:14px;max-width:180px;line-height:1.4;margin:0}.banner button{margin-top:12px;padding:9px 15px;border-radius:20px;background:#ffffff25}.banner-icon{position:absolute;right:15px;font-size:76px}.vpn{background:linear-gradient(115deg,#182b75,#102c91,#171c4a)}.games{background:linear-gradient(115deg,#471b83,#6c24bd,#29104c)}.shop{background:linear-gradient(115deg,#67331d,#a34a19,#482016)}
-.page{padding:20px 17px;max-width:520px;margin:auto}.page h1{font-size:27px;margin:0 0 8px}.sub{color:#c4bfd0;line-height:1.5;margin:0 0 17px}.panel{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:17px;margin:12px 0}.muted{color:var(--muted);font-size:13px}.back{background:#30283d;border:1px solid #51405f;padding:10px 14px;border-radius:12px;margin-bottom:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.case{background:linear-gradient(145deg,#292238,#191722);border:1px solid #4b3b66;border-radius:17px;padding:12px;min-width:0}.case-art{height:86px;border-radius:12px;display:grid;place-items:center;font-size:49px;margin-bottom:10px;background:linear-gradient(135deg,#3b2865,#191c39)}.case h3{font-size:15px;margin:0 0 5px}.case p{font-size:12px;color:#c5bfd1;margin:0 0 10px}.case button{width:100%;font-size:13px;padding:10px 7px;border-radius:10px;background:#7544d5;font-weight:bold}.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #34303f}.item:last-child{border:0}.item-art{width:45px;height:45px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#302744;flex:none}.item-info{flex:1;min-width:0}.item-info b{display:block;font-size:14px}.item-info small{color:#aaa8bd}.item button{background:#7544d5;border-radius:10px;padding:9px;font-size:12px}.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.avatar-choice{padding:5px;background:#292532;border:2px solid transparent;border-radius:15px}.avatar-choice.selected{border-color:#b77bff}.avatar-choice
-img{width:100%;display:block;border-radius:50%}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#292532;padding:13px;border-radius:13px}.stat strong{font-size:21px;display:block;margin-top:5px}.field{width:100%;padding:13px;border-radius:12px;background:#111018;color:white;border:1px solid #51405f;outline:none}.leader{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #34303f}.leader:last-child{border:0}.rank{width:26px;color:#c5a1ff;font-weight:bold}.leader-name{flex:1}.leader b{font-variant-numeric:tabular-nums}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#3a2a50;color:#d9bdff}
-.nav{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:520px;height:76px;background:#1b1b22;border-top:1px solid #34313e;display:flex;justify-content:space-around;align-items:center;z-index:8}.nav button{background:none;color:#aaa8b9;flex:1;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px}.nav strong{font-size:23px}.nav button.active{color:#ae73ff}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#292532;padding:12px 17px;border-radius:13px;z-index:20;border:1px solid #6949a0;display:none;white-space:nowrap;max-width:90vw;font-size:13px}.empty{color:#aaa8bd;text-align:center;padding:22px 10px}.hint{font-size:12px;color:#aaa8bd;line-height:1.5;margin-top:10px}
-@media(min-width:700px){body{max-width:520px;margin:auto;border-left:1px solid #292932;border-right:1px solid #292932;min-height:100vh}.nav{left:50%;transform:translateX(-50%)}}
-</style></head><body>
-<header class="header"><div class="logo">Pixel <span>Stor</span></div><button class="profile-short" onclick="openPage('profile')" aria-label="Профиль"><img id="headerAvatar" alt="Аватар"></button></header>
+:root{
+  color-scheme:dark;--bg:#0e0d14;--surface:#191722;--surface2:#211e2d;
+  --line:#393348;--muted:#aaa5bb;--text:#f8f6ff;--purple:#a879ff;
+  --purple2:#7444df;--pink:#e18bff;--green:#72e0b0;--shadow:0 18px 50px #0005;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding-bottom:100px;background:
+ radial-gradient(ellipse at 12% -8%,#40236b55,transparent 36%),
+ radial-gradient(ellipse at 100% 30%,#22245a33,transparent 32%),var(--bg);
+ color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.header{height:72px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;
+ background:#14121deF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.logo{font-size:23px;font-weight:900;letter-spacing:-.8px}.logo span{color:var(--purple)}
+.profile-short{position:absolute;right:17px;width:43px;height:43px;border-radius:50%;border:2px solid #b78cff;
+ background:linear-gradient(135deg,#613b9a,#252037);display:grid;place-items:center;font-size:21px}
+main,.page{max-width:540px;margin:auto}
+.balance{margin:18px 17px 14px;padding:18px;border-radius:22px;background:
+ linear-gradient(120deg,#302448,#1c1a29 65%,#25203a);border:1px solid #72569a66;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:60px;top:-95px;background:#a879ff22;filter:blur(5px)}
+.balance-info{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.balance-icon{width:48px;height:48px;border-radius:16px;background:#a879ff20;display:grid;place-items:center;font-size:27px}
+.balance-label{color:var(--muted);font-size:12px}.balance-value{font-size:26px;font-weight:900;margin-top:4px;letter-spacing:-.5px}
+.primary{background:linear-gradient(120deg,#9865f3,#6738ce);padding:12px 15px;border-radius:13px;font-weight:800;box-shadow:0 7px 20px #7544d544;position:relative;z-index:1}
+.primary:active,.case button:active{transform:scale(.98)}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:0 17px 18px}
+.quick button{height:61px;border-radius:17px;background:linear-gradient(145deg,#272337,#1a1924);border:1px solid var(--line);font-size:25px;transition:.18s}
+.quick button:hover{border-color:#9c70e8;transform:translateY(-2px)}
+.content{padding:0 17px}
+.section-label{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:3px 2px 11px}
+.banner{min-height:148px;border-radius:22px;margin-bottom:13px;padding:20px;position:relative;overflow:hidden;
+ border:1px solid #ffffff1a;display:flex;align-items:center;cursor:pointer;isolation:isolate;transition:transform .18s,filter .18s}
+.banner:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.banner h2{font-size:27px;letter-spacing:-.7px;margin:0 0 7px}.banner p{color:#e2dced;font-size:13px;max-width:190px;line-height:1.45;margin:0}
+.banner .open-label{display:inline-flex;margin-top:13px;padding:8px 13px;border-radius:20px;background:#ffffff20;font-size:12px;font-weight:800}
+.banner-icon{position:absolute;right:17px;font-size:76px;opacity:.92;filter:drop-shadow(0 8px 16px #0004);z-index:-1}
+.vpn{background:linear-gradient(115deg,#182b75,#263ba8 55%,#171c4a)}
+.games{background:linear-gradient(115deg,#471b83,#7433c7 58%,#29104c)}
+.shop{background:linear-gradient(115deg,#67331d,#a34a19 58%,#482016)}
+  .page{padding:23px 17px}
+.page h1{font-size:27px;letter-spacing:-.7px;margin:0 0 7px}
+.sub{color:#c4bfd0;line-height:1.55;margin:0 0 18px;font-size:14px}
+.panel{background:linear-gradient(145deg,#211f2c,#191722);border:1px solid var(--line);padding:16px;border-radius:18px;margin:12px 0;box-shadow:0 8px 25px #0002}
+.panel h3{margin:0 0 10px;font-size:16px}
+.muted{color:var(--muted);font-size:13px}.back{background:#2b2638;border:1px solid #51405f;padding:10px 14px;border-radius:12px;margin-bottom:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.case{background:linear-gradient(145deg,#292238,#191722);border:1px solid #4b3b66;border-radius:18px;padding:12px;min-width:0;transition:.18s}
+.case:hover{border-color:#9d76d6;transform:translateY(-2px)}
+.case-art{height:90px;border-radius:13px;display:grid;place-items:center;font-size:48px;margin-bottom:11px;background:radial-gradient(circle at 50% 25%,#6645a1,#28213d 70%)}
+.case h3{font-size:14px;margin:0 0 5px}.case p{font-size:12px;color:#c5bfd1;margin:0 0 8px}
+.case button{width:100%;font-size:12px;padding:11px 7px;border-radius:11px;background:linear-gradient(120deg,#8651ed,#5427c4);font-weight:800;margin-top:3px}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #34303f}.item:last-child{border:0}
+.item-art{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:#302744;flex:none}
+.item-info{flex:1;min-width:0}.item-info b{display:block;font-size:13px}.item-info small{color:#aaa8bd;font-size:11px;display:block;margin-top:4px}
+.item button{background:#7544d5;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}
+.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.avatar-choice{padding:8px;background:#292532;border:2px solid transparent;border-radius:15px;font-size:34px}
+.avatar-choice.selected{border-color:#b77bff;background:#493364}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#292532;padding:13px;border-radius:13px}.stat strong{font-size:21px;display:block;margin-top:5px}
+.field{width:100%;padding:13px;border-radius:12px;background:#111018;color:white;border:1px solid #51405f;outline:none}
+.leader{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #34303f}.leader:last-child{border:0}
+.rank{width:26px;color:#c5a1ff;font-weight:900}.leader-name{flex:1;font-size:14px}
+.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#3a2a50;color:#d9bdff;white-space:nowrap}
+.hint{font-size:12px;color:#aaa8bd;line-height:1.5;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:540px;height:78px;background:#191820f2;
+ backdrop-filter:blur(16px);border-top:1px solid #ffffff15;display:flex;justify-content:space-around;align-items:center;z-index:8;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{background:none;color:#aaa8b9;flex:1;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:center}
+.nav strong{font-size:22px}.nav button.active{color:#bd91ff}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#292532;padding:12px 17px;border-radius:13px;z-index:20;border:1px solid #6949a0;display:none;white-space:normal;text-align:center;max-width:90vw;font-size:13px;box-shadow:var(--shadow)}
+.empty{color:#aaa8bd;text-align:center;padding:22px 10px;font-size:13px}
+[hidden]{display:none!important}
+@media(min-width:700px){body{max-width:540px;margin:auto;border-left:1px solid #292932;border-right:1px solid #292932;min-height:100vh}.nav{left:50%;transform:translateX(-50%)}}
+@media(max-width:360px){.balance{padding:14px}.balance-value{font-size:22px}.primary{padding:10px;font-size:12px}.banner-icon{right:10px;font-size:63px}.banner h2{font-size:24px}}
+ </style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">Pixel <span>Stor</span></div>
+  <button class="profile-short" onclick="openPage('profile')" aria-label="Открыть профиль" id="headerAvatar">👤</button>
+</header>
+
 <main id="home">
-<section class="balance"><div class="balance-info"><div class="balance-icon">💎</div><div><div class="balance-label">Ваш баланс</div><div class="balance-value" id="balanceValue">0 💎</div></div></div><button class="primary" onclick="toast('Пополнение будет доступно после подключения платежей')">🎁 Пополнить</button></section>
-<div class="quick"><button onclick="openPage('vpn')">🛡️</button><button onclick="openPage('games')">🎮</button><button onclick="openPage('shop')">🛒</button><button onclick="openPage('bonus')">🎁</button><button onclick="openPage('rating')">🏆</button></div>
-<div class="content">
-<section class="banner vpn" onclick="openPage('vpn')"><div><h2>ВПН</h2><p>Быстрый и безопасный VPN</p><button>Открыть ›</button></div><div class="banner-icon">🛡️</div></section>
-<section class="banner games" onclick="openPage('games')"><div><h2>Игры</h2><p>Кейсы Standoff 2 и Telegram</p><button>Открыть ›</button></div><div class="banner-icon">🎮</div></section>
-<section class="banner shop" onclick="openPage('shop')"><div><h2>Магазин</h2><p>Товары и услуги Pixel Stor</p><button>Открыть ›</button></div><div class="banner-icon">🛒</div></section>
-</div></main>
+  <section class="balance">
+    <div class="balance-info">
+      <div class="balance-icon">💎</div>
+      <div><div class="balance-label">ВАШ БАЛАНС</div><div class="balance-value" id="balanceValue">250 💎</div></div>
+    </div>
+    <button class="primary" onclick="toast('Пополнение станет доступно после подключения платёжной системы')">🎁 Пополнить</button>
+  </section>
+  <div class="quick" aria-label="Быстрые разделы">
+    <button onclick="openPage('vpn')" aria-label="VPN">🛡️</button>
+    <button onclick="openPage('games')" aria-label="Игры">🎮</button>
+    <button onclick="openPage('shop')" aria-label="Магазин">🛒</button>
+    <button onclick="openPage('bonus')" aria-label="Бонусы">🎁</button>
+    <button onclick="openPage('rating')" aria-label="Рейтинг">🏆</button>
+  </div>
+  <div class="content">
+    <div class="section-label">Открой для себя Pixel Stor</div>
+    <section class="banner vpn" onclick="openPage('vpn')"><div><h2>VPN</h2><p>Быстрый и безопасный VPN для твоих устройств</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛡️</div></section>
+    <section class="banner games" onclick="openPage('games')"><div><h2>Игры и кейсы</h2><p>Открывай кейсы Standoff 2 и Telegram</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🎮</div></section>
+    <section class="banner shop" onclick="openPage('shop')"><div><h2>Магазин</h2><p>Товары, цифровые продукты и услуги</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛒</div></section>
+  </div>
+</main>
+
 <section id="page" class="page" hidden></section>
 <nav class="nav">
-<button class="active" data-tab="home" onclick="tab('home')"><strong>⌂</strong>Главная</button>
-<button data-tab="invite" onclick="openPage('invite')"><strong>♧</strong>Пригласить</button>
-<button data-tab="rating" onclick="openPage('rating')"><strong>🏆</strong>Рейтинг</button>
-<button data-tab="bonus" onclick="openPage('bonus')"><strong>🎁</strong>Бонусы</button>
-</nav><div id="toast" class="toast"></div>
+  <button class="active" data-tab="home" onclick="tab('home')"><strong>⌂</strong>Главная</button>
+  <button data-tab="invite" onclick="openPage('invite')"><strong>♧</strong>Пригласить</button>
+  <button data-tab="rating" onclick="openPage('rating')"><strong>🏆</strong>Рейтинг</button>
+  <button data-tab="bonus" onclick="openPage('bonus')"><strong>🎁</strong>Бонусы</button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-const AVATARS=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNmI0YmQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjZDljNGZmIiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfpoo8L3RleHQ+PGNpcmNsZSBjeD0iOTQiI
-N5PSIyNiIgcj0iNyIgZmlsbD0iI2Q5YzRmZiIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTc2YjgzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjYjZmMGZmIiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkLw8L3RleHQ+PGNpcmNsZSBjeD0iOTQiIGN5PSIyNiIgcj0iNyIgZmlsbD0iI2I2ZjBmZiIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTM0YjM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjZmZlMGI5IiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkK88L3RleHQ+PGNpcmNsZSBjeD0iOTQiIGN5PSIyNiIgcj0iNyIgZmlsbD0iI2ZmZTBiOSIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMzg3MDRjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjYzVmZmQzIiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkLg8L3RleHQ+PGNpcmNsZSBjeD0iOTQiIGN5PSIyNiIgcj0iNyIgZmlsbD0iI2M1ZmZkMyIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjOTg0Yzg3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjZmZkMWVmIiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkLE8L3RleHQ+PGNpcmNsZSBjeD0iOTQiIGN5PSIyNiIgcj0iNyIgZmlsbD0iI2ZmZDFlZiIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjOTI2NTJjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMzIzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDgiIHI9IjM0IiBmaWxsPSIjZmZlMmE4IiBvcGFjaXR5PSIuMTgiLz48dGV4dCB4PSI2MCIgeT0iNzkiIGZvbnQtc2l6ZT0iNTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkLs8L3RleHQ+PGNpcmNsZSBjeD0iOTQiIGN5PSIyNiIgcj0iNyIgZmlsbD0iI2ZmZTJhOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4="];
-const defaultState={diamonds:250,avatar:0,opened:0,sold:0,earned:0,inventory:[],usedCodes:[],name:"Игрок Pixel"};
-let state;
-try{state={...defaultState,...JSON.parse(localStorage.getItem('pixelStorSave')||'{}')}}catch(e){state={...defaultState}}
-function save(){localStorage.setItem('pixelStorSave',JSON.stringify(state));renderBalance()}
-function renderBalance(){document.getElementById('balanceValue').textContent=state.diamonds.toLocaleString('ru-RU')+' 💎';document.getElementById('headerAvatar').src=AVATARS[state.avatar]||AVATARS[0]}
-function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2400)}
-const cases=[
-{id:'so1',title:'Оружейный кейс',theme:'Standoff 2',icon:'🔫',cost:50,items:[['Скин «Пиксель»','🔫',30,0.55],['Перчатки','🧤',65,0.27],['Нож «Неон»','🗡️',130,0.14],['Редкий нож','💠',350,0.04]]},
-{id:'so2',title:'Кейс «Аркана»',theme:'Standoff 2',icon:'💎',cost:100,items:[['Граффити','🎨',55,0.5],['Эпический скин','🔫',120,0.3],['Нож «Фантом»','🗡️',250,0.16],['Легендарный дроп','🌟',600,0.04]]},
-{id:'tg1',title:'Telegram кейс',theme:'Telegram',icon:'✈️',cost:40,items:[['Обычный подарок','🎁',25,0.55],['Звёздный подарок','⭐',60,0.28],['Редкий подарок','🌹',140,0.14],['Коллекционный подарок','🏆',300,0.03]]},
-{id:'tg2',title:'Премиум кейс',theme:'Telegram',icon:'👑',cost:90,items:[['Эмодзи-подарок','💝',50,0.5],['Премиум подарок','🎀',110,0.3],['Золотой подарок','💛',240,0.16],['Супер редкий подарок','💎',550,0.04]]}
+"use strict";
+const AVATARS = ["👾","🤖","👻","🐸","🦊","🐼"];
+const defaultState = {
+  diamonds:250, avatar:0, opened:0, sold:0, earned:0,
+  inventory:[], usedCodes:[], name:"Игрок Pixel"
+};
+let state = loadState();
+let toastTimer = null;
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("pixelStorSave") || "{}");
+    return {...defaultState,...saved,
+      inventory:Array.isArray(saved.inventory)?saved.inventory:[],
+      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes:[]
+    };
+  }catch(error){ return {...defaultState}; }
+}
+function save(){
+  try{localStorage.setItem("pixelStorSave",JSON.stringify(state));}
+  catch(error){toast("Не удалось сохранить данные браузера");}
+  renderBalance();
+}
+function renderBalance(){
+  document.getElementById("balanceValue").textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
+  document.getElementById("headerAvatar").textContent = AVATARS[state.avatar] || AVATARS[0];
+}
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;el.style.display="block";
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.style.display="none";},2400);
+}
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+const cases = [
+ {id:"so1",title:"Оружейный кейс",theme:"Standoff 2",icon:"🔫",cost:50,items:[
+   ["Скин «Пиксель»","🔫",30,.55],["Перчатки","🧤",65,.27],["Нож «Неон»","🗡️",130,.14],["Редкий нож","💠",350,.04]]},
+ {id:"so2",title:"Кейс «Аркана»",theme:"Standoff 2",icon:"💎",cost:100,items:[
+  ["Граффити","🎨",55,.5],["Эпический скин","🔫",120,.3],["Нож «Фантом»","🗡️",250,.16],["Легендарный дроп","🌟",600,.04]]},
+ {id:"tg1",title:"Telegram кейс",theme:"Telegram",icon:"✈️",cost:40,items:[
+  ["Обычный подарок","🎁",25,.55],["Звёздный подарок","⭐",60,.28],["Редкий подарок","🌹",140,.14],["Коллекционный подарок","🏆",300,.03]]},
+ {id:"tg2",title:"Премиум кейс",theme:"Telegram",icon:"👑",cost:90,items:[
+  ["Эмодзи-подарок","💝",50,.5],["Премиум подарок","🎀",110,.3],["Золотой подарок","💛",240,.16],["Супер редкий подарок","💎",550,.04]]}
 ];
-function openPage(key){document.getElementById('home').hidden=true;const el=document.getElementById('page');el.hidden=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));if(key==='profile')profilePage();else if(key==='games')gamesPage();else if(key==='bonus')bonusPage();else if(key==='rating')ratingPage();else if(key==='vpn')el.innerHTML=headerBack()+<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN</p><div class="panel"><h3>VPN в разработке</h3><p>Мы готовим этот раздел. Подключение серверов и тарифов появится позже.</p><span class="tag">Скоро</span></div>;else if(key==='invite')el.innerHTML=headerBack()+<h1>♧ Пригласить друзей</h1><p class="sub">Приглашай друзей в Pixel Stor.</p><div class="panel"><p>Реферальная программа пока в разработке. Когда появится аккаунтная система, здесь будет твоя ссылка.</p></div>;else if(key==='shop')el.innerHTML=headerBack()+<h1>🛒 Магазин</h1><p class="sub">Товары и услуги Pixel Stor.</p><div class="panel"><p>Каталог магазина скоро появится.</p></div>}
-function headerBack(){return <button class="back" onclick="tab('home')">← Назад</button>}
-function tab(key){if(key==='home'){document.getElementById('home').hidden=false;document.getElementById('page').hidden=true;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='home'))}else openPage(key)}
-function profilePage(){document.getElementById('page').innerHTML=headerBack()+<h1>👤 Профиль</h1><p class="sub">Выбери аватар и посмотри свою статистику.</p><div class="panel"><div style="display:flex;align-items:center;gap:14px"><img src="${AVATARS[state.avatar]}" style="width:76px;height:76px;border-radius:50%;border:2px solid #a56aff"><div><h2 style="font-size:20px">${escapeHtml(state.name)}</h2><span class="tag">Участник Pixel Stor</span></div></div><p class="muted" style="margin-top:15px">Выбери картинку профиля</p><div class="avatar-grid" style="margin-top:10px">${AVATARS.map((a,i)=><button class="avatar-choice ${state.avatar===i?'selected':''}" onclick="chooseAvatar(${i})"><img src="${a}" alt="Аватар ${i+1}"></button>).join('')}</div></div><div class="stats"><div class="stat"><span class="muted">Баланс</span><strong>${state.diamonds} 💎</strong></div><div class="stat"><span class="muted">Открыто кейсов</span><strong>${state.opened}</strong></div><div class="stat"><span class="muted">Продано предметов</span><strong>${state.sold}</strong></div><div class="stat"><span class="muted">Получено с продаж</span><strong>${state.earned} 💎</strong></div></div><p class="hint">Статистика и баланс сохраняются в этом браузере на устройстве.</p>}
-function chooseAvatar(i){state.avatar=i;save();profilePage();toast('Аватар обновлён')}
-function gamesPage(){document.getElementById('page').innerHTML=headerBack()+<h1>🎮 Кейсы</h1><p class="sub">Выбирай кейс, открывай за алмазы и продавай выпавшие предметы обратно за алмазы.</p><div class="grid">${cases.map(c=><div class="case"><div class="case-art">${c.icon}</div><h3>${c.title}</h3><p>${c.theme}</p><p>Цена: <b>${c.cost} 💎</b></p><button onclick="openCase('${c.id}')">Открыть кейс</button></div>).join('')}</div><div class="panel" style="margin-top:18px"><h3>🎒 Мой инвентарь</h3><div id="inventory"></div></div><p class="hint">Выпадения случайные и только демонстрационные. Предметы существуют внутри этого макета, не являются предметами Standoff 2 или Telegram и не имеют денежной стоимости.</p>;renderInventory()}
-function openCase(id){const c=cases.find(x=>x.id===id);if(!c)return;if(state.diamonds<c.cost){toast('Не хватает алмазов 💎');return}state.diamonds-=c.cost;state.opened++;let r=Math.random(),sum=0,drop=c.items[c.items.length-1];for(const item of c.items){sum+=item[3];if(r<=sum){drop=item;break}}const inv={id:Date.now()+Math.random(),name:drop[0],icon:drop[1],value:drop[2],theme:c.theme};state.inventory.push(inv);save();gamesPage();toast('Выпало: '+drop[0]+' '+drop[1])}
-function renderInventory(){const el=document.getElementById('inventory');if(!el)return;if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return}el.innerHTML=state.inventory.map(x=><div class="item"><div class="item-art">${x.icon}</div><div class="item-info"><b>${escapeHtml(x.name)}</b><small>${x.theme} · цена продажи ${x.value} 💎</small></div><button onclick="sellItem('${x.id}')">Продать</button></div>).join('')}
-function sellItem(id){const i=state.inventory.findIndex(x=>String(x.id)===String(id));if(i<0)return;const x=state.inventory.splice(i,1)[0];state.diamonds+=x.value;state.sold++;state.earned+=x.value;save();gamesPage();toast('Продано за '+x.value+' 💎')}
-function bonusPage(){document.getElementById('page').innerHTML=headerBack()+<h1>🎁 Бонусы</h1><p class="sub">Введи промокод и получи алмазы на баланс.</p><div class="panel"><h3>Промокод</h3><input class="field" id="promoInput" placeholder="Например, Open" autocomplete="off"><button class="primary" style="width:100%;margin-top:12px" onclick="redeemPromo()">Активировать</button><p class="hint">Каждый промокод можно использовать один раз на этом устройстве.</p></div><div class="panel"><h3>Доступные промокоды</h3><div class="item"><div class="item-info"><b>Open</b><small>Награда за активацию</small></div><b>+50 💎</b></div><div class="item"><div class="item-info"><b>2026</b><small>Новогодний бонус</small></div><b>+80 💎</b></div></div><div class="panel"><h3>Использованные коды</h3><p>${state.usedCodes.length?state.usedCodes.join(', '):'Пока нет использованных промокодов.'}</p></div>}
-function redeemPromo(){const input=document.getElementById('promoInput');const code=input.value.trim();const rewards={Open:50,'2026':80};if(!Object.prototype.hasOwnProperty.call(rewards,code)){toast('Промокод не найден');return}if(state.usedCodes.includes(code)){toast('Этот промокод уже использован');return}state.usedCodes.push(code);state.diamonds+=rewards[code];save();bonusPage();toast('Начислено '+rewards[code]+' 💎')}
-function ratingPage(){const demo=[{name:'Shadow',diamonds:1250},{name:'PixelKing',diamonds:980},{name:'Nova',diamonds:720},{name:'Игрок Pixel',diamonds:state.diamonds,you:true},{name:'Star',diamonds:180}];demo.sort((a,b)=>b.diamonds-a.diamonds);document.getElementById('page').innerHTML=headerBack()+<h1>🏆 Лидеры по алмазам</h1><p class="sub">Демонстрационная таблица рейтинга. Другие игроки — примеры, не реальные аккаунты.</p><div class="panel">${demo.map((x,i)=><div class="leader"><span class="rank">#${i+1}</span><div class="leader-name"><b>${x.name}</b>${x.you?' <span class="tag">Ты</span>':''}</div><b>${x.diamonds.toLocaleString('ru-RU')} 💎</b></div>).join('')}</div>}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function headerBack(){return '<button class="back" onclick="tab(\\'home\\')">← Назад</button>';}
+function openPage(key){
+  document.getElementById("home").hidden=true;
+  const page=document.getElementById("page");page.hidden=false;
+  document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
+  switch(key){
+    case "profile":profilePage();break;
+    case "games":gamesPage();break;
+    case "bonus":bonusPage();break;
+    case "rating":ratingPage();break;
+    case "vpn":page.innerHTML=headerBack()+'<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN</p><div class="panel"><h3>VPN в разработке</h3><p class="muted">Мы готовим этот раздел. Подключение серверов и тарифов появится позже.</p><span class="tag">Скоро</span></div>';break;
+    case "invite":page.innerHTML=headerBack()+'<h1>♧ Пригласить друзей</h1><p class="sub">Приглашай друзей в Pixel Stor.</p><div class="panel"><p>Реферальная программа пока в разработке. Когда появится аккаунтная система, здесь будет твоя ссылка.</p></div>';break;
+    case "shop":page.innerHTML=headerBack()+'<h1>🛒 Магазин</h1><p class="sub">Товары и услуги Pixel Stor.</p><div class="panel"><p>Каталог магазина скоро появится.</p></div>';break;
+    default:tab("home");
+  }
+}
+function tab(key){
+  if(key==="home"){
+    document.getElementById("home").hidden=false;
+    document.getElementById("page").hidden=true;
+    document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="home"));
+  }else openPage(key);
+}
+function profilePage(){
+  const page=document.getElementById("page");
+  page.innerHTML=headerBack()+
+  '<h1>👤 Профиль</h1><p class="sub">Выбери аватар и следи за своей статистикой.</p>'+
+  '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:43px;background:#302744;border:2px solid #a56aff">'+
+  escapeHtml(AVATARS[state.avatar]||AVATARS[0])+'</div><div><h2 style="font-size:20px;margin:0 0 8px">'+escapeHtml(state.name)+'</h2><span class="tag">Участник Pixel Stor</span></div></div>'+
+  '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
+  AVATARS.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" onclick="chooseAvatar('+index+')" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
+  '</div></div><div class="stats">'+
+  '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
+  '<div class="stat"><span class="muted">Открыто кейсов</span><strong>'+state.opened+'</strong></div>'+
+  '<div class="stat"><span class="muted">Продано предметов</span><strong>'+state.sold+'</strong></div>'+
+  '<div class="stat"><span class="muted">Получено с продаж</span><strong>'+state.earned+' 💎</strong></div></div>'+
+  '<p class="hint">Статистика и баланс сохраняются только в этом браузере на устройстве.</p>';
+  }
+function chooseAvatar(index){state.avatar=index;save();profilePage();toast("Аватар обновлён");}
+function gamesPage(){
+  document.getElementById("page").innerHTML=headerBack()+
+  '<h1>🎮 Кейсы</h1><p class="sub">Выбирай кейс, открывай за алмазы и продавай выпавшие предметы обратно.</p>'+
+  '<div class="grid">'+cases.map(item=>'<div class="case"><div class="case-art">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.theme+'</p><p>Цена: <b>'+item.cost+' 💎</b></p><button onclick="openCase(\\''+item.id+'\\')">Открыть кейс</button></div>').join("")+
+  '</div><div class="panel" style="margin-top:18px"><h3>🎒 Мой инвентарь</h3><div id="inventory"></div></div>'+
+  '<p class="hint">Выпадения случайные и демонстрационные. Предметы существуют только внутри этого макета, не являются предметами Standoff 2 или Telegram и не имеют денежной стоимости.</p>';
+  renderInventory();
+}
+function openCase(id){
+  const selected=cases.find(item=>item.id===id);if(!selected)return;
+  if(state.diamonds<selected.cost){toast("Не хватает алмазов 💎");return;}
+  state.diamonds-=selected.cost;state.opened++;
+  const random=Math.random();let cumulative=0;let drop=selected.items[selected.items.length-1];
+  for(const item of selected.items){cumulative+=item[3];if(random<=cumulative){drop=item;break;}}
+  state.inventory.push({id:String(Date.now())+"-"+Math.random().toString(16).slice(2),name:drop[0],icon:drop[1],value:drop[2],theme:selected.theme});
+  save();gamesPage();toast("Выпало: "+drop[0]+" "+drop[1]);
+}
+function renderInventory(){
+  const el=document.getElementById("inventory");if(!el)return;
+  if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return;}
+  el.innerHTML=state.inventory.map(item=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button onclick="sellItem(\\''+escapeHtml(item.id)+'\\')">Продать</button></div>').join("");
+}
+function sellItem(id){
+  const index=state.inventory.findIndex(item=>String(item.id)===String(id));if(index<0)return;
+  const item=state.inventory.splice(index,1)[0];state.diamonds+=Number(item.value)0;state.sold++;state.earned+=Number(item.value)0;
+  save();gamesPage();toast("Продано за "+item.value+" 💎");
+}
+function bonusPage(){
+  document.getElementById("page").innerHTML=headerBack()+
+  '<h1>🎁 Бонусы</h1><p class="sub">Введи промокод и получи алмазы на баланс.</p>'+
+  '<div class="panel"><h3>Промокод</h3><input class="field" id="promoInput" placeholder="Например, Open" autocomplete="off" maxlength="30">'+
+  '<button class="primary" style="width:100%;margin-top:12px" onclick="redeemPromo()">Активировать</button>'+
+  '<p class="hint">Каждый промокод можно использовать один раз на этом устройстве.</p></div>'+
+  '<div class="panel"><h3>Доступные промокоды</h3><div class="item"><div class="item-info"><b>Open</b><small>Бонус за активацию</small></div><b>+50 💎</b></div>'+
+  '<div class="item"><div class="item-info"><b>2026</b><small>Новогодний бонус</small></div><b>+80 💎</b></div></div>'+
+  '<div class="panel"><h3>Использованные коды</h3><p class="muted">'+(state.usedCodes.length?state.usedCodes.map(escapeHtml).join(", "):"Пока нет использованных промокодов.")+'</p></div>';
+}
+function redeemPromo(){
+  const input=document.getElementById("promoInput");const code=input.value.trim();
+  const rewards={Open:50,"2026":80};
+  if(!Object.prototype.hasOwnProperty.call(rewards,code)){toast("Промокод не найден");return;}
+  if(state.usedCodes.includes(code)){toast("Этот промокод уже использован");return;}
+  state.usedCodes.push(code);state.diamonds+=rewards[code];save();bonusPage();toast("Начислено "+rewards[code]+" 💎");
+  }
+function ratingPage(){
+  const demo=[{name:"Shadow",diamonds:1250},{name:"PixelKing",diamonds:980},{name:"Nova",diamonds:720},
+    {name:state.name,diamonds:state.diamonds,you:true},{name:"Star",diamonds:180}];
+  demo.sort((a,b)=>b.diamonds-a.diamonds);
+  document.getElementById("page").innerHTML=headerBack()+
+  '<h1>🏆 Лидеры по алмазам</h1><p class="sub">Демонстрационный рейтинг. Остальные игроки — примеры, не реальные аккаунты.</p>'+
+  '<div class="panel">'+demo.map((player,index)=>'<div class="leader"><span class="rank">#'+(index+1)+'</span><div class="leader-name"><b>'+escapeHtml(player.name)+'</b>'+(player.you?' <span class="tag">Ты</span>':"")+'</div><b>'+Number(player.diamonds).toLocaleString("ru-RU")+' 💎</b></div>').join("")+'</div>';
+}
 renderBalance();
-</script></body></html>
+</s
