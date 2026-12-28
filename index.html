@@ -3,298 +3,358 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0a12">
-<title>Pixel Stor — Бета-версия</title>
+<meta name="theme-color" content="#07060d">
+<title>Pixel Store — Бета-версия</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#090810;
-  --surface:#141220;
-  --surface2:#1c192b;
-  --line:#ffffff18;
-  --muted:#9892b0;
+  --bg:#06050c;
+  --surface:rgba(22, 19, 36, 0.72);
+  --surface-solid:#141122;
+  --surface2:rgba(33, 28, 54, 0.85);
+  --line:rgba(255, 255, 255, 0.1);
+  --line-bright:rgba(184, 134, 255, 0.38);
+  --muted:#9b94b8;
   --text:#ffffff;
-  --purple:#a879ff;
-  --purple2:#6e38e6;
-  --pink:#f06eff;
-  --cyan:#47e5ff;
-  --gold:#ffd15c;
-  --shadow:0 20px 50px #00000088;
+  --purple:#a855f7;
+  --purple2:#6366f1;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+  --green:#10b981;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
-  margin:0;min-height:100vh;padding-bottom:104px;
-  background:
-    radial-gradient(circle at 15% -5%, #5b28a844, transparent 40%),
-    radial-gradient(circle at 90% 25%, #23479e33, transparent 38%),
-    radial-gradient(circle at 50% 95%, #75227a26, transparent 45%),
-    var(--bg);
+  margin:0;min-height:100vh;padding-bottom:112px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(139, 92, 246, 0.34), transparent),
+    radial-gradient(circle at 92% 28%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(circle at 8% 75%, rgba(236, 72, 153, 0.16), transparent 45%);
   color:var(--text);
   font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x:hidden;
 }
+/* Кибер-сетка на фоне */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:radial-gradient(#ffffff09 1px, transparent 1px);
-  background-size:24px 24px;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(circle at 50% 30%, black 40%, transparent 95%);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%, black 40%, transparent 95%);
 }
+
 button,input{font:inherit}
-button{cursor:pointer;color:inherit;border:0;transition:transform .16s cubic-bezier(.2,.8,.2,1), filter .16s, border-color .2s, box-shadow .2s}
-button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button{
+  cursor:pointer;color:inherit;border:0;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1), filter .18s, border-color .2s, box-shadow .2s, background .2s;
+}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
 
 /* Шапка */
 .header{
-  height:74px;display:flex;align-items:center;justify-content:center;
-  position:sticky;top:0;z-index:10;
-  background:#0d0b16cc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  height:76px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;position:sticky;top:0;z-index:15;
+  background:rgba(9, 8, 18, 0.72);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   border-bottom:1px solid var(--line);
 }
-.brand{display:flex;align-items:center;gap:9px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{
-  font-size:24px;font-weight:900;letter-spacing:-.8px;
-  background:linear-gradient(135deg, #fff 35%, #d5baff);
+  font-size:23px;font-weight:900;letter-spacing:-.8px;
+  background:linear-gradient(135deg, #ffffff 30%, #d8b4fe 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 12px rgba(168, 85, 247, 0.35));
 }
 .logo span{
-  background:linear-gradient(135deg, #b884ff, #f06eff);
+  background:linear-gradient(135deg, #c084fc, #f472b6, #38bdf8);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .beta-badge{
-  font-size:10px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
-  padding:4px 8px;border-radius:8px;
-  background:linear-gradient(135deg, #8e44ff33, #f06eff33);
-  border:1px solid #c68aff66;color:#edd9ff;
-  box-shadow:0 0 16px #a855f733;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;
+  background:linear-gradient(135deg, rgba(168,85,247,0.22), rgba(34,211,238,0.18));
+  border:1px solid rgba(192, 132, 252, 0.45);
+  color:#f3e8ff;
+  box-shadow:0 0 18px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(255,255,255,0.2);
 }
+.beta-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+  animation:pulseDot 2s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.8)}
+}
+
 .profile-short{
-  position:absolute;right:16px;width:44px;height:44px;border-radius:15px;
-  border:1px solid #b78cff55;
-  background:linear-gradient(145deg,#2a2242,#171426);
+  width:44px;height:44px;border-radius:15px;flex:none;
+  border:1px solid rgba(192, 132, 252, 0.35);
+  background:linear-gradient(145deg, rgba(45, 37, 74, 0.9), rgba(20, 17, 34, 0.95));
   display:grid;place-items:center;font-size:21px;
-  box-shadow:0 6px 18px #00000055;
+  box-shadow:0 8px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
 }
 .profile-short.is-vip{
   border:2px solid var(--gold);
-  box-shadow:0 0 16px #ffd15c55;
+  box-shadow:0 0 20px rgba(251, 191, 36, 0.45);
 }
-.profile-short:hover{border-color:var(--purple);transform:translateY(-1px)}
+.profile-short:hover{border-color:var(--cyan);transform:translateY(-2px)}
 
 main,.page{max-width:540px;margin:auto}
 
 /* Карточка баланса */
 .balance{
-  margin:18px 16px 16px;padding:20px;border-radius:26px;
-  background:linear-gradient(135deg, #2d1f4d 0%, #171426 55%, #23193d 100%);
-  border:1px solid #9e6eff4d;
+  margin:18px 16px 18px;padding:22px 20px;border-radius:28px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.28), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgba(34, 211, 238, 0.2), transparent 55%),
+    linear-gradient(135deg, rgba(44, 30, 82, 0.92) 0%, rgba(19, 16, 36, 0.95) 60%, rgba(32, 22, 64, 0.92) 100%);
+  border:1px solid rgba(192, 132, 252, 0.38);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:0 20px 45px #00000077, inset 0 1px 0 #ffffff22;
+  box-shadow:0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   position:relative;overflow:hidden;
 }
-.balance::before{
-  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
-  right:-30px;top:-80px;background:radial-gradient(circle, #b56eff44, transparent 70%);
-  pointer-events:none;
+.balance::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%);
 }
 .balance-info{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
 .balance-icon{
-  width:52px;height:52px;border-radius:18px;
-  background:linear-gradient(145deg, #a879ff33, #5e32b822);
-  border:1px solid #b58aff44;
+  width:54px;height:54px;border-radius:18px;
+  background:linear-gradient(145deg, rgba(168, 85, 247, 0.32), rgba(34, 211, 238, 0.16));
+  border:1px solid rgba(255, 255, 255, 0.18);
   display:grid;place-items:center;font-size:28px;
-  box-shadow:0 8px 20px #7038d433;
+  box-shadow:0 10px 25px rgba(124, 58, 237, 0.35);
+  animation:floatGem 3.6s ease-in-out infinite;
 }
-.balance-label{color:#b7b0cf;font-size:11px;font-weight:700;letter-spacing:1.2px}
+@keyframes floatGem{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+.balance-label{color:#c4b5fd;font-size:11px;font-weight:800;letter-spacing:1.4px}
 .balance-value{
-  font-size:28px;font-weight:900;margin-top:3px;letter-spacing:-.6px;
-  text-shadow:0 2px 14px #a879ff44;
+  font-size:29px;font-weight:900;margin-top:3px;letter-spacing:-.7px;
+  background:linear-gradient(180deg, #ffffff 40%, #e9d5ff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(168, 85, 247, 0.45));
 }
+
 .primary{
-  background:linear-gradient(135deg,#9f67ff,#6c35de);
-  padding:13px 16px;border-radius:15px;font-weight:800;font-size:13px;
-  box-shadow:0 10px 24px #753ee055, inset 0 1px 0 #ffffff33;
+  background:linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  padding:13px 16px;border-radius:16px;font-weight:800;font-size:13px;
+  box-shadow:0 10px 25px rgba(99, 102, 241, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   position:relative;z-index:1;
 }
-.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.primary:active,.case button:active,.shop-btn:active{transform:scale(.97)}
+.primary:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 14px 30px rgba(168, 85, 247, 0.52)}
+.primary:active,.case button:active,.shop-btn:active{transform:scale(.96)}
 
 .gold-btn{
-  background:linear-gradient(135deg,#ffd15c,#e08b14);
-  color:#1a1102;padding:13px 16px;border-radius:15px;font-weight:900;font-size:13px;
-  box-shadow:0 10px 24px #e08b1455, inset 0 1px 0 #ffffff66;
+  background:linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color:#1a1002;padding:13px 16px;border-radius:16px;font-weight:900;font-size:13px;
+  box-shadow:0 10px 25px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
-.gold-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.gold-btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+
+.danger-btn{
+  background:linear-gradient(135deg, #f43f5e, #be123c);
+  padding:12px 15px;border-radius:15px;font-weight:800;font-size:13px;
+  box-shadow:0 8px 20px rgba(244, 63, 94, 0.35);
+}
 
 /* Быстрые кнопки */
-.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 16px 20px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 16px 22px}
 .quick button{
-  height:62px;border-radius:19px;
-  background:linear-gradient(160deg,#211d33,#141220);
+  height:64px;border-radius:20px;
+  background:linear-gradient(165deg, rgba(35, 30, 58, 0.85), rgba(18, 15, 31, 0.92));
   border:1px solid var(--line);font-size:24px;
-  box-shadow:0 8px 20px #00000044, inset 0 1px 0 #ffffff12;
+  box-shadow:0 10px 22px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  position:relative;overflow:hidden;
 }
 .quick button:hover{
-  border-color:#a879ff77;transform:translateY(-3px);
-  box-shadow:0 12px 24px #7c42e833;
+  border-color:rgba(192, 132, 252, 0.55);transform:translateY(-3px);
+  box-shadow:0 14px 28px rgba(139, 92, 246, 0.3);
 }
 
 .content{padding:0 16px}
 .section-label{
   font-size:11px;text-transform:uppercase;letter-spacing:1.6px;
-  color:var(--muted);font-weight:800;margin:2px 4px 12px;
-  display:flex;align-items:center;gap:8px;
+  color:var(--muted);font-weight:800;margin:4px 4px 14px;
+  display:flex;align-items:center;gap:10px;
 }
-.section-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#ffffff1a,transparent)}
+.section-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg, rgba(255,255,255,0.16), transparent)}
 
 /* Баннеры */
 .banner{
-  min-height:152px;border-radius:24px;margin-bottom:14px;padding:22px;
+  min-height:156px;border-radius:26px;margin-bottom:14px;padding:22px;
   position:relative;overflow:hidden;
-  border:1px solid #ffffff22;display:flex;align-items:center;cursor:pointer;
-  isolation:isolate;box-shadow:0 14px 32px #00000055, inset 0 1px 0 #ffffff25;
-  transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, border-color .2s;
+  border:1px solid rgba(255, 255, 255, 0.16);display:flex;align-items:center;cursor:pointer;
+  isolation:isolate;box-shadow:0 16px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s;
 }
-.banner:hover{transform:translateY(-3px);border-color:#ffffff44;box-shadow:0 18px 38px #00000077}
-.banner h2{font-size:26px;font-weight:900;letter-spacing:-.6px;margin:0 0 6px}
-.banner p{color:#ebe6f7;font-size:13px;max-width:205px;line-height:1.45;margin:0;opacity:.9}
+.banner:hover{transform:translateY(-3px);border-color:rgba(255, 255, 255, 0.38);box-shadow:0 22px 44px rgba(0, 0, 0, 0.68)}
+.banner > div:first-child{position:relative;z-index:2;max-width:72%}
+.banner h2{font-size:25px;font-weight:900;letter-spacing:-.6px;margin:0 0 6px}
+.banner p{color:#f3e8ff;font-size:13px;line-height:1.45;margin:0;opacity:.9}
 .banner .open-label{
-  display:inline-flex;align-items:center;margin-top:14px;padding:8px 14px;
-  border-radius:12px;background:#ffffff1c;backdrop-filter:blur(8px);
-  border:1px solid #ffffff22;font-size:12px;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:8px 14px;
+  border-radius:12px;background:rgba(255, 255, 255, 0.14);backdrop-filter:blur(10px);
+  border:1px solid rgba(255, 255, 255, 0.22);font-size:12px;font-weight:800;
 }
 .banner-icon{
-  position:absolute;right:16px;font-size:80px;opacity:.95;
-  filter:drop-shadow(0 12px 20px #00000066);z-index:-1;
-  transition:transform .25s ease;
+  position:absolute;right:16px;font-size:82px;opacity:.95;
+  filter:drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));z-index:1;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none;
 }
-.banner:hover .banner-icon{transform:scale(1.08) rotate(-4deg)}
-.vpn{background:linear-gradient(125deg,#13296e,#2544b8 55%,#111947)}
-.games{background:linear-gradient(125deg,#4b178c,#7d32d6 55%,#270e4d)}
-.shop{background:linear-gradient(125deg,#6e2c14,#b54b16 55%,#471a0e)}
+.banner:hover .banner-icon{transform:scale(1.1) rotate(-5deg)}
+.vpn{background:linear-gradient(125deg, #0f296e 0%, #2563eb 55%, #0e173d 100%)}
+.games{background:linear-gradient(125deg, #4c1d95 0%, #9333ea 55%, #230c47 100%)}
+.shop{background:linear-gradient(125deg, #7c2d12 0%, #ea580c 55%, #3b1206 100%)}
 
 /* Страницы */
 .page{padding:20px 16px}
 .page h1{font-size:28px;font-weight:900;letter-spacing:-.7px;margin:0 0 6px}
-.sub{color:#b7b1cc;line-height:1.5;margin:0 0 18px;font-size:14px}
+.sub{color:#b8b0d4;line-height:1.5;margin:0 0 18px;font-size:14px}
 .panel{
-  background:linear-gradient(160deg,#1c192b,#13111d);
-  border:1px solid var(--line);padding:18px;border-radius:22px;margin:12px 0;
-  box-shadow:0 12px 30px #00000044, inset 0 1px 0 #ffffff10;
+  background:linear-gradient(165deg, rgba(30, 26, 51, 0.86), rgba(18, 15, 31, 0.94));
+  backdrop-filter:blur(16px);
+  border:1px solid var(--line);padding:18px;border-radius:24px;margin:12px 0;
+  box-shadow:0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 .panel h3{margin:0 0 10px;font-size:16px;font-weight:800}
 .muted{color:var(--muted);font-size:13px}
 .back{
-  background:#1f1b2e;border:1px solid #ffffff1f;padding:10px 15px;
-  border-radius:13px;margin-bottom:16px;font-weight:700;font-size:13px;
+  background:rgba(32, 28, 54, 0.85);border:1px solid var(--line);padding:10px 15px;
+  border-radius:14px;margin-bottom:16px;font-weight:700;font-size:13px;
 }
-.back:hover{background:#29243d;border-color:#a879ff66}
+.back:hover{background:rgba(48, 41, 80, 0.95);border-color:var(--line-bright)}
 
 /* VIP карточка в магазине */
 .vip-card{
-  background:linear-gradient(135deg, #3b2810 0%, #1c1524 55%, #33200c 100%);
-  border:1px solid #ffd15c66;border-radius:24px;padding:20px;margin-bottom:16px;
-  box-shadow:0 16px 40px #00000077, inset 0 1px 0 #ffd15c44;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.25), transparent 50%),
+    linear-gradient(135deg, #3b260b 0%, #1d1528 55%, #2e1c09 100%);
+  border:1px solid rgba(251, 191, 36, 0.48);border-radius:26px;padding:20px;margin-bottom:18px;
+  box-shadow:0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(253, 224, 71, 0.35);
   position:relative;overflow:hidden;
 }
 .vip-card::before{
-  content:"👑";position:absolute;right:12px;top:10px;font-size:74px;opacity:.16;pointer-events:none;
+  content:"👑";position:absolute;right:12px;top:10px;font-size:78px;opacity:.16;pointer-events:none;
 }
 .vip-pill{
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:10px;
-  background:#ffd15c24;border:1px solid #ffd15c55;color:var(--gold);
+  background:rgba(251, 191, 36, 0.16);border:1px solid rgba(251, 191, 36, 0.42);color:var(--gold);
   font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;
 }
-.vip-card h2{margin:0 0 8px;font-size:22px;font-weight:900;color:#fff7e0}
-.vip-perks{margin:0 0 16px;padding-left:18px;color:#e6dcc3;font-size:13px;line-height:1.6}
+.vip-card h2{margin:0 0 8px;font-size:22px;font-weight:900;color:#fef3c7}
+.vip-perks{margin:0 0 16px;padding-left:18px;color:#ede2c5;font-size:13px;line-height:1.65}
 
 /* Сетка кейсов и товаров магазина */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .case,.shop-card{
-  background:linear-gradient(165deg,#231d36,#141220);
-  border:1px solid #7855b844;border-radius:22px;padding:13px;min-width:0;
-  box-shadow:0 12px 28px #00000055, inset 0 1px 0 #ffffff16;
+  background:linear-gradient(165deg, rgba(36, 30, 61, 0.9), rgba(18, 15, 31, 0.96));
+  border:1px solid rgba(139, 92, 246, 0.26);border-radius:24px;padding:13px;min-width:0;
+  box-shadow:0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition:transform .2s, border-color .2s, box-shadow .2s;
   display:flex;flex-direction:column;
 }
-.case:hover,.shop-card:hover{border-color:#b382ff99;transform:translateY(-3px);box-shadow:0 16px 34px #6b32d433}
+.case:hover,.shop-card:hover{
+  border-color:rgba(192, 132, 252, 0.62);transform:translateY(-3px);
+  box-shadow:0 18px 36px rgba(124, 58, 237, 0.25);
+}
 .case-art{
-  height:96px;border-radius:16px;display:grid;place-items:center;font-size:50px;
+  height:98px;border-radius:18px;display:grid;place-items:center;font-size:50px;
   margin-bottom:12px;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 50% 30%,#774bc455,#1c172e 75%);
-  border:1px solid #ffffff12;
+  background:radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.35), rgba(24, 20, 42, 0.9) 75%);
+  border:1px solid rgba(255, 255, 255, 0.08);
 }
 .case h3,.shop-card h3{font-size:15px;font-weight:800;margin:0 0 4px}
-.case p,.shop-card p{font-size:12px;color:#b5aec9;margin:0 0 8px;line-height:1.4;flex:1}
+.case p,.shop-card p{font-size:12px;color:#b8b0d4;margin:0 0 10px;line-height:1.4;flex:1}
 .case-price{
-  display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;color:#e7d6ff;
-  background:#a879ff22;border:1px solid #a879ff44;padding:3px 9px;border-radius:9px;margin-bottom:10px;
+  display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;color:#f3e8ff;
+  background:rgba(168, 85, 247, 0.18);border:1px solid rgba(168, 85, 247, 0.38);
+  padding:4px 10px;border-radius:10px;margin-bottom:10px;
 }
 .case button,.shop-btn{
-  width:100%;font-size:12px;padding:11px 8px;border-radius:13px;
-  background:linear-gradient(135deg,#965ef7,#5d29cc);font-weight:800;
-  box-shadow:0 6px 18px #6d36db44, inset 0 1px 0 #ffffff33;
+  width:100%;font-size:12px;padding:11px 8px;border-radius:14px;
+  background:linear-gradient(135deg, #a855f7, #6366f1);font-weight:800;
+  box-shadow:0 6px 18px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .case button:hover,.shop-btn:hover{filter:brightness(1.1)}
-.shop-btn.owned{background:#262238;box-shadow:none;color:#a59ec2;border:1px solid #ffffff1a}
+.shop-btn.owned{background:rgba(38, 34, 58, 0.9);box-shadow:none;color:#a59ec2;border:1px solid var(--line)}
 
 /* Инвентарь */
-.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
 .item:last-child{border:0;padding-bottom:2px}
 .item-art{
-  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
-  font-size:25px;background:linear-gradient(145deg,#2e2447,#1c172b);
-  border:1px solid #ffffff18;flex:none;
+  width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+  font-size:25px;background:linear-gradient(145deg, #2e254d, #1b162e);
+  border:1px solid rgba(255, 255, 255, 0.12);flex:none;
 }
 .item-info{flex:1;min-width:0}
 .item-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item-info small{color:#a8a1bf;font-size:12px;display:block;margin-top:3px}
 .item button{
-  background:linear-gradient(135deg,#834de8,#5f2dc7);border-radius:11px;
-  padding:9px 13px;font-size:12px;font-weight:800;
+  background:linear-gradient(135deg, #10b981, #059669);border-radius:12px;
+  padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(16, 185, 129, 0.28);
 }
 
 /* Профиль и поля */
 .avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .avatar-choice{
-  padding:10px;background:#201c30;border:2px solid transparent;
-  border-radius:16px;font-size:34px;position:relative;
+  padding:11px;background:rgba(32, 28, 52, 0.9);border:2px solid transparent;
+  border-radius:18px;font-size:34px;position:relative;
 }
-.avatar-choice.selected{border-color:#c28aff;background:#3a2857;box-shadow:0 0 20px #9c5eff33}
-.avatar-choice.locked{opacity:.5}
+.avatar-choice.selected{border-color:#c084fc;background:rgba(76, 45, 122, 0.75);box-shadow:0 0 22px rgba(168, 85, 247, 0.35)}
+.avatar-choice.locked{opacity:.48}
+.avatar-choice.locked::after{
+  content:"🔒";position:absolute;right:6px;bottom:6px;font-size:13px;
+}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{
-  background:linear-gradient(160deg,#201c30,#161322);
-  border:1px solid var(--line);padding:14px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(32, 28, 52, 0.9), rgba(20, 17, 34, 0.95));
+  border:1px solid var(--line);padding:15px;border-radius:18px;
 }
 .stat strong{font-size:21px;font-weight:900;display:block;margin-top:5px}
 .field-row{display:flex;gap:8px;margin-top:8px}
 .field{
-  width:100%;padding:13px 14px;border-radius:14px;background:#0d0b14;
-  color:white;border:1px solid #594575;outline:none;
+  width:100%;padding:13px 14px;border-radius:15px;background:rgba(10, 9, 18, 0.9);
+  color:white;border:1px solid rgba(139, 92, 246, 0.35);outline:none;
 }
-.field:focus{border-color:#b784ff;box-shadow:0 0 0 3px #a879ff22}
-.leader{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34, 211, 238, 0.16)}
+.leader{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
 .leader:last-child{border:0}
-.rank{width:28px;color:#cfaeff;font-weight:900}
-.leader-name{flex:1;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
-.tag{font-size:11px;font-weight:800;border-radius:10px;padding:4px 9px;background:#a879ff24;border:1px solid #a879ff44;color:#e3ccff;white-space:nowrap}
-.vip-tag{font-size:10px;font-weight:900;border-radius:7px;padding:2px 6px;background:#ffd15c26;border:1px solid #ffd15c66;color:var(--gold)}
+.leader.is-me{background:rgba(168, 85, 247, 0.14);margin:0 -10px;padding:12px 10px;border-radius:16px}
+.rank{width:28px;color:#d8b4fe;font-weight:900}
+.leader-name{flex:1;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;font-weight:800;border-radius:10px;padding:4px 9px;background:rgba(168, 85, 247, 0.18);border:1px solid rgba(168, 85, 247, 0.38);color:#f3e8ff;white-space:nowrap}
+.vip-tag{font-size:10px;font-weight:900;border-radius:7px;padding:2px 6px;background:rgba(251, 191, 36, 0.18);border:1px solid rgba(251, 191, 36, 0.48);color:var(--gold)}
 .hint{font-size:12px;color:#8e88a6;line-height:1.5;margin-top:12px}
 
 /* Ежедневный бонус */
 .daily-box{
-  background:linear-gradient(135deg,#232952,#181529);
-  border:1px solid #6b8cff55;border-radius:22px;padding:18px;margin-bottom:14px;
+  background:linear-gradient(135deg, rgba(37, 45, 92, 0.9), rgba(22, 19, 41, 0.95));
+  border:1px solid rgba(56, 189, 248, 0.38);border-radius:24px;padding:18px;margin-bottom:14px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 14px 32px rgba(0, 0, 0, 0.45);
 }
 .daily-box h3{margin:0 0 4px;font-size:17px}
 
-/* Нижняя навигация */
+/* Нижняя плавающая навигация */
 .nav{
-  position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:540px;height:80px;
-  background:#110f1ce6;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid var(--line);display:flex;justify-content:space-around;
-  align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom);
+  position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:516px;height:72px;
+  background:rgba(18, 15, 32, 0.84);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255, 255, 255, 0.13);
+  border-radius:24px;
+  box-shadow:0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display:flex;justify-content:space-around;align-items:center;z-index:15;
 }
 .nav button{
   background:none;color:#8f89a6;flex:1;font-size:11px;font-weight:700;
@@ -302,33 +362,34 @@ main,.page{max-width:540px;margin:auto}
   position:relative;
 }
 .nav strong{font-size:21px;transition:transform .2s}
-.nav button.active{color:#d3b0ff}
+.nav button.active{color:#e9d5ff}
 .nav button.active strong{transform:translateY(-2px)}
 .nav button.active::after{
-  content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;
-  background:linear-gradient(90deg,#a879ff,#f06eff);box-shadow:0 2px 10px #b77bff;
+  content:"";position:absolute;bottom:6px;width:22px;height:3px;border-radius:999px;
+  background:linear-gradient(90deg, var(--purple), var(--cyan));
+  box-shadow:0 0 12px var(--purple);
 }
 
 .toast{
-  position:fixed;bottom:94px;left:50%;transform:translateX(-50%);
-  background:#1f1a30f2;backdrop-filter:blur(12px);padding:12px 18px;
-  border-radius:14px;z-index:40;border:1px solid #9b6dff66;display:none;
-  white-space:normal;text-align:center;max-width:90vw;font-size:13px;font-weight:600;
-  box-shadow:0 14px 35px #00000088;
+  position:fixed;bottom:98px;left:50%;transform:translateX(-50%);
+  background:rgba(28, 23, 48, 0.94);backdrop-filter:blur(14px);padding:12px 18px;
+  border-radius:16px;z-index:40;border:1px solid rgba(192, 132, 252, 0.45);display:none;
+  white-space:normal;text-align:center;max-width:90vw;font-size:13px;font-weight:700;
+  box-shadow:0 16px 38px rgba(0, 0, 0, 0.72);
 }
 .empty{color:#9892b0;text-align:center;padding:24px 10px;font-size:13px}
 [hidden]{display:none!important}
 
 /* Колесо фортуны */
 .wheel-modal{
-  position:fixed;inset:0;background:#07060ce8;backdrop-filter:blur(14px);
+  position:fixed;inset:0;background:rgba(5, 4, 12, 0.88);backdrop-filter:blur(16px);
   z-index:30;display:grid;place-items:center;padding:16px;
 }
 .wheel-card{
-  width:100%;max-width:368px;
-  background:linear-gradient(165deg,#211b36,#12101c);
-  border:1px solid #8c62d966;border-radius:28px;padding:22px 18px;text-align:center;
-  box-shadow:0 28px 70px #000000aa, inset 0 1px 0 #ffffff22;
+  width:100%;max-width:372px;
+  background:linear-gradient(165deg, rgba(35, 29, 61, 0.96), rgba(16, 13, 28, 0.98));
+  border:1px solid rgba(192, 132, 252, 0.4);border-radius:30px;padding:22px 18px;text-align:center;
+  box-shadow:0 30px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .wheel-title{margin:0 0 3px;font-size:21px;font-weight:900}
 .wheel-sub{margin:0 0 18px;color:var(--muted);font-size:13px}
@@ -338,76 +399,77 @@ main,.page{max-width:540px;margin:auto}
   width:0;height:0;
   border-left:15px solid transparent;border-right:15px solid transparent;
   border-top:26px solid var(--gold);
-  filter:drop-shadow(0 4px 10px #ffd15c88);z-index:5;
+  filter:drop-shadow(0 4px 12px rgba(251, 191, 36, 0.65));z-index:5;
 }
 .wheel-disc{
   width:100%;height:100%;border-radius:50%;
   border:7px solid #3c2c5e;
-  box-shadow:0 0 0 3px #8e5ef055, 0 16px 36px #00000088, inset 0 0 28px #00000088;
+  box-shadow:0 0 0 3px rgba(168, 85, 247, 0.35), 0 18px 40px rgba(0, 0, 0, 0.7), inset 0 0 28px rgba(0, 0, 0, 0.7);
   position:relative;overflow:hidden;will-change:transform;
   background:conic-gradient(
-    #2d3b6e 0deg 90deg,
-    #58358f 90deg 180deg,
-    #9e2d74 180deg 270deg,
-    #c97518 270deg 360deg
+    #2563eb 0deg 90deg,
+    #7c3aed 90deg 180deg,
+    #db2777 180deg 270deg,
+    #d97706 270deg 360deg
   );
 }
 .wheel-disc::before{
   content:"";position:absolute;inset:0;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,transparent 0deg 88.8deg,#ffffff33 88.8deg 90deg);
+  background:repeating-conic-gradient(from 0deg,transparent 0deg 88.8deg,rgba(255,255,255,0.22) 88.8deg 90deg);
 }
 .wheel-sector{
   position:absolute;top:50%;left:50%;width:88px;margin-left:-44px;margin-top:-30px;
   text-align:center;pointer-events:none;
 }
-.wheel-sector-icon{font-size:33px;line-height:1.1;filter:drop-shadow(0 4px 8px #00000088)}
+.wheel-sector-icon{font-size:33px;line-height:1.1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.65))}
 .wheel-sector-price{
-  font-size:11px;font-weight:800;background:#00000066;border:1px solid #ffffff1f;
+  font-size:11px;font-weight:800;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.16);
   padding:2px 7px;border-radius:8px;display:inline-block;margin-top:4px;
 }
 .wheel-hub{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:58px;height:58px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#443369,#181426);
-  border:4px solid #a879ff;display:grid;place-items:center;
-  font-size:24px;box-shadow:0 0 20px #9b6dff66;z-index:4;
+  background:radial-gradient(circle at 35% 35%,#4c3878,#181426);
+  border:4px solid #c084fc;display:grid;place-items:center;
+  font-size:24px;box-shadow:0 0 24px rgba(168, 85, 247, 0.55);z-index:4;
 }
 .wheel-result{
-  min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#161322;border:1px solid #ffffff18;border-radius:18px;padding:12px 14px;margin-bottom:14px;
+  min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(20, 17, 34, 0.9);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;
 }
 .wheel-result.won{
-  border-color:#b382ff;
-  background:linear-gradient(135deg,#332157,#191529);
-  box-shadow:0 8px 24px #884ef033;
+  border-color:#c084fc;
+  background:linear-gradient(135deg, rgba(67, 38, 117, 0.9), rgba(24, 19, 43, 0.95));
+  box-shadow:0 8px 28px rgba(168, 85, 247, 0.3);
   animation:popIn .35s cubic-bezier(.2,.9,.3,1.2);
 }
 .wheel-result-name{font-size:16px;font-weight:900;margin-top:3px}
 .wheel-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .btn-sell-now{
-  background:linear-gradient(135deg,#257a5b,#195942);
-  border:1px solid #5ee6b344;padding:13px 10px;border-radius:15px;font-weight:800;font-size:13px;
+  background:linear-gradient(135deg, #10b981, #047857);
+  border:1px solid rgba(110, 231, 183, 0.35);padding:13px 10px;border-radius:15px;font-weight:800;font-size:13px;
 }
 .btn-sell-now:hover{filter:brightness(1.1)}
 @keyframes popIn{0%{transform:scale(.88);opacity:.4}100%{transform:scale(1);opacity:1}}
 
 @media(min-width:700px){
   body{max-width:540px;margin:auto;border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
-  .nav{left:50%;transform:translateX(-50%)}
 }
-@media(max-width:360px){
-  .balance{padding:15px}.balance-value{font-size:23px}.primary{padding:11px 12px;font-size:12px}
-  .banner-icon{right:10px;font-size:66px}.banner h2{font-size:23px}
+@media(max-width:380px){
+  .logo{font-size:20px}
+  .beta-badge{font-size:9px;padding:3px 7px}
+  .balance{padding:16px}.balance-value{font-size:24px}.primary{padding:11px 12px;font-size:12px}
+  .banner-icon{right:10px;font-size:66px}.banner h2{font-size:22px}
 }
 </style>
 </head>
 <body>
 <header class="header">
   <div class="brand">
-    <div class="logo">Pixel <span>Stor</span></div>
-    <span class="beta-badge">Бета-версия</span>
+    <div class="logo">Pixel <span>Store</span></div>
+    <span class="beta-badge"><span class="beta-dot"></span>Бета-версия</span>
   </div>
-  <button class="profile-short" data-page="profile" aria-label="Открыть профиль" id="headerAvatar">👤</button>
+  <button class="profile-short" data-page="profile" aria-label="Открыть профиль" id="headerAvatar">👾</button>
 </header>
 
 <main id="home">
@@ -426,7 +488,7 @@ main,.page{max-width:540px;margin:auto}
     <button data-page="rating" aria-label="Рейтинг">🏆</button>
   </div>
   <div class="content">
-    <div class="section-label">Открой для себя Pixel Stor</div>
+    <div class="section-label">Открой для себя Pixel Store — Бета-версия</div>
     <section class="banner vpn" data-page="vpn"><div><h2>VPN</h2><p>Быстрый и безопасный VPN для твоих устройств</p><span class="open-label">Открыть раздел ›</span></div><div class="banner-icon">🛡️</div></section>
     <section class="banner games" data-page="games"><div><h2>Игры и кейсы</h2><p>Крути колесо фортуны Standoff 2 и Telegram</p><span class="open-label">Открыть раздел ›</span></div><div class="banner-icon">🎮</div></section>
     <section class="banner shop" data-page="shop"><div><h2>Магазин игры</h2><p>VIP-статус, наборы алмазов и эксклюзивные предметы</p><span class="open-label">Открыть раздел ›</span></div><div class="banner-icon">🛒</div></section>
@@ -466,6 +528,7 @@ main,.page{max-width:540px;margin:auto}
 "use strict";
 const BASE_AVATARS = ["👾","🤖","👻","🐸","🦊","🐼"];
 const VIP_AVATARS = ["👑","🐉","⚡"];
+const ALL_AVATARS = [...BASE_AVATARS, ...VIP_AVATARS];
 const PROMO_CODES = { "PIXEL100": 100, "START50": 50 };
 const VIP_COST = 500;
 
@@ -476,23 +539,33 @@ const SHOP_ITEMS = [
   { id:"item_crown", title:"Корона Императора", desc:"Редкий сувенир с высокой ценой продажи", icon:"🏆", price:400, type:"inventory", value:380, theme:"Магазин" }
 ];
 
+const LEADERBOARD_BOTS = [
+  { name:"CyberWolf", avatar:"🐉", score:2450, isVip:true },
+  { name:"NeonStrike", avatar:"⚡", score:1820, isVip:true },
+  { name:"ShadowFox", avatar:"🦊", score:1340, isVip:false },
+  { name:"GhostPixel", avatar:"👻", score:890, isVip:false },
+  { name:"BotMaster", avatar:"🤖", score:540, isVip:false }
+];
+
 const defaultState = {
-  diamonds:250, avatar:0, opened:0, sold:0, earned:0,
+  diamonds:250, avatar:"👾", opened:0, sold:0, earned:0,
   inventory:[], usedCodes:[], ownedShop:[], name:"Игрок Pixel",
   isVip:false, lastDailyDate:""
 };
+
 let state = loadState();
 let toastTimer = null;
 let adminUnlocked = false;
 let isSpinning = false;
 let lastWonItemId = null;
+let wheelRotation = 0;
 const ADMIN_CODE = "2804";
 
-function getAvailableAvatars(){
-  const list = [...BASE_AVATARS];
-  if(state.isVip) list.push(...VIP_AVATARS);
-  else if(state.ownedShop.includes("avatar_dragon")) list.push("🐉");
-  return list;
+function isAvatarUnlocked(avatar){
+  if(BASE_AVATARS.includes(avatar)) return true;
+  if(state.isVip) return true;
+  if(avatar === "🐉" && state.ownedShop.includes("avatar_dragon")) return true;
+  return false;
 }
 
 function loadState(){
@@ -509,11 +582,19 @@ function loadState(){
         name:typeof item.name==="string"?item.name.slice(0,80):"Предмет",
         icon:typeof item.icon==="string"?item.icon.slice(0,12):"🎁",
         value:numberOr(item.value),
-        theme:typeof item.theme==="string"?item.theme.slice(0,40):"Pixel Stor"
+        theme:typeof item.theme==="string"?item.theme.slice(0,40):"Pixel Store"
       })):[];
+
+    let avatar = defaultState.avatar;
+    if(typeof saved.avatar === "string" && ALL_AVATARS.includes(saved.avatar)){
+      avatar = saved.avatar;
+    }else if(typeof saved.avatar === "number" && ALL_AVATARS[saved.avatar]){
+      avatar = ALL_AVATARS[saved.avatar];
+    }
+
     return {
       diamonds:numberOr(saved.diamonds,defaultState.diamonds),
-      avatar:numberOr(saved.avatar,0),
+      avatar,
       opened:numberOr(saved.opened),
       sold:numberOr(saved.sold),
       earned:numberOr(saved.earned),
@@ -524,7 +605,9 @@ function loadState(){
       isVip:Boolean(saved.isVip),
       lastDailyDate:typeof saved.lastDailyDate==="string"?saved.lastDailyDate:""
     };
-  }catch(error){ return {...defaultState,inventory:[],usedCodes:[],ownedShop:[]}; }
+  }catch(error){
+    return {...defaultState,inventory:[],usedCodes:[],ownedShop:[]};
+  }
 }
 
 function save(){
@@ -537,10 +620,10 @@ function save(){
 }
 
 function renderBalance(){
-  const avatars = getAvailableAvatars();
+  if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
   document.getElementById("balanceValue").textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
   const headerAv = document.getElementById("headerAvatar");
-  headerAv.textContent = avatars[state.avatar] || avatars[0];
+  headerAv.textContent = state.avatar;
   headerAv.classList.toggle("is-vip", state.isVip);
 }
 
@@ -553,7 +636,7 @@ function toast(message){
 
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
 
@@ -584,6 +667,7 @@ function openPage(key){
   document.getElementById("home").hidden=true;
   const page=document.getElementById("page");page.hidden=false;
   document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
+  window.scrollTo({top:0,behavior:"instant"});
   switch(key){
     case "profile":profilePage();break;
     case "admin":adminPage();break;
@@ -591,7 +675,7 @@ function openPage(key){
     case "shop":shopPage();break;
     case "bonus":bonusPage();break;
     case "rating":ratingPage();break;
-    case "vpn":page.innerHTML=headerBack()+'<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN</p><div class="panel"><h3>VPN в разработке</h3><p class="muted">Мы готовим этот раздел в рамках бета-теста. Подключение серверов и тарифов появится позже.</p><span class="tag">Бета-тест</span></div>';break;
+    case "vpn":page.innerHTML=headerBack()+'<h1>🛡️ VPN</h1><p class="sub">Быстрый и безопасный VPN — Бета-версия</p><div class="panel"><h3>VPN в разработке</h3><p class="muted">Мы готовим этот раздел в рамках бета-теста Pixel Store. Подключение серверов и тарифов появится в ближайших обновлениях.</p><span class="tag">Бета-тест</span></div>';break;
     default:tab("home");
   }
 }
@@ -601,40 +685,67 @@ function tab(key){
     document.getElementById("home").hidden=false;
     document.getElementById("page").hidden=true;
     document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="home"));
+    window.scrollTo({top:0,behavior:"instant"});
   }else openPage(key);
 }
 
 function profilePage(){
   const page=document.getElementById("page");
-  const avatars = getAvailableAvatars();
-  if(state.avatar >= avatars.length) state.avatar = 0;
+  if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
 
   page.innerHTML=headerBack()+
   '<h1>👤 Профиль</h1><p class="sub">Настрой свой никнейм, аватар и следи за статистикой.</p>'+
-  '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:43px;background:#2b2145;border:2px solid '+(state.isVip?"#ffd15c":"#a56aff")+'">'+
-  escapeHtml(avatars[state.avatar]||avatars[0])+'</div><div><h2 style="font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:7px">'+escapeHtml(state.name)+(state.isVip?' <span class="vip-tag">VIP</span>':'')+'</h2><span class="tag">'+(state.isVip?"VIP Бета-тестер":"Бета-тестер Pixel Stor")+'</span></div></div>'+
+  '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:43px;background:#2b2145;border:2px solid '+(state.isVip?"#fbbf24":"#a855f7")+'">'+
+  escapeHtml(state.avatar)+'</div><div><h2 style="font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:7px">'+escapeHtml(state.name)+(state.isVip?' <span class="vip-tag">VIP</span>':'')+'</h2><span class="tag">'+(state.isVip?"VIP Бета-тестер":"Бета-тестер Pixel Store")+'</span></div></div>'+
   '<div style="margin-top:16px"><label class="muted" for="nicknameInput">Никнейм игрока</label>'+
   '<div class="field-row"><input class="field" id="nicknameInput" maxlength="24" placeholder="Введи новый ник" value="'+escapeHtml(state.name)+'">'+
   '<button class="primary" style="white-space:nowrap" data-action="save-nickname">Сохранить</button></div></div>'+
-  '<p class="muted" style="margin-top:17px">Выбери аватар профиля '+(state.isVip?"(включая VIP-аватары)":"")+'</p><div class="avatar-grid" style="margin-top:10px">'+
-  avatars.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" data-avatar="'+index+'" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
+  '<p class="muted" style="margin-top:17px">Выбери аватар профиля '+(state.isVip?"(все VIP-аватары открыты)":"(🔒 доступны с VIP или в магазине)")+'</p><div class="avatar-grid" style="margin-top:10px">'+
+  ALL_AVATARS.map(avatar=>{
+    const unlocked = isAvatarUnlocked(avatar);
+    return '<button class="avatar-choice '+(state.avatar===avatar?"selected":"")+(unlocked?"":" locked")+'" data-avatar="'+escapeHtml(avatar)+'" aria-label="Выбрать аватар '+escapeHtml(avatar)+'">'+avatar+'</button>';
+  }).join("")+
   '</div></div><div class="stats">'+
   '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
   '<div class="stat"><span class="muted">Открыто кейсов</span><strong>'+state.opened+'</strong></div>'+
   '<div class="stat"><span class="muted">Продано предметов</span><strong>'+state.sold+'</strong></div>'+
   '<div class="stat"><span class="muted">Получено с продаж</span><strong>'+state.earned+' 💎</strong></div></div>'+
   '<p class="hint">Статистика, VIP-статус и никнейм бета-версии сохраняются локально в этом браузере.</p>'+
-  '<div class="panel"><h3>⚙️ Администрирование</h3><p class="muted">Вход в панель администратора.</p><button class="primary" style="width:100%" data-page="admin">Открыть админ-панель</button></div>';
+  '<div class="panel"><h3>⚙️ Администрирование</h3><p class="muted">Вход в панель администратора бета-версии.</p><button class="primary" style="width:100%" data-page="admin">Открыть админ-панель</button></div>';
 }
 
-function chooseAvatar(index){state.avatar=index;save();profilePage();toast("Аватар обновлён");}
+function chooseAvatar(avatar){
+  if(!ALL_AVATARS.includes(avatar)) return;
+  if(!isAvatarUnlocked(avatar)){
+    toast("Этот аватар доступен с VIP-статусом или в магазине");
+    return;
+  }
+  state.avatar=avatar;
+  save();
+  profilePage();
+  toast("Аватар обновлён");
+}
+
+function saveNickname(){
+  const input = document.getElementById("nicknameInput");
+  if(!input) return;
+  const val = input.value.trim().slice(0,24);
+  if(!val){
+    toast("Введите корректный никнейм");
+    return;
+  }
+  state.name = val;
+  save();
+  profilePage();
+  toast("Никнейм сохранён");
+}
 
 function shopPage(){
   document.getElementById("page").innerHTML = headerBack() +
     '<h1>🛒 Магазин игры</h1><p class="sub">Покупай VIP-статус, наборы алмазов и эксклюзивные предметы.</p>' +
     '<div class="vip-card">' +
       '<div class="vip-pill">👑 Привилегия</div>' +
-      '<h2>VIP-статус Pixel Stor</h2>' +
+      '<h2>VIP-статус Pixel Store</h2>' +
       '<ul class="vip-perks">' +
         '<li><b>+20% к продаже</b> всех предметов из кейсов</li>' +
         '<li><b>Удвоенный ежедневный бонус</b> (150 💎 вместо 75 💎)</li>' +
@@ -715,292 +826,25 @@ function gamesPage(){
   renderInventory();
 }
 
-function openCase(id){
-  if(isSpinning) return;
-  const selected = cases.find(item => item.id === id);
-  if(!selected) return;
-  if(state.diamonds < selected.cost){
-    toast("Не хватает алмазов 💎");
-    return;
-  }
-
-  state.diamonds -= selected.cost;
-  state.opened++;
-
-  const random = Math.random();
-  let cumulative = 0;
-  let winIndex = selected.items.length - 1;
-  for(let i = 0; i < selected.items.length; i++){
-    cumulative += selected.items[i][3];
-    if(random <= cumulative){
-      winIndex = i;
-      break;
-    }
-  }
-  const drop = selected.items[winIndex];
-  const itemId = String(Date.now()) + "-" + Math.random().toString(16).slice(2);
-  lastWonItemId = itemId;
-
-  state.inventory.push({
-    id: itemId,
-    name: drop[0],
-    icon: drop[1],
-    value: drop[2],
-    theme: selected.theme
-  });
-  save();
-
-  spinFortuneWheel(selected, winIndex, drop);
-}
-
-function spinFortuneWheel(selectedCase, winIndex, drop){
-  isSpinning = true;
-  const modal = document.getElementById("wheelModal");
-  const disc = document.getElementById("wheelDisc");
-  const resultBox = document.getElementById("wheelResult");
-  const closeBtn = document.getElementById("wheelCloseBtn");
-  const sellBtn = document.getElementById("wheelSellBtn");
-
-  document.getElementById("wheelCaseTitle").textContent = selectedCase.title;
-  document.getElementById("wheelCaseTheme").textContent = selectedCase.theme;
-  document.getElementById("wheelHub").textContent = selectedCase.icon;
-
-  const count = selectedCase.items.length;
-  const step = 360 / count;
-  disc.innerHTML = selectedCase.items.map((item, idx) => {
-    const angle = idx * step + step / 2;
-    return `<div class="wheel-sector" style="transform: rotate(${angle}deg) translateY(-78px)">
-      <div class="wheel-sector-icon">${item[1]}</div>
-      <div class="wheel-sector-price">${getSellPrice(item[2])} 💎</div>
-    </div>`;
-  }).join("");
-
-  disc.style.transition = "none";
-  disc.style.transform = "rotate(0deg)";
-  resultBox.className = "wheel-result";
-  resultBox.innerHTML = '<span class="muted">Колесо фортуны вращается...</span>';
-  closeBtn.disabled = true;
-  sellBtn.disabled = true;
-  sellBtn.textContent = "Продать";
-  modal.hidden = false;
-
-  const sectorCenter = winIndex * step + step / 2;
-  const randomOffset = (Math.random() - 0.5) * (step * 0.55);
-  const fullSpins = 360 * 6;
-  const finalAngle = fullSpins + (360 - sectorCenter) + randomOffset;
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      disc.style.transition = "transform 4.2s cubic-bezier(0.12, 0.85, 0.18, 1)";
-      disc.style.transform = `rotate(${finalAngle}deg)`;
-    });
-  });
-
-  setTimeout(() => {
-    const finalSellPrice = getSellPrice(drop[2]);
-    resultBox.className = "wheel-result won";
-    resultBox.innerHTML = `
-      <span class="muted">Ваш выигрыш:</span>
-      <div class="wheel-result-name">${drop[1]} ${escapeHtml(drop[0])}</div>
-    `;
-    closeBtn.disabled = false;
-    sellBtn.disabled = false;
-    sellBtn.textContent = `Продать (${finalSellPrice} 💎)`;
-    isSpinning = false;
-    gamesPage();
-  }, 4300);
-}
-
 function renderInventory(){
-  const el=document.getElementById("inventory");if(!el)return;
-  if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return;}
-  el.innerHTML=state.inventory.map((item,index)=>{
+  const container = document.getElementById("inventory");
+  if(!container) return;
+  if(!state.inventory.length){
+    container.innerHTML = '<div class="empty">Инвентарь пока пуст. Открой кейс или загляни в магазин!</div>';
+    return;
+  }
+  container.innerHTML = state.inventory.map(item => {
     const sellPrice = getSellPrice(item.value);
-    return '<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+sellPrice+' 💎'+(state.isVip?' (VIP)':'')+'</small></div><button data-sell-index="'+index+'">Продать</button></div>';
+    return '<div class="item">' +
+      '<div class="item-art">'+escapeHtml(item.icon)+'</div>' +
+      '<div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' • Цена: '+sellPrice+' 💎</small></div>' +
+      '<button data-sell="'+escapeHtml(item.id)+'">Продать +'+sellPrice+' 💎</button>' +
+    '</div>';
   }).join("");
 }
 
-function sellItemAt(index){
-  if(!Number.isInteger(index)||index<0||index>=state.inventory.length)return;
-  sellItem(state.inventory[index].id);
-}
-
-function sellItem(id){
-  const index=state.inventory.findIndex(item=>String(item.id)===String(id));if(index<0)return;
-  const item=state.inventory.splice(index,1)[0];
-  const val=getSellPrice(item.value);
-  state.diamonds+=val;state.sold++;state.earned+=val;
-  save();gamesPage();toast("Продано за "+val+" 💎");
-}
-
-function bonusPage(){
-  const today = getTodayKey();
-  const claimedToday = state.lastDailyDate === today;
-  const dailyReward = state.isVip ? 150 : 75;
-
-  document.getElementById("page").innerHTML=headerBack()+
-    '<h1>🎁 Бонусы</h1><p class="sub">Забирай ежедневную награду и активируй промокоды.</p>'+
-    '<div class="daily-box">'+
-      '<div>'+
-        '<h3>📅 Ежедневный бонус</h3>'+
-        '<p class="muted" style="margin:0">Награда сегодня: <b>+'+dailyReward+' 💎</b>'+(state.isVip?' <span class="vip-tag">x2 VIP</span>':'')+'</p>'+
-      '</div>'+
-      (claimedToday
-        ? '<button class="back" style="margin:0" disabled>Получено ✓</button>'
-        : '<button class="primary" data-action="claim-daily">Забрать</button>')+
-    '</div>'+
-    '<div class="panel"><h3>🎟️ Промокод</h3><p class="muted">Доступные коды бета-теста: <b>START50</b> или <b>PIXEL100</b></p>'+
-    '<input class="field" id="promoInput" placeholder="Введи промокод">'+
-    '<button class="primary" style="width:100%;margin-top:12px" data-action="apply-promo">Активировать</button></div>';
-}
-
-function ratingPage(){
-  const leaders = [
-    {name:"CyberFox", score:4250, vip:true},
-    {name:"ShadowNinja", score:3100, vip:false},
-    {name:"PixelKing", score:1980, vip:false},
-    {name:state.name + " (Вы)", score:state.diamonds, vip:state.isVip}
-  ].sort((a,b)=>b.score-a.score);
-
-  document.getElementById("page").innerHTML=headerBack()+
-    '<h1>🏆 Рейтинг</h1><p class="sub">Топ игроков бета-версии по количеству алмазов.</p>'+
-    '<div class="panel">'+
-    leaders.map((u,i)=>'<div class="leader"><div class="rank">#'+(i+1)+'</div><div class="leader-name">'+escapeHtml(u.name)+(u.vip?' <span class="vip-tag">VIP</span>':'')+'</div><span class="tag">'+u.score.toLocaleString("ru-RU")+' 💎</span></div>').join("")+
-    '</div>';
-}
-
-function adminPage(){
-  const page=document.getElementById("page");
-  if(!adminUnlocked){
-    page.innerHTML=headerBack()+
-      '<h1>🔐 Админ-панель</h1><p class="sub">Введи код администратора для входа.</p>'+
-      '<div class="panel"><label for="adminCode" class="muted">Код доступа</label>'+
-      '<input class="field" id="adminCode" type="password" inputmode="numeric" maxlength="12" placeholder="Код администратора">'+
-      '<button class="primary" style="width:100%;margin-top:12px" data-action="admin-login">Войти</button></div>';
-    return;
-  }
-  page.innerHTML=headerBack()+
-    '<h1>⚙️ Админ-панель</h1><p class="sub">Управление локальной бета-версией Pixel Stor.</p>'+
-    '<div class="panel"><h3>Баланс игрока</h3><p class="muted">Текущий баланс: <b>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</b></p>'+
-    '<label class="muted" for="adminBalance">Установить баланс</label>'+
-    '<input class="field" id="adminBalance" type="number" min="0" value="'+state.diamonds+'">'+
-    '<button class="primary" style="width:100%;margin-top:12px" data-action="admin-set-balance">Сохранить баланс</button></div>'+
-    '<div class="panel"><h3>Сброс данных</h3><p class="muted">Очистить прогресс, инвентарь, VIP и промокоды.</p>'+
-    '<button class="back" style="width:100%;margin:0;color:#ff8b8b" data-action="admin-reset">Сбросить прогресс</button></div>';
-}
-
-document.getElementById("wheelCloseBtn").addEventListener("click", () => {
-  if(isSpinning) return;
-  document.getElementById("wheelModal").hidden = true;
-});
-
-document.getElementById("wheelSellBtn").addEventListener("click", () => {
-  if(isSpinning || !lastWonItemId) return;
-  sellItem(lastWonItemId);
-  lastWonItemId = null;
-  document.getElementById("wheelModal").hidden = true;
-});
-
-document.addEventListener("click", (e) => {
-  const target = e.target.closest("button, [data-page]");
-  if (!target) return;
-
-  if (target.dataset.toast) {
-    toast(target.dataset.toast);
-    return;
-  }
-  if (target.dataset.page) {
-    tab(target.dataset.page);
-    return;
-  }
-  if (target.dataset.avatar !== undefined) {
-    chooseAvatar(Number(target.dataset.avatar));
-    return;
-  }
-  if (target.dataset.case) {
-    openCase(target.dataset.case);
-    return;
-  }
-  if (target.dataset.sellIndex !== undefined) {
-    sellItemAt(Number(target.dataset.sellIndex));
-    return;
-  }
-  if (target.dataset.shopBuy) {
-    buyShopItem(target.dataset.shopBuy);
-    return;
-  }
-
-  switch (target.dataset.action) {
-    case "save-nickname": {
-      const input = document.getElementById("nicknameInput");
-      const newName = (input?.value || "").trim().slice(0, 24);
-      if (newName.length < 2) {
-        toast("Никнейм должен быть от 2 символов");
-        return;
-      }
-      state.name = newName;
-      save();
-      profilePage();
-      toast("Никнейм изменён на «" + newName + "»");
-      break;
-    }
-    case "buy-vip": {
-      buyVip();
-      break;
-    }
-    case "claim-daily": {
-      const today = getTodayKey();
-      if (state.lastDailyDate === today) {
-        toast("Сегодняшний бонус уже получен");
-        return;
-      }
-      const reward = state.isVip ? 150 : 75;
-      state.lastDailyDate = today;
-      state.diamonds += reward;
-      save();
-      bonusPage();
-      toast("Ежедневный бонус: +" + reward + " 💎");
-      break;
-    }
-    case "apply-promo": {
-      const input = document.getElementById("promoInput");
-      const code = (input?.value || "").trim().toUpperCase();
-      if (!code) { toast("Введите промокод"); return; }
-      if (state.usedCodes.includes(code)) { toast("Промокод уже использован"); return; }
-      if (!PROMO_CODES[code]) { toast("Неверный промокод"); return; }
-      state.usedCodes.push(code);
-      state.diamonds += PROMO_CODES[code];
-      save();
-      toast("Начислено +" + PROMO_CODES[code] + " 💎");
-      input.value = "";
-      break;
-    }
-    case "admin-login": {
-      const code = document.getElementById("adminCode")?.value;
-      if (code === ADMIN_CODE) {
-        adminUnlocked = true;
-        adminPage();
-        toast("Доступ разрешён");
-      } else {
-        toast("Неверный код");
-      }
-      break;
-    }
-    case "admin-set-balance": {
-      const val = Number(document.getElementById("adminBalance")?.value);
-      if (Number.isFinite(val) && val >= 0) {
-        state.diamonds = Math.floor(val);
-        save();
-        adminPage();
-        toast("Баланс обновлён");
-      }
-      break;
-    }
-    case "admin-reset": {
-      localStorage.removeItem("pixelStorSave");
-      state = loadState();
-      save();
-      adminPage();
-      toast("Прогресс сброшен");
-      break;
-    
+function sellItem(itemId){
+  const idx = state.inventory.findIndex(item => item.id === itemId);
+  if(idx === -1) return;
+  const item = state.inventory[idx];
+  const price = getSellPrice
