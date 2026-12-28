@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixel Store — Кейсы и игры</title>
 <style>
   :root {
@@ -316,6 +316,7 @@ const VIP_AVATARS = ["👑","🐉","⚡"];
 const ALL_AVATARS = [...BASE_AVATARS, ...VIP_AVATARS];
 const PROMO_CODES = { "PIXEL100": 100, "START50": 50, "BETA2026": 150 };
 const VIP_COST = 500;
+const STORAGE_KEY = "pixelStorSave";
 
 const SHOP_ITEMS = [
   { id:"pack_starter", title:"Мешочек новичка", desc:"Бонусный набор +120 💎 на счёт", icon:"💰", price:85, type:"diamonds", reward:120, theme:"Магазин" },
@@ -359,7 +360,7 @@ function isAvatarUnlocked(avatar){
 
 function loadState(){
   try{
-    const saved = JSON.parse(localStorage.getItem("pixelStorSave") || "{}");
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const numberOr = (value,fallback=0) => {
       const number=Number(value);
       return Number.isFinite(number)?Math.max(0,Math.floor(number)):fallback;
@@ -401,7 +402,7 @@ function loadState(){
 
 function save(){
   try{
-    localStorage.setItem("pixelStorSave", JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }catch(error){
     toast("Не удалось сохранить данные браузера");
   }
@@ -409,7 +410,10 @@ function save(){
 }
 
 function renderBalance(){
-  if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
+  if(!isAvatarUnlocked(state.avatar)){
+    state.avatar = BASE_AVATARS[0];
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+  }
   const balEl = document.getElementById("balanceValue");
   if(balEl) balEl.textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
   const headerAv = document.getElementById("headerAvatar");
@@ -502,209 +506,254 @@ function profilePage(){
   if(!page) return;
   if(!isAvatarUnlocked(state.avatar)) state.avatar = BASE_AVATARS[0];
 
-  page.innerHTML=headerBack()+
-  '<h1>👤 Профиль</h1><p class="sub">Настрой свой никнейм, аватар и следи за статистикой.</p>'+
-  '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:43px;background:#2b2145;border:2px solid '+(state.isVip?"#fbbf24":"#a855f7")+'">'+
-  escapeHtml(state.avatar)+'</div><div><h2 style="font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:7px">'+escapeHtml(state.name)+(state.isVip?' <span class="vip-tag">VIP</span>':'')+'</h2><span class="tag">'+(state.isVip?"VIP Бета-тестер":"Бета-тестер Pixel Store")+'</span></div></div>'+
-  '<div style="margin-top:16px"><label class="muted" for="nicknameInput">Никнейм игрока</label>'+
-  '<div class="field-row"><input class="field" id="nicknameInput" maxlength="24" placeholder="Введи новый ник" value="'+escapeHtml(state.name)+'">'+
-  '<button class="primary" style="white-space:nowrap" data-action="save-nickname">Сохранить</button></div></div>'+
-  '<p class="muted" style="margin-top:17px">Выбери аватар профиля '+(state.isVip?"(все VIP-аватары открыты)":"(🔒 доступны с VIP или в магазине)")+'</p><div class="avatar-grid" style="margin-top:10px">'+
-  ALL_AVATARS.map(avatar=>{
-    const unlocked = isAvatarUnlocked(avatar);
-    return '<button class="avatar-choice '+(state.avatar===avatar?"selected":"")+(unlocked?"":" locked")+'" data-avatar="'+escapeHtml(avatar)+'" aria-label="Выбрать аватар '+escapeHtml(avatar)+'">'+avatar+'</button>';
-  }).join("")+
-  '</div></div><div class="stats">'+
-  '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
-  '<div class="stat"><span class="muted">Открыто кейсов</span><strong>'+state.opened+'</strong></div>'+
-  '<div class="stat"><span class="muted">Продано предметов</span><strong>'+state.sold+'</strong></div>'+
-  '<div class="stat"><span class="muted">Получено с продаж</span><strong>'+state.earned+' 💎</strong></div></div>'+
-  '<p class="hint">Статистика, VIP-статус и никнейм бета-версии сохраняются локально в этом браузере.</p>'+
-  '<div class="panel"><h3>⚙️ Администрирование</h3><p class="muted">Вход в панель администратора бета-версии.</p><button class="primary" style="width:100%" data-page="admin">Открыть админ-панель</button></div>';
-}
+  const avatarsHtml = ALL_AVATARS.map(av => {
+    const unlocked = isAvatarUnlocked(av);
+    const selected = state.avatar === av;
+    return `<button class="avatar-choice ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}" data-avatar="${av}">${unlocked ? av : "🔒"}</button>`;
+  }).join("");
 
-function chooseAvatar(avatar){
-  if(!ALL_AVATARS.includes(avatar)) return;
-  if(!isAvatarUnlocked(avatar)){
-    toast("Этот аватар доступен с VIP-статусом или в магазине");
-    return;
-  }
-  state.avatar=avatar;
-  save();
-  profilePage();
-  toast("Аватар обновлён");
-}
+  const inventoryHtml = state.inventory.length ? state.inventory.map(item => {
+    const sellPrice = getSellPrice(item.value);
+    return `
+      <div class="item">
+        <div class="item-art">${escapeHtml(item.icon)}</div>
+        <div class="item-info">
+          <b>${escapeHtml(item.name)}</b>
+          <small>${escapeHtml(item.theme)} • Цена: ${sellPrice} 💎</small>
+        </div>
+        <button data-sell="${escapeHtml(item.id)}">Продать</button>
+      </div>`;
+  }).join("") : '<div class="empty">Инвентарь пуст. Открой кейсы или загляни в магазин!</div>';
 
-function saveNickname(){
-  const input = document.getElementById("nicknameInput");
-  if(!input) return;
-  const val = input.value.trim().slice(0,24);
-  if(!val){
-    toast("Введите корректный никнейм");
-    return;
-  }
-  state.name = val;
-  save();
-  profilePage();
-  toast("Никнейм сохранён");
-}
-
-function shopPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
   page.innerHTML = headerBack() +
-    '<h1>🛒 Магазин игры</h1><p class="sub">Покупай VIP-статус, наборы алмазов и эксклюзивные предметы.</p>' +
-    '<div class="vip-card">' +
-      '<div class="vip-pill">👑 Премиум-доступ</div>' +
-      '<h2>VIP-статус Pixel Store</h2>' +
-      '<ul class="vip-perks">' +
-        '<li>+20% к цене продажи всех предметов</li>' +
-        '<li>Увеличенный ежедневный бонус (100 💎 вместо 50 💎)</li>' +
-        '<li>Открывает все эксклюзивные VIP-аватары (👑, 🐉, ⚡)</li>' +
-        '<li>Золотая рамка профиля и значок VIP в рейтинге</li>' +
-      '</ul>' +
-      (state.isVip
-        ? '<button class="shop-btn owned" disabled>VIP-статус активен ✓</button>'
-        : '<button class="gold-btn" style="width:100%" data-action="buy-vip">Купить VIP за ' + VIP_COST + ' 💎</button>') +
-    '</div>' +
-    '<div class="section-label">Товары и наборы</div>' +
-    '<div class="grid">' +
-      SHOP_ITEMS.map(item => {
-        const isOneTime = item.type === "unlock_avatar";
-        const owned = isOneTime && (state.ownedShop.includes(item.id) || state.isVip);
-        return '<div class="shop-card">' +
-          '<div class="case-art">' + item.icon + '</div>' +
-          '<h3>' + escapeHtml(item.title) + '</h3>' +
-          '<p>' + escapeHtml(item.desc) + '</p>' +
-          '<div class="case-price">' + item.price + ' 💎</div>' +
-          (owned
-            ? '<button class="shop-btn owned" disabled>Куплено ✓</button>'
-            : '<button class="shop-btn" data-buy-shop="' + escapeHtml(item.id) + '">Купить</button>') +
-        '</div>';
-      }).join("") +
-    '</div>';
-}
+    `<h1>👤 Профиль</h1><p class="sub">Настрой свой никнейм, аватар и следи за статистикой.</p>
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:43px;background:#2b2145;border:2px solid ${state.isVip ? "#fbbf24" : "#a855f7"}">${escapeHtml(state.avatar)}</div>
+        <div>
+          <h2 style="font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:7px">${escapeHtml(state.name)}${state.isVip ? ' <span class="vip-tag">VIP</span>' : ''}</h2>
+          <span class="tag">${state.isVip ? "VIP Бета-тестер" : "Бета-тестер Pixel Store"}</span>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <label class="muted" for="nicknameInput">Никнейм игрока</label>
+        <div class="field-row">
+          <input class="field" id="nicknameInput" maxlength="24" placeholder="Введи новый ник" value="${escapeHtml(state.name)}">
+          <button class="primary" id="saveNameBtn">Сохранить</button>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="muted" style="margin-bottom:8px">Выбор аватара (🔒 — VIP или Магазин)</div>
+        <div class="avatar-grid">${avatarsHtml}</div>
+      </div>
+    </div>
 
-function buyVip(){
-  if(state.isVip) return;
-  if(state.diamonds < VIP_COST){
-    toast("Недостаточно алмазов для покупки VIP");
-    return;
-  }
-  state.diamonds -= VIP_COST;
-  state.isVip = true;
-  save();
-  shopPage();
-  toast("Поздравляем! VIP-статус активирован 👑");
-}
+    <div class="section-label">Статистика</div>
+    <div class="stats">
+      <div class="stat"><span class="muted">Открыто кейсов</span><strong>${state.opened}</strong></div>
+      <div class="stat"><span class="muted">Продано предметов</span><strong>${state.sold}</strong></div>
+      <div class="stat"><span class="muted">Заработано 💎</span><strong>${state.earned.toLocaleString("ru-RU")}</strong></div>
+      <div class="stat"><span class="muted">Предметов в сумке</span><strong>${state.inventory.length}</strong></div>
+    </div>
 
-function buyShopItem(id){
-  const item = SHOP_ITEMS.find(entry => entry.id === id);
-  if(!item) return;
-  const isOneTime = item.type === "unlock_avatar";
-  if(isOneTime && (state.ownedShop.includes(item.id) || state.isVip)){
-    toast("Этот товар уже получен");
-    return;
-  }
-  if(state.diamonds < item.price){
-    toast("Недостаточно алмазов");
-    return;
-  }
-  state.diamonds -= item.price;
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+      <span class="section-label" style="margin:0">Инвентарь (${state.inventory.length})</span>
+      ${state.inventory.length ? '<button class="danger-btn" style="padding:6px 10px;font-size:12px" id="sellAllBtn">Продать всё</button>' : ''}
+    </div>
+    <div class="panel">${inventoryHtml}</div>
 
-  if(item.type === "diamonds"){
-    state.diamonds += item.reward;
-    toast("Получено +" + item.reward + " 💎");
-  }else if(item.type === "unlock_avatar"){
-    state.ownedShop.push(item.id);
-    state.avatar = item.avatar;
-    toast("Аватар " + item.avatar + " открыт и установлен!");
-  }else if(item.type === "inventory"){
-    state.inventory.unshift({
-      id: Date.now() + "_" + Math.random().toString(36).slice(2,7),
-      name: item.title,
-      icon: item.icon,
-      value: item.value,
-      theme: item.theme
-    });
-    toast("Предмет добавлен в инвентарь");
-  }
-  save();
-  shopPage();
+    <div style="text-align:center;margin-top:20px">
+      <button style="font-size:12px;opacity:0.6" data-page="admin">⚙️ Панель разработчика</button>
+    </div>`;
 }
 
 function gamesPage(){
   const page = document.getElementById("page");
   if(!page) return;
-  const previewCase = cases.find(c => c.id === previewCaseId);
-  const previewHtml = previewCase
-    ? '<div class="panel" style="border-color:rgba(192,132,252,0.55);margin-bottom:16px">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
-          '<h3 style="margin:0">' + previewCase.icon + ' Состав: ' + escapeHtml(previewCase.title) + '</h3>' +
-          '<button class="back" style="margin:0;padding:6px 10px" data-action="close-preview">✕</button>' +
-        '</div>' +
-        previewCase.items.map((it, i) => {
-          const rarity = RARITY_STYLES[i] || RARITY_STYLES[0];
-          return '<div class="item">' +
-            '<div class="item-art" style="border-color:' + rarity.color + '">' + it[1] + '</div>' +
-            '<div class="item-info">' +
-              '<b>' + escapeHtml(it[0]) + '</b>' +
-              '<small style="color:' + rarity.color + '">' + rarity.label + ' • Шанс ' + Math.round(it[3] * 100) + '%</small>' +
-            '</div>' +
-            '<span class="tag">' + getSellPrice(it[2]) + ' 💎</span>' +
-          '</div>';
-        }).join("") +
-      '</div>'
-    : '';
 
-  const inventoryHtml = state.inventory.length
-    ? state.inventory.map(item => {
-        const sellPrice = getSellPrice(item.value);
-        return '<div class="item">' +
-          '<div class="item-art">' + escapeHtml(item.icon) + '</div>' +
-          '<div class="item-info"><b>' + escapeHtml(item.name) + '</b><small>' + escapeHtml(item.theme) + '</small></div>' +
-          '<button data-sell-item="' + escapeHtml(item.id) + '">Продать +' + sellPrice + ' 💎</button>' +
-        '</div>';
-      }).join("")
-    : '<div class="empty">Инвентарь пуст. Открой любой кейс выше!</div>';
+  const previewCase = cases.find(c => c.id === previewCaseId);
+  const previewHtml = previewCase ? `
+    <div class="panel" style="border-color:var(--accent)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">Содержимое: ${escapeHtml(previewCase.title)}</h3>
+        <button style="padding:4px 10px;font-size:12px" id="closePreviewBtn">✕</button>
+      </div>
+      ${previewCase.items.map((it, idx) => {
+        const rarity = RARITY_STYLES[idx] || RARITY_STYLES[0];
+        return `
+          <div class="item">
+            <div class="item-art" style="border-color:${rarity.color}">${it[1]}</div>
+            <div class="item-info">
+              <b style="color:${rarity.color}">${escapeHtml(it[0])}</b>
+              <small>${rarity.label} • Шанс: ${Math.round(it[3]*100)}% • ${getSellPrice(it[2])} 💎</small>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>` : "";
+
+  const casesHtml = cases.map(c => `
+    <div class="case">
+      <div>
+        <span class="tag">${escapeHtml(c.theme)}</span>
+        <div class="case-art">${c.icon}</div>
+        <h3>${escapeHtml(c.title)}</h3>
+        <p>4 редких награды</p>
+      </div>
+      <div>
+        <div class="case-price">${c.cost} 💎</div>
+        <button data-open-case="${c.id}">Открыть</button>
+        <button class="preview-btn" data-preview-case="${c.id}">Что внутри?</button>
+      </div>
+    </div>`).join("");
 
   page.innerHTML = headerBack() +
-    '<h1>🎰 Кейсы</h1><p class="sub">Испытай удачу и собери редкую коллекцию.</p>' +
-    previewHtml +
-    '<div class="grid">' +
-      cases.map(c =>
-        '<div class="case">' +
-          '<span class="tag" style="align-self:center">' + escapeHtml(c.theme) + '</span>' +
-          '<div class="case-art">' + c.icon + '</div>' +
-          '<h3>' + escapeHtml(c.title) + '</h3>' +
-          '<div class="case-price">' + c.cost + ' 💎</div>' +
-          '<button data-open-case="' + escapeHtml(c.id) + '">Открыть</button>' +
-          '<button class="preview-btn" data-preview-case="' + escapeHtml(c.id) + '">Состав кейса</button>' +
-        '</div>'
-      ).join("") +
-    '</div>' +
-    '<div class="section-label" style="display:flex;justify-content:space-between;align-items:center">' +
-      '<span>Инвентарь (' + state.inventory.length + ')</span>' +
-      (state.inventory.length ? '<button style="padding:5px 10px;font-size:11px" data-action="sell-all">Продать всё</button>' : '') +
-    '</div>' +
-    '<div class="panel">' + inventoryHtml + '</div>';
+    `<h1>🎮 Кейсы</h1><p class="sub">Испытай удачу и выбей легендарный лут.</p>
+    ${previewHtml}
+    <div class="grid">${casesHtml}</div>`;
+}
+
+function shopPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
+
+  const itemsHtml = SHOP_ITEMS.map(item => {
+    const isOneTime = item.type === "unlock_avatar";
+    const owned = isOneTime && state.ownedShop.includes(item.id);
+    return `
+      <div class="shop-card">
+        <div>
+          <span class="tag">${escapeHtml(item.theme)}</span>
+          <div class="case-art">${item.icon}</div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+        </div>
+        <div>
+          <div class="case-price">${owned ? "Куплено" : item.price + " 💎"}</div>
+          <button class="shop-btn ${owned ? "owned" : ""}" data-buy="${item.id}" ${owned ? "disabled" : ""}>
+            ${owned ? "В коллекции" : "Купить"}
+          </button>
+        </div>
+      </div>`;
+  }).join("");
+
+  page.innerHTML = headerBack() +
+    `<h1>🛒 Магазин</h1><p class="sub">Эксклюзивные статусы, наборы кристаллов и редкие предметы.</p>
+    <div class="vip-card">
+      <div class="vip-pill">👑 Премиум-доступ</div>
+      <h2>VIP Статус</h2>
+      <ul class="vip-perks">
+        <li><b>+20% к цене продажи</b> всех предметов</li>
+        <li>Доступ ко всем VIP-аватарам (👑, 🐉, ⚡)</li>
+        <li>Золотая рамка профиля и значок в рейтинге</li>
+      </ul>
+      <button class="${state.isVip ? "" : "gold-btn"}" style="width:100%" id="buyVipBtn" ${state.isVip ? "disabled" : ""}>
+        ${state.isVip ? "✅ VIP статус активен" : `Купить VIP за ${VIP_COST} 💎`}
+      </button>
+    </div>
+    <div class="section-label">Товары</div>
+    <div class="grid">${itemsHtml}</div>`;
+}
+
+function bonusPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
+
+  const claimedToday = state.lastDailyDate === getTodayKey();
+  const dailyReward = state.isVip ? 100 : 50;
+
+  page.innerHTML = headerBack() +
+    `<h1>🎁 Бонусы</h1><p class="sub">Забирай ежедневные награды и вводи секретные промокоды.</p>
+    <div class="daily-box">
+      <div>
+        <h3>Ежедневный бонус</h3>
+        <p class="muted" style="margin:0">Награда сегодня: <b>+${dailyReward} 💎</b> ${state.isVip ? "(VIP x2)" : ""}</p>
+      </div>
+      <button class="${claimedToday ? "" : "primary"}" id="dailyBtn" ${claimedToday ? "disabled" : ""}>
+        ${claimedToday ? "Получено" : "Забрать"}
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>Активация промокода</h3>
+      <p class="muted" style="margin:0 0 8px">Введи код, чтобы получить бонусные кристаллы.</p>
+      <div class="field-row">
+        <input class="field" id="promoInput" placeholder="Например: BETA2026" maxlength="20">
+        <button class="primary" id="promoBtn">Ввести</button>
+      </div>
+      <div class="hint">Доступные коды бета-теста: START50, PIXEL100, BETA2026</div>
+    </div>`;
+}
+
+function ratingPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
+
+  const myScore = state.diamonds + state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
+  const players = [
+    ...LEADERBOARD_BOTS,
+    { name: state.name, avatar: state.avatar, score: myScore, isVip: state.isVip, isMe: true }
+  ].sort((a, b) => b.score - a.score);
+
+  const listHtml = players.map((p, idx) => `
+    <div class="leader ${p.isMe ? "is-me" : ""}">
+      <div class="rank">#${idx + 1}</div>
+      <div style="font-size:22px">${escapeHtml(p.avatar)}</div>
+      <div class="leader-name">
+        <span>${escapeHtml(p.name)}</span>
+        ${p.isVip ? '<span class="vip-tag">VIP</span>' : ''}
+      </div>
+      <b>${p.score.toLocaleString("ru-RU")} 💎</b>
+    </div>`).join("");
+
+  page.innerHTML = headerBack() +
+    `<h1>🏆 Рейтинг</h1><p class="sub">Топ игроков по общей стоимости баланса и инвентаря.</p>
+    <div class="panel">${listHtml}</div>`;
+}
+
+function adminPage(){
+  const page = document.getElementById("page");
+  if(!page) return;
+
+  if(!adminUnlocked){
+    page.innerHTML = headerBack() +
+      `<h1>⚙️ Доступ ограничен</h1><p class="sub">Введите PIN-код разработчика для управления бета-тестом.</p>
+      <div class="panel">
+        <div class="field-row">
+          <input class="field" id="adminPinInput" type="password" placeholder="PIN-код" maxlength="10">
+          <button class="primary" id="adminUnlockBtn">Войти</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  page.innerHTML = headerBack() +
+    `<h1>⚙️ Панель разработчика</h1><p class="sub">Инструменты тестирования Pixel Store.</p>
+    <div class="panel">
+      <h3>Баланс и прогресс</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="primary" id="adminAddDiamonds">+1 000 💎</button>
+        <button class="gold-btn" id="adminToggleVip">${state.isVip ? "Снять VIP" : "Выдать VIP"}</button>
+        <button class="danger-btn" id="adminReset">Сбросить сохранение</button>
+      </div>
+    </div>`;
 }
 
 function openCase(caseId){
   if(isSpinning) return;
-  const c = cases.find(entry => entry.id === caseId);
+  const c = cases.find(item => item.id === caseId);
   if(!c) return;
   if(state.diamonds < c.cost){
-    toast("Недостаточно алмазов для открытия");
+    toast("Недостаточно кристаллов 💎");
     return;
   }
 
   state.diamonds -= c.cost;
   state.opened += 1;
 
+  // Выбор приза по весам вероятности
   const roll = Math.random();
   let acc = 0;
-  let winIdx = 0;
+  let winIdx = c.items.length - 1;
   for(let i = 0; i < c.items.length; i++){
     acc += c.items[i][3];
     if(roll <= acc){
@@ -712,18 +761,21 @@ function openCase(caseId){
       break;
     }
   }
-  const won = c.items[winIdx];
-  const wonObj = {
-    id: Date.now() + "_" + Math.random().toString(36).slice(2,7),
-    name: won[0],
-    icon: won[1],
-    value: won[2],
+
+  const wonTuple = c.items[winIdx];
+  const wonItem = {
+    id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    name: wonTuple[0],
+    icon: wonTuple[1],
+    value: wonTuple[2],
     theme: c.theme
   };
-  state.inventory.unshift(wonObj);
-  lastWonItemId = wonObj.id;
+
+  state.inventory.unshift(wonItem);
+  lastWonItemId = wonItem.id;
   save();
 
+  // Настройка и запуск колеса фортуны
   const modal = document.getElementById("wheelModal");
   const disc = document.getElementById("wheelDisc");
   const resultBox = document.getElementById("wheelResult");
@@ -734,51 +786,54 @@ function openCase(caseId){
   document.getElementById("wheelCaseTitle").textContent = c.title;
   document.getElementById("wheelHub").textContent = c.icon;
 
-  const coords = [
-    { top:"22px", left:"122px" },
-    { top:"122px", left:"122px" },
-    { top:"122px", left:"38px" },
-    { top:"22px", left:"38px" }
-  ];
-  disc.innerHTML = c.items.map((it, idx) =>
-    '<div class="wheel-sector" style="top:' + coords[idx].top + ';left:' + coords[idx].left + '">' +
-      '<div class="wheel-sector-icon">' + it[1] + '</div>' +
-      '<div class="wheel-sector-price">' + getSellPrice(it[2]) + ' 💎</div>' +
-    '</div>'
-  ).join("");
+  // Отрисовка 4 секторов на колесе
+  const sectorAngles = [45, 135, 225, 315];
+  disc.innerHTML = c.items.map((it, idx) => {
+    const rad = (sectorAngles[idx] - 90) * (Math.PI / 180);
+    const x = 111 + Math.cos(rad) * 68 - 35;
+    const y = 111 + Math.sin(rad) * 68 - 22;
+    return `
+      <div class="wheel-sector" style="left:${x}px;top:${y}px;transform:rotate(${sectorAngles[idx]}deg)">
+        <div class="wheel-sector-icon">${it[1]}</div>
+        <div class="wheel-sector-price">${getSellPrice(it[2])} 💎</div>
+      </div>`;
+  }).join("");
 
   isSpinning = true;
   sellBtn.disabled = true;
   closeBtn.disabled = true;
-  resultBox.innerHTML = '<span class="muted">Крутим колесо фортуны...</span>';
+  resultBox.innerHTML = '<span class="muted">Крутим барабан...</span>';
 
-  const sectorAngles = [315, 225, 135, 45];
-  const targetAngle = sectorAngles[winIdx];
-  wheelRotation += 1440 + ((targetAngle - (wheelRotation % 360) + 360) % 360);
-
+  const currentNorm = ((wheelRotation % 360) + 360) % 360;
   disc.style.transition = "none";
-  disc.offsetHeight;
-  disc.style.transition = "transform 2.6s cubic-bezier(0.15, 0.85, 0.25, 1)";
-  disc.style.transform = "rotate(" + wheelRotation + "deg)";
+  disc.style.transform = `rotate(${currentNorm}deg)`;
+  void disc.offsetWidth;
+
+  const targetAngle = (360 - sectorAngles[winIdx]) % 360;
+  const deltaAngle = ((targetAngle - currentNorm) + 360) % 360;
+  wheelRotation = currentNorm + 1440 + deltaAngle;
+
+  disc.style.transition = "transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)";
+  disc.style.transform = `rotate(${wheelRotation}deg)`;
+
   modal.hidden = false;
 
   setTimeout(() => {
     isSpinning = false;
     sellBtn.disabled = false;
     closeBtn.disabled = false;
-    const sellPrice = getSellPrice(wonObj.value);
     const rarity = RARITY_STYLES[winIdx] || RARITY_STYLES[0];
-    resultBox.innerHTML =
-      '<span style="font-size:12px;color:' + rarity.color + ';font-weight:700">' + rarity.label + ' дроп!</span>' +
-      '<div class="wheel-result-name">' + wonObj.icon + ' ' + escapeHtml(wonObj.name) + '</div>';
-    sellBtn.textContent = "Продать за " + sellPrice + " 💎";
-    gamesPage();
-  }, 2650);
+    const sellPrice = getSellPrice(wonItem.value);
+    sellBtn.textContent = `Продать за ${sellPrice} 💎`;
+    resultBox.innerHTML = `
+      <span style="font-size:12px;color:${rarity.color};font-weight:700">${rarity.label} дроп!</span>
+      <div class="wheel-result-name">${wonItem.icon} ${escapeHtml(wonItem.name)}</div>`;
+  }, 3250);
 }
 
-function sellInventoryItem(itemId){
-  const idx = state.inventory.findIndex(item => item.id === itemId);
-  if(idx === -1) return;
+function sellItem(itemId){
+  const idx = state.inventory.findIndex(i => i.id === itemId);
+  if(idx === -1) return false;
   const item = state.inventory[idx];
   const price = getSellPrice(item.value);
   state.inventory.splice(idx, 1);
@@ -786,241 +841,202 @@ function sellInventoryItem(itemId){
   state.sold += 1;
   state.earned += price;
   save();
-  toast("Продано за +" + price + " 💎");
-  if(!document.getElementById("page").hidden) gamesPage();
+  toast(`Продано: +${price} 💎`);
+  return true;
 }
 
-function sellAllItems(){
-  if(!state.inventory.length) return;
-  let total = 0;
-  state.inventory.forEach(item => {
-    total += getSellPrice(item.value);
-    state.sold += 1;
-  });
-  state.inventory = [];
-  state.diamonds += total;
-  state.earned += total;
-  save();
-  gamesPage();
-  toast("Весь инвентарь продан за +" + total + " 💎");
-}
-
-function bonusPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-  const claimedToday = state.lastDailyDate === getTodayKey();
-  const dailyReward = state.isVip ? 100 : 50;
-
-  page.innerHTML = headerBack() +
-    '<h1>🎁 Бонусы</h1><p class="sub">Забирай ежедневные награды и активируй промокоды.</p>' +
-    '<div class="daily-box">' +
-      '<div>' +
-        '<h3 style="margin:0 0 4px">Ежедневный бонус</h3>' +
-        '<p class="muted" style="margin:0">Награда: <b>' + dailyReward + ' 💎</b> ' + (state.isVip ? '(VIP x2)' : '') + '</p>' +
-      '</div>' +
-      (claimedToday
-        ? '<button disabled>Получено ✓</button>'
-        : '<button class="primary" data-action="claim-daily">Забрать</button>') +
-    '</div>' +
-    '<div class="panel">' +
-      '<h3>🎟️ Промокоды</h3>' +
-      '<p class="muted">Введи секретный код, чтобы получить алмазы на баланс.</p>' +
-      '<div class="field-row">' +
-        '<input class="field" id="promoInput" placeholder="Например: BETA2026" style="text-transform:uppercase">' +
-        '<button class="primary" data-action="apply-promo">Активировать</button>' +
-      '</div>' +
-      '<p class="muted" style="margin:12px 0 0">Доступные коды беты: <b>START50</b>, <b>PIXEL100</b>, <b>BETA2026</b></p>' +
-    '</div>';
-}
-
-function claimDaily(){
-  const today = getTodayKey();
-  if(state.lastDailyDate === today){
-    toast("Вы уже забрали бонус сегодня");
-    return;
-  }
-  const reward = state.isVip ? 100 : 50;
-  state.diamonds += reward;
-  state.lastDailyDate = today;
-  save();
-  bonusPage();
-  toast("Получен ежедневный бонус +" + reward + " 💎");
-}
-
-function applyPromo(){
-  const input = document.getElementById("promoInput");
-  if(!input) return;
-  const code = input.value.trim().toUpperCase();
-  if(!code){
-    toast("Введите промокод");
-    return;
-  }
-  if(state.usedCodes.includes(code)){
-    toast("Этот промокод уже активирован");
-    return;
-  }
-  const reward = PROMO_CODES[code];
-  if(!reward){
-    toast("Неверный промокод");
-    return;
-  }
-  state.usedCodes.push(code);
-  state.diamonds += reward;
-  save();
-  bonusPage();
-  toast("Промокод активирован: +" + reward + " 💎");
-}
-
-function ratingPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-  const invValue = state.inventory.reduce((sum, item) => sum + getSellPrice(item.value), 0);
-  const myScore = state.diamonds + invValue + (state.opened * 15);
-
-  const list = [
-    ...LEADERBOARD_BOTS.map(b => ({ ...b, isMe: false })),
-    { name: state.name, avatar: state.avatar, score: myScore, isVip: state.isVip, isMe: true }
-  ].sort((a, b) => b.score - a.score);
-
-  page.innerHTML = headerBack() +
-    '<h1>🏆 Рейтинг игроков</h1><p class="sub">Очки считаются из баланса, стоимости инвентаря и открытых кейсов.</p>' +
-    '<div class="panel">' +
-      list.map((player, index) => {
-        const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : "#" + (index + 1);
-        return '<div class="leader ' + (player.isMe ? "is-me" : "") + '">' +
-          '<div class="rank">' + medal + '</div>' +
-          '<div style="font-size:22px">' + escapeHtml(player.avatar) + '</div>' +
-          '<div class="leader-name">' +
-            '<span>' + escapeHtml(player.name) + '</span>' +
-            (player.isVip ? '<span class="vip-tag">VIP</span>' : '') +
-            (player.isMe ? '<span class="tag" style="padding:2px 6px;font-size:10px">Вы</span>' : '') +
-          '</div>' +
-          '<strong>' + Number(player.score).toLocaleString("ru-RU") + ' ⭐</strong>' +
-        '</div>';
-      }).join("") +
-    '</div>';
-}
-
-function adminPage(){
-  const page = document.getElementById("page");
-  if(!page) return;
-  if(!adminUnlocked){
-    page.innerHTML = headerBack() +
-      '<h1>⚙️ Админ-панель</h1><p class="sub">Введите PIN-код администратора для доступа.</p>' +
-      '<div class="panel">' +
-        '<div class="field-row">' +
-          '<input class="field" id="adminPinInput" type="password" placeholder="PIN-код (2804)">' +
-          '<button class="primary" data-action="admin-login">Войти</button>' +
-        '</div>' +
-      '</div>';
-    return;
-  }
-  page.innerHTML = headerBack() +
-    '<h1>⚙️ Админ-панель</h1><p class="sub">Управление тестовым балансом и сброс прогресса.</p>' +
-    '<div class="panel">' +
-      '<h3>Начислить алмазы</h3>' +
-      '<div style="display:flex;gap:8px;margin-top:10px">' +
-        '<button style="flex:1" data-admin-add="100">+100 💎</button>' +
-        '<button style="flex:1" data-admin-add="1000">+1000 💎</button>' +
-        '<button style="flex:1" data-admin-add="5000">+5000 💎</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="panel">' +
-      '<h3>Сброс сохранения</h3>' +
-      '<p class="muted">Удалит весь прогресс, инвентарь и VIP-статус в этом браузере.</p>' +
-      '<button class="danger-btn" style="width:100%" data-action="reset-save">Сбросить прогресс</button>' +
-    '</div>';
-}
-
+// Единый обработчик кликов
 document.addEventListener("click", (e) => {
-  const tabBtn = e.target.closest("[data-tab]");
-  if(tabBtn){
-    tab(tabBtn.dataset.tab);
+  const target = e.target.closest("button, [data-page], [data-tab]");
+  if(!target) return;
+
+  if(target.dataset.tab){
+    tab(target.dataset.tab);
     return;
   }
-  const pageBtn = e.target.closest("[data-page]");
-  if(pageBtn){
-    openPage(pageBtn.dataset.page);
+  if(target.dataset.page){
+    openPage(target.dataset.page);
     return;
   }
-  const avatarBtn = e.target.closest("[data-avatar]");
-  if(avatarBtn){
-    chooseAvatar(avatarBtn.dataset.avatar);
+
+  // Профиль
+  if(target.id === "saveNameBtn"){
+    const input = document.getElementById("nicknameInput");
+    const val = input ? input.value.trim() : "";
+    if(!val){ toast("Введи непустой никнейм"); return; }
+    state.name = val.slice(0, 24);
+    save();
+    profilePage();
+    toast("Никнейм обновлён!");
     return;
   }
-  const buyShopBtn = e.target.closest("[data-buy-shop]");
-  if(buyShopBtn){
-    buyShopItem(buyShopBtn.dataset.buyShop);
+  if(target.dataset.avatar){
+    const av = target.dataset.avatar;
+    if(!isAvatarUnlocked(av)){
+      toast("Этот аватар доступен в Магазине или с VIP");
+      return;
+    }
+    state.avatar = av;
+    save();
+    profilePage();
+    toast("Аватар изменён!");
     return;
   }
-  const openCaseBtn = e.target.closest("[data-open-case]");
-  if(openCaseBtn){
-    openCase(openCaseBtn.dataset.openCase);
+  if(target.dataset.sell){
+    if(sellItem(target.dataset.sell)) profilePage();
     return;
   }
-  const previewBtn = e.target.closest("[data-preview-case]");
-  if(previewBtn){
-    previewCaseId = previewBtn.dataset.previewCase;
+  if(target.id === "sellAllBtn"){
+    if(!state.inventory.length) return;
+    let total = 0;
+    state.inventory.forEach(item => { total += getSellPrice(item.value); });
+    state.sold += state.inventory.length;
+    state.earned += total;
+    state.diamonds += total;
+    state.inventory = [];
+    save();
+    profilePage();
+    toast(`Всё продано: +${total} 💎`);
+    return;
+  }
+
+  // Кейсы и колесо
+  if(target.dataset.openCase){
+    openCase(target.dataset.openCase);
+    return;
+  }
+  if(target.dataset.previewCase){
+    previewCaseId = previewCaseId === target.dataset.previewCase ? null : target.dataset.previewCase;
     gamesPage();
     return;
   }
-  const sellBtn = e.target.closest("[data-sell-item]");
-  if(sellBtn){
-    sellInventoryItem(sellBtn.dataset.sellItem);
+  if(target.id === "closePreviewBtn"){
+    previewCaseId = null;
+    gamesPage();
     return;
   }
-  const adminAddBtn = e.target.closest("[data-admin-add]");
-  if(adminAddBtn){
-    const amount = Number(adminAddBtn.dataset.adminAdd) || 0;
-    state.diamonds += amount;
-    save();
-    toast("Начислено +" + amount + " 💎");
-    return;
-  }
-
-  const actionBtn = e.target.closest("[data-action]");
-  if(actionBtn){
-    const act = actionBtn.dataset.action;
-    if(act === "save-nickname") saveNickname();
-    else if(act === "buy-vip") buyVip();
-    else if(act === "close-preview"){ previewCaseId = null; gamesPage(); }
-    else if(act === "sell-all") sellAllItems();
-    else if(act === "claim-daily") claimDaily();
-    else if(act === "apply-promo") applyPromo();
-    else if(act === "admin-login"){
-      const pin = document.getElementById("adminPinInput")?.value.trim();
-      if(pin === ADMIN_CODE){
-        adminUnlocked = true;
-        adminPage();
-        toast("Доступ разрешён");
-      }else{
-        toast("Неверный PIN-код");
-      }
-    }else if(act === "reset-save"){
-      localStorage.removeItem("pixelStorSave");
-      state = { ...defaultState, inventory:[], usedCodes:[], ownedShop:[] };
-      save();
-      adminPage();
-      toast("Прогресс сброшен");
-    }
-  }
-});
-
-document.getElementById("wheelSellBtn").addEventListener("click", () => {
-  if(isSpinning) return;
-  if(lastWonItemId){
-    sellInventoryItem(lastWonItemId);
+  if(target.id === "wheelSellBtn" && !isSpinning){
+    if(lastWonItemId) sellItem(lastWonItemId);
     lastWonItemId = null;
+    document.getElementById("wheelModal").hidden = true;
+    return;
   }
-  document.getElementById("wheelModal").hidden = true;
+  if(target.id === "wheelCloseBtn" && !isSpinning){
+    lastWonItemId = null;
+    document.getElementById("wheelModal").hidden = true;
+    toast("Предмет сохранён в инвентарь");
+    return;
+  }
+
+  // Магазин
+  if(target.id === "buyVipBtn"){
+    if(state.isVip) return;
+    if(state.diamonds < VIP_COST){ toast("Недостаточно кристаллов 💎"); return; }
+    state.diamonds -= VIP_COST;
+    state.isVip = true;
+    save();
+    shopPage();
+    toast("Поздравляем! VIP статус активирован 👑");
+    return;
+  }
+  if(target.dataset.buy){
+    const item = SHOP_ITEMS.find(i => i.id === target.dataset.buy);
+    if(!item) return;
+    if(state.diamonds < item.price){ toast("Недостаточно кристаллов 💎"); return; }
+    state.diamonds -= item.price;
+
+    if(item.type === "diamonds"){
+      state.diamonds += item.reward;
+      toast(`Начислено +${item.reward} 💎`);
+    } else if(item.type === "unlock_avatar"){
+      if(!state.ownedShop.includes(item.id)) state.ownedShop.push(item.id);
+      state.avatar = item.avatar;
+      toast(`Аватар ${item.avatar} разблокирован!`);
+    } else if(item.type === "inventory"){
+      state.inventory.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: item.title,
+        icon: item.icon,
+        value: item.value,
+        theme: item.theme
+      });
+      toast(`Куплено: ${item.title}`);
+    }
+    save();
+    shopPage();
+    return;
+  }
+
+  // Бонусы
+  if(target.id === "dailyBtn"){
+    const today = getTodayKey();
+    if(state.lastDailyDate === today) return;
+    const reward = state.isVip ? 100 : 50;
+    state.lastDailyDate = today;
+    state.diamonds += reward;
+    save();
+    bonusPage();
+    toast(`Ежедневный бонус: +${reward} 💎`);
+    return;
+  }
+  if(target.id === "promoBtn"){
+    const input = document.getElementById("promoInput");
+    const code = input ? input.value.trim().toUpperCase() : "";
+    if(!code){ toast("Введи промокод"); return; }
+    if(!PROMO_CODES[code]){ toast("Неверный промокод"); return; }
+    if(state.usedCodes.includes(code)){ toast("Этот код уже использован"); return; }
+    const reward = PROMO_CODES[code];
+    state.usedCodes.push(code);
+    state.diamonds += reward;
+    save();
+    bonusPage();
+    toast(`Промокод активирован: +${reward} 💎`);
+    return;
+  }
+
+  // Админка
+  if(target.id === "adminUnlockBtn"){
+    const pin = document.getElementById("adminPinInput")?.value.trim();
+    if(pin === ADMIN_CODE){
+      adminUnlocked = true;
+      adminPage();
+      toast("Доступ разрешён");
+    } else {
+      toast("Неверный PIN-код");
+    }
+    return;
+  }
+  if(target.id === "adminAddDiamonds"){
+    state.diamonds += 1000;
+    save();
+    toast("+1 000 💎 начислено");
+    return;
+  }
+  if(target.id === "adminToggleVip"){
+    state.isVip = !state.isVip;
+    save();
+    adminPage();
+    toast(state.isVip ? "VIP выдан" : "VIP снят");
+    return;
+  }
+  if(target.id === "adminReset"){
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadState();
+    save();
+    tab("home");
+    toast("Прогресс сброшен");
+  }
 });
 
-document.getElementById("wheelCloseBtn").addEventListener("click", () => {
-  if(isSpinning) return;
-  document.getElementById("wheelModal").hidden = true;
-  toast("Предмет оставлен в инвентаре");
+// Поддержка клавиши Enter в полях ввода
+document.addEventListener("keydown", (e) => {
+  if(e.key !== "Enter") return;
+  if(e.target.id === "nicknameInput") document.getElementById("saveNameBtn")?.click();
+  if(e.target.id === "promoInput") document.getElementById("promoBtn")?.click();
+  if(e.target.id === "adminPinInput") document.getElementById("adminUnlockBtn")?.click();
 });
 
+// Инициализация при запуске
 renderBalance();
 </script>
 </body>
