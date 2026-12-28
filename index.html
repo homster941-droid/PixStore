@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -48,7 +48,7 @@ main,.page{max-width:540px;margin:auto}
 .vpn{background:linear-gradient(115deg,#182b75,#263ba8 55%,#171c4a)}
 .games{background:linear-gradient(115deg,#471b83,#7433c7 58%,#29104c)}
 .shop{background:linear-gradient(115deg,#67331d,#a34a19 58%,#482016)}
-  .page{padding:23px 17px}
+.page{padding:23px 17px}
 .page h1{font-size:27px;letter-spacing:-.7px;margin:0 0 7px}
 .sub{color:#c4bfd0;line-height:1.55;margin:0 0 18px;font-size:14px}
 .panel{background:linear-gradient(145deg,#211f2c,#191722);border:1px solid var(--line);padding:16px;border-radius:18px;margin:12px 0;box-shadow:0 8px 25px #0002}
@@ -69,7 +69,7 @@ main,.page{max-width:540px;margin:auto}
 .avatar-choice.selected{border-color:#b77bff;background:#493364}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .stat{background:#292532;padding:13px;border-radius:13px}.stat strong{font-size:21px;display:block;margin-top:5px}
-.field{width:100%;padding:13px;border-radius:12px;background:#111018;color:white;border:1px solid #51405f;outline:none}
+.field{width:100%;padding:13px;border-radius:12px;background:#111018;color:white;border:1px solid #51405f;outline:none;margin-top:6px}
 .leader{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #34303f}.leader:last-child{border:0}
 .rank{width:26px;color:#c5a1ff;font-weight:900}.leader-name{flex:1;font-size:14px}
 .tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#3a2a50;color:#d9bdff;white-space:nowrap}
@@ -83,7 +83,7 @@ main,.page{max-width:540px;margin:auto}
 [hidden]{display:none!important}
 @media(min-width:700px){body{max-width:540px;margin:auto;border-left:1px solid #292932;border-right:1px solid #292932;min-height:100vh}.nav{left:50%;transform:translateX(-50%)}}
 @media(max-width:360px){.balance{padding:14px}.balance-value{font-size:22px}.primary{padding:10px;font-size:12px}.banner-icon{right:10px;font-size:63px}.banner h2{font-size:24px}}
-  </style>
+</style>
 </head>
 <body>
 <header class="header">
@@ -126,6 +126,7 @@ main,.page{max-width:540px;margin:auto}
 <script>
 "use strict";
 const AVATARS = ["👾","🤖","👻","🐸","🦊","🐼"];
+const PROMO_CODES = { "PIXEL100": 100, "START50": 50 };
 const defaultState = {
   diamonds:250, avatar:0, opened:0, sold:0, earned:0,
   inventory:[], usedCodes:[], name:"Игрок Pixel"
@@ -160,7 +161,8 @@ function loadState(){
       name:typeof saved.name==="string"?saved.name.slice(0,32):defaultState.name
     };
   }catch(error){ return {...defaultState,inventory:[],usedCodes:[]}; }
-  }
+}
+
 function save(){
   try{
     localStorage.setItem("pixelStorSave", JSON.stringify(state));
@@ -169,21 +171,25 @@ function save(){
   }
   renderBalance();
 }
+
 function renderBalance(){
   document.getElementById("balanceValue").textContent = Number(state.diamonds).toLocaleString("ru-RU")+" 💎";
   document.getElementById("headerAvatar").textContent = AVATARS[state.avatar] || AVATARS[0];
 }
+
 function toast(message){
   const el=document.getElementById("toast");
   el.textContent=message;el.style.display="block";
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{el.style.display="none";},2400);
 }
+
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
+
 const cases = [
  {id:"so1",title:"Оружейный кейс",theme:"Standoff 2",icon:"🔫",cost:50,items:[
   ["Скин «Пиксель»","🔫",30,.55],["Перчатки","🧤",65,.27],["Нож «Неон»","🗡️",130,.14],["Редкий нож","💠",350,.04]]},
@@ -196,6 +202,7 @@ const cases = [
 ];
 
 function headerBack(){return '<button class="back" data-page="home">← Назад</button>';}
+
 function openPage(key){
   document.getElementById("home").hidden=true;
   const page=document.getElementById("page");page.hidden=false;
@@ -212,6 +219,7 @@ function openPage(key){
     default:tab("home");
   }
 }
+
 function tab(key){
   if(key==="home"){
     document.getElementById("home").hidden=false;
@@ -219,13 +227,14 @@ function tab(key){
     document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="home"));
   }else openPage(key);
 }
+
 function profilePage(){
   const page=document.getElementById("page");
   page.innerHTML=headerBack()+
   '<h1>👤 Профиль</h1><p class="sub">Выбери аватар и следи за своей статистикой.</p>'+
   '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:43px;background:#302744;border:2px solid #a56aff">'+
   escapeHtml(AVATARS[state.avatar]||AVATARS[0])+'</div><div><h2 style="font-size:20px;margin:0 0 8px">'+escapeHtml(state.name)+'</h2><span class="tag">Участник Pixel Stor</span></div></div>'+
-    '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
+  '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
   AVATARS.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" data-avatar="'+index+'" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
   '</div></div><div class="stats">'+
   '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
@@ -235,7 +244,9 @@ function profilePage(){
   '<p class="hint">Статистика и баланс сохраняются только в этом браузере на устройстве.</p>'+
   '<div class="panel"><h3>⚙️ Администрирование</h3><p class="muted">Вход в панель администратора.</p><button class="primary" style="width:100%" data-page="admin">Открыть админ-панель</button></div>';
 }
+
 function chooseAvatar(index){state.avatar=index;save();profilePage();toast("Аватар обновлён");}
+
 function gamesPage(){
   document.getElementById("page").innerHTML=headerBack()+
   '<h1>🎮 Кейсы</h1><p class="sub">Выбирай кейс, открывай за алмазы и продавай выпавшие предметы обратно.</p>'+
@@ -244,6 +255,7 @@ function gamesPage(){
   '<p class="hint">Выпадения случайные и демонстрационные. Предметы существуют только внутри этого макета, не являются предметами Standoff 2 или Telegram и не имеют денежной стоимости.</p>';
   renderInventory();
 }
+
 function openCase(id){
   const selected=cases.find(item=>item.id===id);if(!selected)return;
   if(state.diamonds<selected.cost){toast("Не хватает алмазов 💎");return;}
@@ -253,19 +265,47 @@ function openCase(id){
   state.inventory.push({id:String(Date.now())+"-"+Math.random().toString(16).slice(2),name:drop[0],icon:drop[1],value:drop[2],theme:selected.theme});
   save();gamesPage();toast("Выпало: "+drop[0]+" "+drop[1]);
 }
+
 function renderInventory(){
   const el=document.getElementById("inventory");if(!el)return;
   if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return;}
   el.innerHTML=state.inventory.map((item,index)=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button data-sell-index="'+index+'">Продать</button></div>').join("");
 }
+
 function sellItemAt(index){
-  if(!Number.isInteger(index)index<0index>=state.inventory.length)return;
+  if(!Number.isInteger(index)||index<0||index>=state.inventory.length)return;
   sellItem(state.inventory[index].id);
 }
+
 function sellItem(id){
   const index=state.inventory.findIndex(item=>String(item.id)===String(id));if(index<0)return;
-  const item=state.inventory.splice(index,1)[0];state.diamonds+=Number(item.value)0;state.sold++;state.earned+=Number(item.value)0;
-  save();gamesPage();toast("Продано за "+item.value+" 💎");
+  const item=state.inventory.splice(index,1)[0];
+  const val=Number(item.value)||0;
+  state.diamonds+=val;state.sold++;state.earned+=val;
+  save();gamesPage();toast("Продано за "+val+" 💎");
+}
+
+function bonusPage(){
+  document.getElementById("page").innerHTML=headerBack()+
+    '<h1>🎁 Бонусы</h1><p class="sub">Активируй промокод и получи бесплатные алмазы.</p>'+
+    '<div class="panel"><h3>Промокод</h3><p class="muted">Попробуй коды: <b>START50</b> или <b>PIXEL100</b></p>'+
+    '<input class="field" id="promoInput" placeholder="Введи промокод">'+
+    '<button class="primary" style="width:100%;margin-top:12px" data-action="apply-promo">Активировать</button></div>';
+}
+
+function ratingPage(){
+  const leaders = [
+    {name:"CyberFox", score:4250},
+    {name:"ShadowNinja", score:3100},
+    {name:"PixelKing", score:1980},
+    {name:state.name + " (Вы)", score:state.diamonds}
+  ].sort((a,b)=>b.score-a.score);
+
+  document.getElementById("page").innerHTML=headerBack()+
+    '<h1>🏆 Рейтинг</h1><p class="sub">Топ игроков по количеству алмазов.</p>'+
+    '<div class="panel">'+
+    leaders.map((u,i)=>'<div class="leader"><div class="rank">#'+(i+1)+'</div><div class="leader-name">'+escapeHtml(u.name)+'</div><span class="tag">'+u.score.toLocaleString("ru-RU")+' 💎</span></div>').join("")+
+    '</div>';
 }
 
 function adminPage(){
@@ -281,4 +321,85 @@ function adminPage(){
   page.innerHTML=headerBack()+
     '<h1>⚙️ Админ-панель</h1><p class="sub">Управление локальной демо-версией Pixel Stor.</p>'+
     '<div class="panel"><h3>Баланс игрока</h3><p class="muted">Текущий баланс: <b>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</b></p>'+
-    '<label class="muted" for="adminBalance">Установить баланс</label><input class="field" id="adminBalance" type="num
+    '<label class="muted" for="adminBalance">Установить баланс</label>'+
+    '<input class="field" id="adminBalance" type="number" min="0" value="'+state.diamonds+'">'+
+    '<button class="primary" style="width:100%;margin-top:12px" data-action="admin-set-balance">Сохранить баланс</button></div>'+
+    '<div class="panel"><h3>Сброс данных</h3><p class="muted">Очистить прогресс, инвентарь и промокоды.</p>'+
+    '<button class="back" style="width:100%;margin:0;color:#ff8b8b" data-action="admin-reset">Сбросить прогресс</button></div>';
+}
+
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("button, [data-page]");
+  if (!target) return;
+
+  if (target.dataset.toast) {
+    toast(target.dataset.toast);
+    return;
+  }
+  if (target.dataset.page) {
+    tab(target.dataset.page);
+    return;
+  }
+  if (target.dataset.avatar !== undefined) {
+    chooseAvatar(Number(target.dataset.avatar));
+    return;
+  }
+  if (target.dataset.case) {
+    openCase(target.dataset.case);
+    return;
+  }
+  if (target.dataset.sellIndex !== undefined) {
+    sellItemAt(Number(target.dataset.sellIndex));
+    return;
+  }
+
+  switch (target.dataset.action) {
+    case "apply-promo": {
+      const input = document.getElementById("promoInput");
+      const code = (input?.value || "").trim().toUpperCase();
+      if (!code) { toast("Введите промокод"); return; }
+      if (state.usedCodes.includes(code)) { toast("Промокод уже использован"); return; }
+      if (!PROMO_CODES[code]) { toast("Неверный промокод"); return; }
+      state.usedCodes.push(code);
+      state.diamonds += PROMO_CODES[code];
+      save();
+      toast("Начислено +" + PROMO_CODES[code] + " 💎");
+      input.value = "";
+      break;
+    }
+    case "admin-login": {
+      const code = document.getElementById("adminCode")?.value;
+      if (code === ADMIN_CODE) {
+        adminUnlocked = true;
+        adminPage();
+        toast("Доступ разрешён");
+      } else {
+        toast("Неверный код");
+      }
+      break;
+    }
+    case "admin-set-balance": {
+      const val = Number(document.getElementById("adminBalance")?.value);
+      if (Number.isFinite(val) && val >= 0) {
+        state.diamonds = Math.floor(val);
+        save();
+        adminPage();
+        toast("Баланс обновлён");
+      }
+      break;
+    }
+    case "admin-reset": {
+      localStorage.removeItem("pixelStorSave");
+      state = loadState();
+      save();
+      adminPage();
+      toast("Прогресс сброшен");
+      break;
+    }
+  }
+});
+
+renderBalance();
+</script>
+</body>
+</html>
