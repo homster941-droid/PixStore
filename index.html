@@ -88,7 +88,7 @@ main,.page{max-width:540px;margin:auto}
 <body>
 <header class="header">
   <div class="logo">Pixel <span>Stor</span></div>
-  <button class="profile-short" onclick="openPage('profile')" aria-label="Открыть профиль" id="headerAvatar">👤</button>
+  <button class="profile-short" data-page="profile" aria-label="Открыть профиль" id="headerAvatar">👤</button>
 </header>
 
 <main id="home">
@@ -97,29 +97,29 @@ main,.page{max-width:540px;margin:auto}
       <div class="balance-icon">💎</div>
       <div><div class="balance-label">ВАШ БАЛАНС</div><div class="balance-value" id="balanceValue">250 💎</div></div>
     </div>
-    <button class="primary" onclick="toast('Пополнение станет доступно после подключения платёжной системы')">🎁 Пополнить</button>
+    <button class="primary" data-toast="Пополнение станет доступно после подключения платёжной системы">🎁 Пополнить</button>
   </section>
   <div class="quick" aria-label="Быстрые разделы">
-    <button onclick="openPage('vpn')" aria-label="VPN">🛡️</button>
-    <button onclick="openPage('games')" aria-label="Игры">🎮</button>
-    <button onclick="openPage('shop')" aria-label="Магазин">🛒</button>
-    <button onclick="openPage('bonus')" aria-label="Бонусы">🎁</button>
-    <button onclick="openPage('rating')" aria-label="Рейтинг">🏆</button>
+    <button data-page="vpn" aria-label="VPN">🛡️</button>
+    <button data-page="games" aria-label="Игры">🎮</button>
+    <button data-page="shop" aria-label="Магазин">🛒</button>
+    <button data-page="bonus" aria-label="Бонусы">🎁</button>
+    <button data-page="rating" aria-label="Рейтинг">🏆</button>
   </div>
   <div class="content">
     <div class="section-label">Открой для себя Pixel Stor</div>
-    <section class="banner vpn" onclick="openPage('vpn')"><div><h2>VPN</h2><p>Быстрый и безопасный VPN для твоих устройств</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛡️</div></section>
-    <section class="banner games" onclick="openPage('games')"><div><h2>Игры и кейсы</h2><p>Открывай кейсы Standoff 2 и Telegram</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🎮</div></section>
-    <section class="banner shop" onclick="openPage('shop')"><div><h2>Магазин</h2><p>Товары, цифровые продукты и услуги</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛒</div></section>
+    <section class="banner vpn" data-page="vpn"><div><h2>VPN</h2><p>Быстрый и безопасный VPN для твоих устройств</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛡️</div></section>
+    <section class="banner games" data-page="games"><div><h2>Игры и кейсы</h2><p>Открывай кейсы Standoff 2 и Telegram</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🎮</div></section>
+    <section class="banner shop" data-page="shop"><div><h2>Магазин</h2><p>Товары, цифровые продукты и услуги</p><span class="open-label">Открыть раздел&nbsp; ›</span></div><div class="banner-icon">🛒</div></section>
   </div>
 </main>
 
 <section id="page" class="page" hidden></section>
 <nav class="nav">
-  <button class="active" data-tab="home" onclick="tab('home')"><strong>⌂</strong>Главная</button>
-  <button data-tab="invite" onclick="openPage('invite')"><strong>♧</strong>Пригласить</button>
-  <button data-tab="rating" onclick="openPage('rating')"><strong>🏆</strong>Рейтинг</button>
-  <button data-tab="bonus" onclick="openPage('bonus')"><strong>🎁</strong>Бонусы</button>
+  <button class="active" data-tab="home" data-page="home"><strong>⌂</strong>Главная</button>
+  <button data-tab="invite" data-page="invite"><strong>♧</strong>Пригласить</button>
+  <button data-tab="rating" data-page="rating"><strong>🏆</strong>Рейтинг</button>
+  <button data-tab="bonus" data-page="bonus"><strong>🎁</strong>Бонусы</button>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -132,6 +132,8 @@ const defaultState = {
 };
 let state = loadState();
 let toastTimer = null;
+let adminUnlocked = false;
+const ADMIN_CODE = "2804";
 
 function loadState(){
   try{
@@ -156,12 +158,15 @@ function loadState(){
       inventory,
       usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):[],
       name:typeof saved.name==="string"?saved.name.slice(0,32):defaultState.name
-      };
+    };
   }catch(error){ return {...defaultState,inventory:[],usedCodes:[]}; }
-}
+  }
 function save(){
-  try{localStorage.setItem("pixelStorSave",JSON.stringify(state));}
-  catch(error){toast("Не удалось сохранить данные браузера");}
+  try{
+    localStorage.setItem("pixelStorSave", JSON.stringify(state));
+  }catch(error){
+    toast("Не удалось сохранить данные браузера");
+  }
   renderBalance();
 }
 function renderBalance(){
@@ -190,13 +195,14 @@ const cases = [
   ["Эмодзи-подарок","💝",50,.5],["Премиум подарок","🎀",110,.3],["Золотой подарок","💛",240,.16],["Супер редкий подарок","💎",550,.04]]}
 ];
 
-function headerBack(){return '<button class="back" onclick="tab(\'home\')">← Назад</button>';}
+function headerBack(){return '<button class="back" data-page="home">← Назад</button>';}
 function openPage(key){
   document.getElementById("home").hidden=true;
   const page=document.getElementById("page");page.hidden=false;
   document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab===key));
   switch(key){
     case "profile":profilePage();break;
+    case "admin":adminPage();break;
     case "games":gamesPage();break;
     case "bonus":bonusPage();break;
     case "rating":ratingPage();break;
@@ -220,19 +226,20 @@ function profilePage(){
   '<div class="panel"><div style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:43px;background:#302744;border:2px solid #a56aff">'+
   escapeHtml(AVATARS[state.avatar]||AVATARS[0])+'</div><div><h2 style="font-size:20px;margin:0 0 8px">'+escapeHtml(state.name)+'</h2><span class="tag">Участник Pixel Stor</span></div></div>'+
     '<p class="muted" style="margin-top:17px">Выбери аватар профиля</p><div class="avatar-grid" style="margin-top:10px">'+
-  AVATARS.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" onclick="chooseAvatar('+index+')" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
+  AVATARS.map((avatar,index)=>'<button class="avatar-choice '+(state.avatar===index?"selected":"")+'" data-avatar="'+index+'" aria-label="Выбрать аватар '+(index+1)+'">'+avatar+'</button>').join("")+
   '</div></div><div class="stats">'+
   '<div class="stat"><span class="muted">Баланс</span><strong>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</strong></div>'+
   '<div class="stat"><span class="muted">Открыто кейсов</span><strong>'+state.opened+'</strong></div>'+
   '<div class="stat"><span class="muted">Продано предметов</span><strong>'+state.sold+'</strong></div>'+
   '<div class="stat"><span class="muted">Получено с продаж</span><strong>'+state.earned+' 💎</strong></div></div>'+
-  '<p class="hint">Статистика и баланс сохраняются только в этом браузере на устройстве.</p>';
+  '<p class="hint">Статистика и баланс сохраняются только в этом браузере на устройстве.</p>'+
+  '<div class="panel"><h3>⚙️ Администрирование</h3><p class="muted">Вход в панель администратора.</p><button class="primary" style="width:100%" data-page="admin">Открыть админ-панель</button></div>';
 }
 function chooseAvatar(index){state.avatar=index;save();profilePage();toast("Аватар обновлён");}
 function gamesPage(){
   document.getElementById("page").innerHTML=headerBack()+
   '<h1>🎮 Кейсы</h1><p class="sub">Выбирай кейс, открывай за алмазы и продавай выпавшие предметы обратно.</p>'+
-  '<div class="grid">'+cases.map(item=>'<div class="case"><div class="case-art">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.theme+'</p><p>Цена: <b>'+item.cost+' 💎</b></p><button onclick="openCase(\''+item.id+'\')">Открыть кейс</button></div>').join("")+
+  '<div class="grid">'+cases.map(item=>'<div class="case"><div class="case-art">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.theme+'</p><p>Цена: <b>'+item.cost+' 💎</b></p><button data-case="'+item.id+'">Открыть кейс</button></div>').join("")+
   '</div><div class="panel" style="margin-top:18px"><h3>🎒 Мой инвентарь</h3><div id="inventory"></div></div>'+
   '<p class="hint">Выпадения случайные и демонстрационные. Предметы существуют только внутри этого макета, не являются предметами Standoff 2 или Telegram и не имеют денежной стоимости.</p>';
   renderInventory();
@@ -249,7 +256,7 @@ function openCase(id){
 function renderInventory(){
   const el=document.getElementById("inventory");if(!el)return;
   if(!state.inventory.length){el.innerHTML='<div class="empty">Инвентарь пока пуст. Открой первый кейс!</div>';return;}
-  el.innerHTML=state.inventory.map((item,index)=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button onclick="sellItemAt('+index+')">Продать</button></div>').join("");
+  el.innerHTML=state.inventory.map((item,index)=>'<div class="item"><div class="item-art">'+escapeHtml(item.icon)+'</div><div class="item-info"><b>'+escapeHtml(item.name)+'</b><small>'+escapeHtml(item.theme)+' · продажа '+Number(item.value)+' 💎</small></div><button data-sell-index="'+index+'">Продать</button></div>').join("");
 }
 function sellItemAt(index){
   if(!Number.isInteger(index)index<0index>=state.inventory.length)return;
@@ -260,15 +267,18 @@ function sellItem(id){
   const item=state.inventory.splice(index,1)[0];state.diamonds+=Number(item.value)0;state.sold++;state.earned+=Number(item.value)0;
   save();gamesPage();toast("Продано за "+item.value+" 💎");
 }
-function bonusPage(){
-  document.getElementById("page").innerHTML=headerBack()+
-  '<h1>🎁 Бонусы</h1><p class="sub">Введи промокод и получи алмазы на баланс.</p>'+
-  '<div class="panel"><h3>Промокод</h3><input class="field" id="promoInput" placeholder="Например, Open" autocomplete="off" maxlength="30">'+
-  '<button class="primary" style="width:100%;margin-top:12px" onclick="redeemPromo()">Активировать</button>'+
-    '<p class="hint">Каждый промокод можно использовать один раз на этом устройстве.</p></div>'+
-  '<div class="panel"><h3>Доступные промокоды</h3><div class="item"><div class="item-info"><b>Open</b><small>Бонус за активацию</small></div><b>+50 💎</b></div>'+
-  '<div class="item"><div class="item-info"><b>2026</b><small>Новогодний бонус</small></div><b>+80 💎</b></div></div>'+
-  '<div class="panel"><h3>Использованные коды</h3><p class="muted">'+(state.usedCodes.length?state.usedCodes.map(escapeHtml).join(", "):"Пока нет использованных промокодов.")+'</p></div>';
-}
-function redeemPromo(){
-  const input=document.getElementById("promoInput");const code=input.value.trim(
+
+function adminPage(){
+  const page=document.getElementById("page");
+  if(!adminUnlocked){
+    page.innerHTML=headerBack()+
+      '<h1>🔐 Админ-панель</h1><p class="sub">Введи код администратора для входа.</p>'+
+      '<div class="panel"><label for="adminCode" class="muted">Код доступа</label>'+
+      '<input class="field" id="adminCode" type="password" inputmode="numeric" maxlength="12" placeholder="Код администратора">'+
+      '<button class="primary" style="width:100%;margin-top:12px" data-action="admin-login">Войти</button></div>';
+    return;
+  }
+  page.innerHTML=headerBack()+
+    '<h1>⚙️ Админ-панель</h1><p class="sub">Управление локальной демо-версией Pixel Stor.</p>'+
+    '<div class="panel"><h3>Баланс игрока</h3><p class="muted">Текущий баланс: <b>'+Number(state.diamonds).toLocaleString("ru-RU")+' 💎</b></p>'+
+    '<label class="muted" for="adminBalance">Установить баланс</label><input class="field" id="adminBalance" type="num
