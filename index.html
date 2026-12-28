@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -39,7 +40,6 @@
   }
   [hidden] { display: none !important; }
 
-  /* Верхняя панель */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0;
     max-width: 520px; margin: 0 auto;
@@ -171,7 +171,6 @@
   }
   .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18); }
 
-  /* Корона над аватаром */
   .av-crown {
     position: absolute;
     top: -15px;
@@ -189,7 +188,6 @@
     50% { transform: translateX(-50%) translateY(-2px) rotate(-3deg); }
   }
 
-  /* Профиль-герой на главной */
   .player-hero {
     background: linear-gradient(145deg, rgba(44, 30, 86, 0.85) 0%, rgba(17, 13, 35, 0.94) 100%);
     backdrop-filter: blur(18px);
@@ -311,7 +309,6 @@
   .case .preview-btn { background: var(--panel-2); color: #d8b4fe; margin-top: 6px; padding: 8px; font-size: 12px; }
   .shop-btn.owned { background: var(--panel-2); color: var(--muted); }
 
-  /* Карточки доната */
   .donate-banner {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(139, 92, 246, 0.25));
     border: 1px solid rgba(56, 189, 248, 0.45);
@@ -424,7 +421,6 @@
   .leader-av .av-crown { top: -11px; font-size: 14px; }
   .leader-name { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
 
-  /* Нижняя навигация */
   .nav-wrap {
     position: fixed; bottom: 12px; left: 12px; right: 12px;
     max-width: 496px; margin: 0 auto; z-index: 50;
@@ -459,7 +455,6 @@
     padding: 0 4px; border-radius: 99px; display: grid; place-items: center;
   }
 
-  /* Модальное окно колеса */
   .modal {
     position: fixed; inset: 0; background: rgba(4, 3, 10, 0.88);
     backdrop-filter: blur(12px); z-index: 100;
@@ -729,7 +724,7 @@ const CASES = [
     icon: "🐉",
     price: 550,
     items: [
-      { name: "Чешуя дракона", icon: "鱗", value: 330, weight: 40 },
+      { name: "Чешуя дракона", icon: "🛡️", value: 330, weight: 40 },
       { name: "Магический посох", icon: "🪄", value: 580, weight: 30 },
       { name: "Яйцо феникса", icon: "🥚", value: 980, weight: 20 },
       { name: "Сердце огня", icon: "❤️‍🔥", value: 1650, weight: 10 }
@@ -758,755 +753,631 @@ const SHOP_ITEMS = [
   { id:"avatar_leopard", title:"Аватар «Снежный Барс»", desc:"Открывает редкий аватар 🐆 в профиле", icon:"🐆", price:300, type:"unlock_avatar", avatar:"🐆", theme:"Аватары" },
   { id:"avatar_dragon", title:"Аватар «Дракон»", desc:"Открывает редкий аватар 🐉 в профиле", icon:"🐉", price:150, type:"unlock_avatar", avatar:"🐉", theme:"Аватары" },
   { id:"avatar_bolt", title:"Аватар «Молния»", desc:"Открывает редкий аватар ⚡ в профиле", icon:"⚡", price:180, type:"unlock_avatar", avatar:"⚡", theme:"Аватары" },
-  { id:"item_blade", title:"Клинок «Кибер-ночь»", desc:"Коллекционный предмет в инвентарь", icon:"⚔️", price:220, type:"inventory", value:200, theme:"Предметы" },
-  { id:"item_crown", title:"Корона Императора", desc:"Редкий сувенир с высокой ценой продажи", icon:"🏆", price:400, type:"inventory", value:380, theme:"Предметы" }
+  { id:"item_blade", title:"Клинок «Кибер-ночь»", desc:"Коллекционный предмет в инвентарь", icon:"⚔️", price:220, type:"inventory", value:200, theme:"Предмет" }
 ];
 
 const DONATE_PACKS = [
-  { id:"don_100", amount:100, icon:"💎", tag:"Старт", priceText:"99 ₽" },
-  { id:"don_300", amount:300, icon:"💠", tag:"Выгодно", priceText:"249 ₽" },
-  { id:"don_750", amount:750, icon:"👑", tag:"Популярный", priceText:"549 ₽" },
-  { id:"don_2000", amount:2000, icon:"🔥", tag:"Максимум", priceText:"1 290 ₽" }
+  { id: "pack_1", diamonds: 100, bonus: 0, priceText: "49 ₽", icon: "💎" },
+  { id: "pack_2", diamonds: 300, bonus: 30, priceText: "139 ₽", icon: "💠" },
+  { id: "pack_3", diamonds: 750, bonus: 100, priceText: "329 ₽", icon: "👑" },
+  { id: "pack_4", diamonds: 2000, bonus: 400, priceText: "799 ₽", icon: "🚀" }
 ];
 
-const LEADERBOARD_BOTS = [
-  { name:"CyberWolf", avatar:"🐉", score:2450, isVip:true },
-  { name:"NeonStrike", avatar:"⚡", score:1820, isVip:true },
-  { name:"ShadowFox", avatar:"🦊", score:1340, isVip:false },
-  { name:"GhostPixel", avatar:"👻", score:890, isVip:false },
-  { name:"BotMaster", avatar:"🤖", score:540, isVip:false }
-];
-
-const defaultState = {
-  diamonds:250, avatar:"👾", opened:0, sold:0, earned:0,
-  inventory:[], usedCodes:[], ownedShop:[], name:"Игрок Pixel",
-  vipUntil:0, lastDailyDate:"", refCode:"", invitedCount:0
+const DEFAULT_STATE = {
+  name: "Игрок Pixel",
+  avatar: "👾",
+  balance: 250,
+  casesOpened: 0,
+  vipUntil: 0,
+  unlockedAvatars: [],
+  inventory: [],
+  usedPromos: [],
+  lastDaily: 0,
+  friendsCount: 0,
+  refCode: "PX-" + Math.floor(1000 + Math.random() * 9000)
 };
 
 let state = loadState();
-let toastTimer = null;
+let currentTab = "home";
 let isSpinning = false;
-let lastWonItemId = null;
-let wheelRotation = 0;
-let previewCaseId = null;
-let activePage = "home";
+let lastWonUid = null;
+let wheelAngle = 0;
 
-function escapeHtml(str){
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+    }
+  } catch (e) {}
+  return Object.assign({}, DEFAULT_STATE);
 }
 
-function toast(msg){
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function isVip() {
+  return state.vipUntil > Date.now();
+}
+
+function getVipTimeLeft() {
+  const diff = state.vipUntil - Date.now();
+  if (diff <= 0) return "";
+  const days = Math.floor(diff / (24 * 3600 * 1000));
+  const hours = Math.floor((diff % (24 * 3600 * 1000)) / (3600 * 1000));
+  return days > 0 ? `VIP активен: ${days} д. ${hours} ч.` : `VIP активен: ${hours} ч.`;
+}
+
+function canClaimDaily() {
+  return Date.now() - state.lastDaily >= 24 * 60 * 60 * 1000;
+}
+
+let toastTimer = null;
+function showToast(msg) {
   const el = document.getElementById("toast");
-  if(!el) return;
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
 }
 
-function getTodayKey(){
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[s]));
 }
 
-function canClaimDaily(){
-  return state.lastDailyDate !== getTodayKey();
-}
+function updateHeaderAndHero() {
+  document.getElementById("balanceValue").textContent = `${state.balance} 💎`;
+  document.getElementById("heroName").textContent = state.name;
+  document.getElementById("heroAvatarEmoji").textContent = state.avatar;
 
-function hasActiveVip(){
-  return Number(state.vipUntil) > Date.now();
-}
+  const vip = isVip();
+  document.getElementById("heroCrown").hidden = !vip;
+  document.getElementById("heroVipBadge").hidden = !vip;
+  document.getElementById("heroAvatar").classList.toggle("is-vip", vip);
 
-function formatVipRemaining(){
-  const ms = Number(state.vipUntil) - Date.now();
-  if(ms <= 0) return "";
-  const totalMinutes = Math.ceil(ms / 60000);
-  const days = Math.floor(totalMinutes / (60 * 24));
-  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-  const mins = totalMinutes % 60;
-  if(days > 0) return days + " д. " + hours + " ч.";
-  if(hours > 0) return hours + " ч. " + mins + " мин.";
-  return mins + " мин.";
-}
-
-function generateRefCode(){
-  return "PX-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-}
-
-function isAvatarUnlocked(avatar){
-  if(BASE_AVATARS.includes(avatar)) return true;
-  if(avatar === "🥵") return state.ownedShop.includes("avatar_hot");
-  if(avatar === "😶‍🌫️") return state.ownedShop.includes("avatar_fog");
-  if(avatar === "😈") return state.ownedShop.includes("avatar_devil");
-  if(avatar === "🥷") return state.ownedShop.includes("avatar_ninja");
-  if(avatar === "🐆") return state.ownedShop.includes("avatar_leopard");
-  if(hasActiveVip() && VIP_AVATARS.includes(avatar)) return true;
-  if(avatar === "🐉" && state.ownedShop.includes("avatar_dragon")) return true;
-  if(avatar === "⚡" && state.ownedShop.includes("avatar_bolt")) return true;
-  return false;
-}
-
-function loadState(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    const numberOr = (value,fallback=0) => {
-      const number=Number(value);
-      return Number.isFinite(number)?Math.max(0,Math.floor(number)):fallback;
-    };
-    const inventory=Array.isArray(saved.inventory)?saved.inventory
-      .filter(item=>item&&typeof item==="object")
-      .map((item,index)=>({
-        id:typeof item.id==="string"?item.id:String(index),
-        name:typeof item.name==="string"?item.name.slice(0,80):"Предмет",
-        icon:typeof item.icon==="string"?item.icon.slice(0,12):"🎁",
-        value:numberOr(item.value),
-        theme:typeof item.theme==="string"?item.theme.slice(0,40):"Pixel Store"
-      })):[];
-
-    let avatar = defaultState.avatar;
-    if(typeof saved.avatar === "string" && ALL_AVATARS.includes(saved.avatar)){
-      avatar = saved.avatar;
-    }else if(typeof saved.avatar === "number" && ALL_AVATARS.at(saved.avatar)){
-      avatar = ALL_AVATARS.at(saved.avatar);
-    }
-
-    const refCode = (typeof saved.refCode === "string" && saved.refCode.trim())
-      ? saved.refCode.trim().slice(0, 16)
-      : generateRefCode();
-
-    let vipUntil = numberOr(saved.vipUntil, 0);
-    if(!vipUntil && saved.isVip){
-      vipUntil = Date.now() + VIP_DURATION_MS;
-    }
-
-    return {
-      diamonds:numberOr(saved.diamonds,defaultState.diamonds),
-      avatar,
-      opened:numberOr(saved.opened),
-      sold:numberOr(saved.sold),
-      earned:numberOr(saved.earned),
-      inventory,
-      usedCodes:Array.isArray(saved.usedCodes)?saved.usedCodes.filter(code=>typeof code==="string").slice(0,100):[],
-      ownedShop:Array.isArray(saved.ownedShop)?saved.ownedShop.filter(id=>typeof id==="string").slice(0,100):[],
-      name:typeof saved.name==="string"&&saved.name.trim()?saved.name.trim().slice(0,24):defaultState.name,
-      vipUntil,
-      lastDailyDate:typeof saved.lastDailyDate==="string"?saved.lastDailyDate:"",
-      refCode,
-      invitedCount:numberOr(saved.invitedCount, 0)
-    };
-  }catch(error){
-    return {...defaultState,inventory:[],usedCodes:[],ownedShop:[],refCode:generateRefCode()};
-  }
-}
-
-function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }catch(error){
-    toast("Не удалось сохранить данные браузера");
-  }
-  renderBalance();
-}
-
-function renderBalance(){
-  const vipActive = hasActiveVip();
-
-  if(state.vipUntil > 0 && !vipActive){
-    state.vipUntil = 0;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-    toast("Срок действия VIP-статуса истёк");
+  const timerEl = document.getElementById("heroVipTimer");
+  if (vip) {
+    timerEl.hidden = false;
+    timerEl.textContent = getVipTimeLeft();
+  } else {
+    timerEl.hidden = true;
   }
 
-  if(!isAvatarUnlocked(state.avatar)){
-    state.avatar = BASE_AVATARS[0];
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-  }
-
-  const balEl = document.getElementById("balanceValue");
-  if(balEl) balEl.textContent = Number(state.diamonds).toLocaleString("ru-RU") + " 💎";
-
-  const heroAv = document.getElementById("heroAvatar");
-  const heroAvEmoji = document.getElementById("heroAvatarEmoji");
-  const heroCrown = document.getElementById("heroCrown");
-  if(heroAv) heroAv.classList.toggle("is-vip", vipActive);
-  if(heroAvEmoji) heroAvEmoji.textContent = state.avatar;
-  if(heroCrown) heroCrown.hidden = !vipActive;
-
-  const heroName = document.getElementById("heroName");
-  if(heroName) heroName.textContent = state.name;
-
-  const heroVip = document.getElementById("heroVipBadge");
-  if(heroVip) heroVip.hidden = !vipActive;
-
-  const heroVipTimer = document.getElementById("heroVipTimer");
-  if(heroVipTimer){
-    heroVipTimer.hidden = !vipActive;
-    if(vipActive) heroVipTimer.textContent = "👑 VIP активен ещё " + formatVipRemaining();
-  }
-
-  // Прогресс уровня
-  const level = Math.floor(state.opened / CASES_PER_LEVEL) + 1;
-  const currentProgress = state.opened % CASES_PER_LEVEL;
-  const pct = Math.round((currentProgress / CASES_PER_LEVEL) * 100);
-
-  const lvlLabel = document.getElementById("heroLevelLabel");
-  const lvlProg = document.getElementById("heroLevelProgress");
-  const lvlFill = document.getElementById("heroLevelFill");
-  if(lvlLabel) lvlLabel.textContent = "Уровень " + level;
-  if(lvlProg) lvlProg.textContent = currentProgress + " / " + CASES_PER_LEVEL + " кейсов";
-  if(lvlFill) lvlFill.style.width = pct + "%";
-
-  // Бейджи и счётчики
-  const dailyDot = document.getElementById("dailyDot");
-  if(dailyDot) dailyDot.hidden = !canClaimDaily();
+  const level = Math.floor(state.casesOpened / CASES_PER_LEVEL) + 1;
+  const progress = state.casesOpened % CASES_PER_LEVEL;
+  document.getElementById("heroLevelLabel").textContent = `Уровень ${level}`;
+  document.getElementById("heroLevelProgress").textContent = `${progress} / ${CASES_PER_LEVEL} кейсов`;
+  document.getElementById("heroLevelFill").style.width = `${(progress / CASES_PER_LEVEL) * 100}%`;
 
   const invCount = state.inventory.length;
-  const homeInvCount = document.getElementById("homeInvCount");
-  if(homeInvCount){
-    homeInvCount.textContent = invCount + " " + pluralize(invCount, "предмет", "предмета", "предметов");
-  }
+  document.getElementById("homeInvCount").textContent = `${invCount} предм.`;
+  const badge = document.getElementById("navInvBadge");
+  badge.textContent = invCount;
+  badge.hidden = invCount === 0;
 
-  const navBadge = document.getElementById("navInvBadge");
-  if(navBadge){
-    navBadge.hidden = invCount === 0;
-    navBadge.textContent = invCount > 99 ? "99+" : String(invCount);
-  }
+  document.getElementById("dailyDot").hidden = !canClaimDaily();
 }
 
-function pluralize(n, one, few, many){
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if(mod100 >= 11 && mod100 <= 19) return many;
-  if(mod10 === 1) return one;
-  if(mod10 >= 2 && mod10 <= 4) return few;
-  return many;
-}
-
-function renderHomeCases(){
+function renderHomeStrip() {
   const strip = document.getElementById("homeCasesStrip");
-  if(!strip) return;
-  strip.innerHTML = CASES.slice(0, 4).map(c => `
+  strip.innerHTML = CASES.map(c => `
     <div class="mini-case">
       <div>
-        <span class="tag">${escapeHtml(c.theme)}</span>
+        <span class="tag">${esc(c.theme)}</span>
         <div class="mini-case-icon">${c.icon}</div>
-        <div class="mini-case-title">${escapeHtml(c.title)}</div>
+        <div class="mini-case-title">${esc(c.title)}</div>
       </div>
       <button class="primary" data-open-case="${c.id}">${c.price} 💎</button>
     </div>
   `).join("");
 }
 
-function navigate(target){
-  if(isSpinning) return;
-  activePage = target;
-
+function switchTab(tab) {
+  currentTab = tab;
   document.querySelectorAll(".nav button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === target);
+    const t = btn.dataset.tab;
+    const active = t === tab || ((tab === "bonus" || tab === "rating") && t === "home");
+    btn.classList.toggle("active", active);
   });
 
   const homeEl = document.getElementById("home");
   const pageEl = document.getElementById("page");
 
-  if(target === "home"){
+  if (tab === "home") {
     homeEl.hidden = false;
     pageEl.hidden = true;
-    renderBalance();
-    renderHomeCases();
-    return;
+    updateHeaderAndHero();
+    renderHomeStrip();
+  } else {
+    homeEl.hidden = true;
+    pageEl.hidden = false;
+    renderPage(tab);
   }
-
-  homeEl.hidden = true;
-  pageEl.hidden = false;
-  renderPage(target);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function renderPage(pageName){
-  const pageEl = document.getElementById("page");
-  if(!pageEl) return;
+function renderPage(tab) {
+  const page = document.getElementById("page");
 
-  if(pageName === "games"){
-    const previewCase = CASES.find(c => c.id === previewCaseId);
-    pageEl.innerHTML = `
-      <button class="back" data-tab="home">← На главную</button>
+  if (tab === "games") {
+    page.innerHTML = `
+      <button class="back" data-tab="home">← В меню</button>
       <h1>🎰 Кейсы</h1>
-      <p class="sub">Испытай удачу в колесе фортуны. VIP даёт +15% к продаже предметов!</p>
+      <p class="sub">Испытай удачу в колесе фортуны</p>
+      <div class="grid">
+        ${CASES.map(c => `
+          <div class="case">
+            <div>
+              <span class="tag">${esc(c.theme)}</span>
+              <div class="case-art">${c.icon}</div>
+              <h3>${esc(c.title)}</h3>
+              <p>${c.items.map(i => i.icon).join(" ")}</p>
+            </div>
+            <div>
+              <div class="case-price">${c.price} 💎</div>
+              <button data-open-case="${c.id}">Открыть</button>
+              <button class="preview-btn" data-preview-case="${c.id}">Содержимое</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
 
-      ${previewCase ? `
-        <div class="panel" style="border-color: var(--line-bright)">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h3>Содержимое: ${escapeHtml(previewCase.title)}</h3>
-            <button style="padding:4px 
+  if (tab === "shop") {
+    const vip = isVip();
+    page.innerHTML = `
+      <button class="back" data-tab="home">← В меню</button>
+      <h1>🛒 Магазин</h1>
+      <p class="sub">Уникальные статусы, эмоции и аватары</p>
+
+      <div class="vip-card">
+        <span class="vip-pill">👑 ПРИВИЛЕГИЯ НА ${VIP_DAYS} ДНЕЙ</span>
+        <h2>VIP Статус</h2>
+        ${vip ? `<div class="vip-status-box">✨ ${getVipTimeLeft()}</div>` : ""}
+        <ul class="vip-perks">
+          <li>Золотая корона 👑 над аватаром везде</li>
+          <li>Доступ к VIP-аватарам (${VIP_AVATARS.join(" ")})</li>
+          <li>+20% к ежедневному бонусу</li>
+        </ul>
+        <button class="gold-btn" style="width:100%" data-buy-vip="1">
+          ${vip ? `Продлить VIP (+${VIP_DAYS} д.) — ${VIP_COST} 💎` : `Купить VIP — ${VIP_COST} 💎`}
+        </button>
+      </div>
+
+      <div class="grid">
+        ${SHOP_ITEMS.map(item => {
+          const owned = item.type === "unlock_avatar" && state.unlockedAvatars.includes(item.avatar);
+          return `
+            <div class="shop-card">
+              <div>
+                <span class="tag">${esc(item.theme)}</span>
+                <div class="case-art">${item.icon}</div>
+                <h3>${esc(item.title)}</h3>
+                <p>${esc(item.desc)}</p>
+              </div>
+              <button class="shop-btn ${owned ? "owned" : ""}" ${owned ? "disabled" : ""} data-buy-shop="${item.id}">
+                ${owned ? "Куплено ✓" : `${item.price} 💎`}
+              </button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  if (tab === "donate") {
+    page.innerHTML = `
+      <button class="back" data-tab="home">← В меню</button>
+      <h1>💎 Донат</h1>
+      <p class="sub">Пополнение баланса алмазов</p>
+
+      <div class="donate-banner">
+        <div>
+          <h3 style="margin-bottom:4px">Официальный продавец</h3>
+          <div class="muted">Для покупки напишите <b>${DONATE_SELLER}</b> ваш код: <b>${state.refCode}</b></div>
+        </div>
+        <a href="${DONATE_LINK}" target="_blank" rel="noopener" style="text-decoration:none">
+          <button class="cyan-btn">Написать</button>
+        </a>
+      </div>
+
+      <div class="grid">
+        ${DONATE_PACKS.map(p => `
+          <div class="donate-card">
+            <div>
+              <span class="tag">${p.bonus > 0 ? `+${p.bonus} бонус` : "Пакет"}</span>
+              <div class="case-art">${p.icon}</div>
+              <div class="donate-amount">${p.diamonds + p.bonus} 💎</div>
+              <div class="donate-ask">${p.priceText}</div>
+            </div>
+            <button class="donate-buy-btn" data-donate-pack="${p.id}">Заказать</button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if (tab === "bonus") {
+    const ready = canClaimDaily();
+    const reward = isVip() ? Math.round(DAILY_REWARD * 1.2) : DAILY_REWARD;
+    page.innerHTML = `
+      <button class="back" data-tab="home">← В меню</button>
+      <h1>🎁 Бонусы и друзья</h1>
+      <p class="sub">Ежедневные награды и промокоды</p>
+
+      <div class="daily-box">
+        <div>
+          <h3>Ежедневный бонус</h3>
+          <div class="muted">${ready ? `Доступно: +${reward} 💎` : "Уже получено сегодня"}</div>
+        </div>
+        <button class="primary" ${ready ? "" : "disabled"} data-claim-daily="1">
+          ${ready ? `Забрать ${reward} 💎` : "Ждите 24ч"}
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>🎟️ Ввести промокод</h3>
+        <div class="muted">Попробуйте: PIXEL100 или START50</div>
+        <div class="field-row">
+          <input class="field" id="promoInput" placeholder="Введите код..." maxlength="20">
+          <button class="primary" data-apply-promo="1">Активировать</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🤝 Пригласить друга</h3>
+        <div class="muted">Поделитесь своим кодом и получайте +${REFERRAL_REWARD} 💎</div>
+        <div class="field-row">
+          <input class="field" value="${state.refCode}" readonly>
+          <button data-copy-ref="1">Копировать</button>
+        </div>
+        <div class="ref-stats">
+          <span>Приглашено: <b>${state.friendsCount}</b></span>
+          <span>Заработано: <b>${state.friendsCount * REFERRAL_REWARD} 💎</b></span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (tab === "rating") {
+    const bots = [
+      { name: "CyberKing", avatar: "🐉", cases: 142, vip: true },
+      { name: "NeonQueen", avatar: "🦊", cases: 98, vip: true },
+      { name: "PixelMaster", avatar: "🤖", cases: 64, vip: false },
+      { name: "ShadowNinja", avatar: "🥷", cases: 39, vip: false },
+      { name: "LuckyFrog", avatar: "🐸", cases: 18, vip: false }
+    ];
+    const all = bots.concat([{
+      name: state.name,
+      avatar: state.avatar,
+      cases: state.casesOpened,
+      vip: isVip(),
+      isMe: true
+    }]).sort((a, b) => b.cases - a.cases);
 Используйте код с осторожностью.
-10px;font-size:12px" data-preview-case="">Закрыть ✕
-
-${previewCase.items.map(it => `
-${it.icon}
-${escapeHtml(it.name)}
-Шанс: \({it.weight}\% • Цена: \){getSellPrice(it.value)} 💎
-`).join("")}  
-` : ""}${CASES.map(c => `
-${escapeHtml(c.theme)}
-${c.icon}
-${escapeHtml(c.title)}
-${c.items.length} приза внутри
-${c.price} 💎
-Открыть
-Что внутри?
-`).join("")}
-`;
-return;
-}
-if(pageName === "shop"){
-const vipActive = hasActiveVip();
-pageEl.innerHTML = `
-← На главную
-🛒 Магазин
-Эксклюзивные аватары, эмоции, сувениры и VIP-привилегии
-👑 PIXEL VIP • ${VIP_DAYS} ДНЕЙ
-VIP-статус на неделю
-${vipActive ? <div class="vip-status-box">✨ Статус активен! Осталось: ${formatVipRemaining()}</div> : ""}
-• Золотая корона 👑 над аватаром и в рейтинге
-• Доступ ко всем VIP-аватарам (👑, 🐉, ⚡)
-• +15% к цене продажи любых предметов
-• Увеличенный бонус дня (+100 💎 вместо ${DAILY_REWARD} 💎)
-${vipActive ? Продлить на ${VIP_DAYS} дн. за ${VIP_COST} 💎 : Купить VIP за ${VIP_COST} 💎}
-${SHOP_ITEMS.map(item => {
-const owned = item.type === "unlock_avatar" && state.ownedShop.includes(item.id);
-return `
-${escapeHtml(item.theme)}
-${item.icon}
-${escapeHtml(item.title)}
-${escapeHtml(item.desc)}
-${item.price} 💎
-${owned ? "Куплено ✓" : "Купить"}
-`;
-}).join("")}
-`;
-return;
-}
-if(pageName === "donate"){
-pageEl.innerHTML = `
-← На главную
-💎 Донат
-Пополнение алмазов через официального продавца
-ПРОВЕРЕННЫЙ ПРОДАВЕЦ
-Покупка через ${escapeHtml(DONATE_SELLER)}
-Выберите пакет ниже — текст заказа скопируется автоматически
-💠
-${DONATE_PACKS.map(pack => `
-${escapeHtml(pack.tag)}
-${pack.icon}
-${pack.amount.toLocaleString("ru-RU")} 💎
-Стоимость: ${escapeHtml(pack.priceText)}
-Написать ${escapeHtml(DONATE_SELLER)}
-`).join("")}
-🎟️ Активировать промокод
-Есть код от администратора или из розыгрыша? Введите его ниже:
-Активировать
-`;
-return;
-}
-if(pageName === "bonus"){
-const claimable = canClaimDaily();
-const dailyAmt = hasActiveVip() ? 100 : DAILY_REWARD;
-pageEl.innerHTML = `
-← На главную
-🎁 Бонусы и друзья
-Забирайте ежедневные алмазы и приглашайте друзей
-Ежедневный подарок
-${claimable
-? Доступно сейчас: <b>+${dailyAmt} 💎</b> ${hasActiveVip() ? "(VIP-бонус)" : ""}
-: "Вы уже забрали бонус сегодня. Приходите завтра!"}
-${claimable ? "Забрать" : "Получено ✓"}
-РЕФЕРАЛЬНАЯ ПРОГРАММА
-Приглашай друзей — получай +${REFERRAL_REWARD} 💎
-Поделитесь своим кодом с другом. За каждого приглашённого игрока начисляется награда.
-Копировать
-Приглашено друзей: ${state.invitedCount}
-Заработано: ${(state.invitedCount * REFERRAL_REWARD).toLocaleString("ru-RU")} 💎
-🎟️ Промокод
-Активируйте бонусный код на алмазы:
-ОК
-`;
-return;
-}
-if(pageName === "rating"){
-const vipActive = hasActiveVip();
-const myScore = state.earned + state.opened * 50 + (vipActive ? 300 : 0);
-const list = LEADERBOARD_BOTS.map(b => ({ ...b, isMe: false }))
-.concat([{ name: state.name, avatar: state.avatar, score: myScore, isVip: vipActive, isMe: true }])
-.sort((a, b) => b.score - a.score);
-pageEl.innerHTML = `
-← На главную
+page.innerHTML = `
+← В меню
 🏆 Рейтинг игроков
-Очки начисляются за открытые кейсы, заработок и VIP-статус
-${list.map((player, idx) => `
-${idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "#" + (idx + 1)}
-${player.isVip ? <span class="av-crown">👑</span> : ""}
-${player.avatar}
-${escapeHtml(player.name)}
-${player.isVip ? <span class="vip-tag">VIP</span> : ""}
-${player.isMe ? <span class="tag" style="padding:2px 6px;font-size:10px">ВЫ</span> : ""}
-${player.score.toLocaleString("ru-RU")} ⭐
+Топ по количеству открытых кейсов
+${all.map((u, idx) => `
+#${idx + 1}
+${u.vip ? <span class="av-crown">👑</span> : ""}
+${u.avatar}
+${esc(u.name)}
+${u.vip ? <span class="vip-tag">VIP</span> : ""}
+${u.cases} 📦
 `).join("")}
 `;
-return;
 }
-if(pageName === "profile"){
-const vipActive = hasActiveVip();
-const totalInvValue = state.inventory.reduce((sum, it) => sum + getSellPrice(it.value), 0);
-pageEl.innerHTML = `
-← На главную
+if (tab === "profile") {
+const vip = isVip();
+const level = Math.floor(state.casesOpened / CASES_PER_LEVEL) + 1;
+const totalInvValue = state.inventory.reduce((sum, it) => sum + it.value, 0);
+page.innerHTML = `
+← В меню
 👤 Профиль
-Настройка персонажа, статистика и ваш инвентарь
-Имя игрока
+Настройка персонажа и инвентарь
+Уровень${level} ⭐
+Открыто кейсов${state.casesOpened} 📦
+Никнейм
 Сохранить
 Выбор аватара
 ${ALL_AVATARS.map(av => {
-const unlocked = isAvatarUnlocked(av);
+const unlocked = BASE_AVATARS.includes(av)
+|| (VIP_AVATARS.includes(av) && (vip || state.unlockedAvatars.includes(av)))
+|| state.unlockedAvatars.includes(av);
 const selected = state.avatar === av;
 return `
 ${av}
 `;
 }).join("")}
-Закрытые аватары можно открыть в Магазине или с VIP-статусом.
-Открыто кейсов${state.opened}
-Продано предметов${state.sold}
-Заработано${state.earned.toLocaleString("ru-RU")} 💎
-Статус${vipActive ? "👑 VIP" : "Обычный"}
 🎒 Инвентарь (${state.inventory.length})
-${state.inventory.length > 0 ? <button class="gold-btn" style="padding:7px 12px;font-size:12px" id="sellAllBtn">Продать всё (${totalInvValue} 💎)</button> : ""}
+${state.inventory.length > 0 ? <button data-sell-all="1" style="padding:6px 10px;font-size:12px">Продать всё (${totalInvValue} 💎)</button> : ""}
 ${state.inventory.length === 0
-? <div class="empty">Инвентарь пуст. Откройте пару кейсов!</div>
-: state.inventory.map(item => {
-const sellPrice = getSellPrice(item.value);
-return `
+? <div class="empty">Инвентарь пуст. Откройте кейсы!</div>
+: state.inventory.map(item => `
 ${item.icon}
-${escapeHtml(item.name)}
-escapeHtml(item.theme) • Продажа: {sellPrice} 💎
-Продать
-`;
-}).join("")}
+${esc(item.name)}
+Цена продажи: ${item.value} 💎
+Продать +${item.value} 💎
+`).join("")}
 Сбросить прогресс
 `;}
 }
-function getSellPrice(baseValue){
-return hasActiveVip() ? Math.round(baseValue * 1.15) : baseValue;
-}
-function pickWeightedItem(items){
-const totalWeight = items.reduce((sum, it) => sum + it.weight, 0);
-let r = Math.random() * totalWeight;
-for(let i = 0; i < items.length; i++){
-r -= items[i].weight;
-if(r <= 0) return i;
-}
-return 0;
-}
-function openCase(caseId){
-if(isSpinning) return;
-const caseData = CASES.find(c => c.id === caseId);
-if(!caseData) return;
-if(state.diamonds < caseData.price){
-toast("Недостаточно алмазов! Пополните баланс 💎");
+function openCase(caseId) {
+if (isSpinning) return;
+const c = CASES.find(x => x.id === caseId);
+if (!c) return;
+if (state.balance < c.price) {
+showToast("Недостаточно алмазов 💎");
 return;
 }
-state.diamonds -= caseData.price;
-state.opened += 1;
-const wonIndex = pickWeightedItem(caseData.items);
-const wonItem = caseData.items[wonIndex];
-const itemInstance = {
-id: "itm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-name: wonItem.name,
-icon: wonItem.icon,
-value: wonItem.value,
-theme: caseData.title
-};
-state.inventory.unshift(itemInstance);
-lastWonItemId = itemInstance.id;
-save();
-showWheelModal(caseData, wonIndex, itemInstance);
+state.balance -= c.price;
+state.casesOpened += 1;
+// Выбор приза по весам
+const totalWeight = c.items.reduce((s, it) => s + it.weight, 0);
+let r = Math.random() * totalWeight;
+let wonIndex = 0;
+for (let i = 0; i < c.items.length; i++) {
+r -= c.items[i].weight;
+if (r <= 0) {
+wonIndex = i;
+break;
 }
-function showWheelModal(caseData, wonIndex, itemInstance){
+}
+const wonItem = c.items[wonIndex];
+const uid = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+lastWonUid = uid;
+state.inventory.unshift({ uid, name: wonItem.name, icon: wonItem.icon, value: wonItem.value });
+saveState();
+updateHeaderAndHero();
+if (currentTab !== "home") renderPage(currentTab);
+// Настройка модалки колеса
 const modal = document.getElementById("wheelModal");
-const themeEl = document.getElementById("wheelCaseTheme");
-const titleEl = document.getElementById("wheelCaseTitle");
-const discEl = document.getElementById("wheelDisc");
-const hubEl = document.getElementById("wheelHub");
-const resEl = document.getElementById("wheelResult");
+const disc = document.getElementById("wheelDisc");
+const resBox = document.getElementById("wheelResult");
 const sellBtn = document.getElementById("wheelSellBtn");
 const closeBtn = document.getElementById("wheelCloseBtn");
+document.getElementById("wheelCaseTheme").textContent = c.theme;
+document.getElementById("wheelCaseTitle").textContent = c.title;
+document.getElementById("wheelHub").textContent = c.icon;
+// Сектора по кругу (45, 135, 225, 315 градусов)
+const coords = [
+{ left: "73%", top: "27%" },
+{ left: "73%", top: "73%" },
+{ left: "27%", top: "73%" },
+{ left: "27%", top: "27%" }
+];
+disc.innerHTML = c.items.map((it, idx) => `
+${it.icon}
+${it.value} 💎
+`).join("");
 isSpinning = true;
-themeEl.textContent = caseData.theme;
-titleEl.textContent = caseData.title;
-hubEl.textContent = caseData.icon;
-resEl.innerHTML = <span class="muted">Крутим колесо удачи...</span>;
 sellBtn.disabled = true;
 closeBtn.disabled = true;
-// Размещаем 4 сектора по кругу (45°, 135°, 225°, 315°)
-const radius = 74;
-const center = 114;
-discEl.innerHTML = caseData.items.map((it, idx) => {
-const angleDeg = idx * 90 + 45;
-const rad = (angleDeg - 90) * (Math.PI / 180);
-const x = center + radius * Math.cos(rad);
-const y = center + radius * Math.sin(rad);
-return `
-${it.icon}
-${getSellPrice(it.value)} 💎
-`;
-}).join("");
-// Сброс анимации перед стартом
-discEl.style.transition = "none";
-const currentMod = wheelRotation % 360;
-discEl.style.transform = rotate(\({currentMod}deg); void discEl.offsetWidth; // принудительный reflow  // Целевой угол так, чтобы центр сектора wonIndex (wonIndex*90 + 45) оказался наверху (0°) const targetSectorAngle = wonIndex * 90 + 45; const desiredMod = (360 - targetSectorAngle) % 360; const delta = ((desiredMod - currentMod) + 360) % 360; wheelRotation = currentMod + 360 * 5 + delta;  modal.hidden = false; discEl.style.transition = "transform 3.4s cubic-bezier(0.14, 0.85, 0.22, 1)"; discEl.style.transform = rotate(\){wheelRotation}deg);
+sellBtn.textContent = Продать (\${wonItem.value} 💎);
+resBox.innerHTML = <span class="muted">Крутим колесо...</span>;
+// Расчёт угла остановки сектора под верхним указателем
+const sectorCenter = wonIndex * 90 + 45;
+const targetMod = (360 - sectorCenter) % 360;
+const currentMod = ((wheelAngle % 360) + 360) % 360;
+const delta = (targetMod - currentMod + 360) % 360;
+wheelAngle += 360 * 5 + delta;
+disc.style.transition = "none";
+void disc.offsetWidth;
+disc.style.transition = "transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)";
+disc.style.transform = rotate(\${wheelAngle}deg);
+modal.hidden = false;
 setTimeout(() => {
 isSpinning = false;
-const sellPrice = getSellPrice(itemInstance.value);
-resEl.innerHTML = `
-Ваш выигрыш:
-${itemInstance.icon} escapeHtml(itemInstance.name) ({sellPrice} 💎)
-; sellBtn.textContent = Продать за ${sellPrice} 💎`;
 sellBtn.disabled = false;
-closeBtn.disabled = false;}, 3450);
+closeBtn.disabled = false;
+resBox.innerHTML = `
+Ваш выигрыш:
+${wonItem.icon} esc(wonItem.name) (+{wonItem.value} 💎)
+`;}, 3300);
 }
-function closeWheelModal(){
-if(isSpinning) return;
-document.getElementById("wheelModal").hidden = true;
-if(activePage !== "home") renderPage(activePage);
-}
-function sellInventoryItem(itemId){
-const idx = state.inventory.findIndex(it => it.id === itemId);
-if(idx === -1) return false;
-const item = state.inventory[idx];
-const price = getSellPrice(item.value);
-state.inventory.splice(idx, 1);
-state.diamonds += price;
-state.sold += 1;
-state.earned += price;
-save();
-toast(Продано: +${price} 💎);
-return true;
-}
-function buyShopItem(itemId){
-const item = SHOP_ITEMS.find(s => s.id === itemId);
-if(!item) return;
-if(item.type === "unlock_avatar" && state.ownedShop.includes(item.id)){
-toast("Этот аватар уже куплен!");
+// Единый делегированный обработчик кликов по всем кнопкам
+document.addEventListener("click", (e) => {
+const target = e.target.closest("[data-tab], [data-page], [data-open-case], [data-preview-case], [data-buy-vip], [data-buy-shop], [data-donate-pack], [data-claim-daily], [data-apply-promo], [data-copy-ref], [data-save-name], [data-select-avatar], [data-sell-item], [data-sell-all], [data-reset-save]");
+if (!target) return;
+if (target.dataset.tab) {
+switchTab(target.dataset.tab);
 return;
 }
-if(state.diamonds < item.price){
-toast("Недостаточно алмазов 💎");
+if (target.dataset.page) {
+switchTab(target.dataset.page);
 return;
 }
-state.diamonds -= item.price;
-if(item.type === "unlock_avatar"){
-state.ownedShop.push(item.id);
+if (target.dataset.openCase) {
+openCase(target.dataset.openCase);
+return;
+}
+if (target.dataset.previewCase) {
+const c = CASES.find(x => x.id === target.dataset.previewCase);
+if (c) {
+const list = c.items.map(i => ${i.icon} ${i.name} (${i.value}💎)).join(" • ");
+showToast(list);
+}
+return;
+}
+if (target.dataset.buyVip) {
+if (state.balance < VIP_COST) {
+showToast("Недостаточно алмазов 💎");
+return;
+}
+state.balance -= VIP_COST;
+const base = isVip() ? state.vipUntil : Date.now();
+state.vipUntil = base + VIP_DURATION_MS;
+saveState();
+updateHeaderAndHero();
+renderPage("shop");
+showToast("👑 VIP статус активирован!");
+return;
+}
+if (target.dataset.buyShop) {
+const item = SHOP_ITEMS.find(x => x.id === target.dataset.buyShop);
+if (!item) return;
+if (state.balance < item.price) {
+showToast("Недостаточно алмазов 💎");
+return;
+}
+state.balance -= item.price;
+if (item.type === "unlock_avatar") {
+if (!state.unlockedAvatars.includes(item.avatar)) {
+state.unlockedAvatars.push(item.avatar);
+}
 state.avatar = item.avatar;
-toast(Аватар ${item.avatar} разблокирован и установлен!);
-} else if(item.type === "inventory"){
+showToast(Аватар ${item.avatar} открыт и выбран!);
+} else if (item.type === "inventory") {
 state.inventory.unshift({
-id: "shop_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+uid: Date.now() + "_shop",
 name: item.title,
 icon: item.icon,
-value: item.value,
-theme: "Магазин"
+value: item.value
 });
-toast(${item.title} добавлен в инвентарь!);
+showToast(${item.icon} Добавлено в инвентарь!);
 }
-save();
+saveState();
+updateHeaderAndHero();
 renderPage("shop");
-}
-function buyVip(){
-if(state.diamonds < VIP_COST){
-toast(Нужно ${VIP_COST} 💎 для покупки VIP);
 return;
 }
-state.diamonds -= VIP_COST;
-const baseTime = hasActiveVip() ? Number(state.vipUntil) : Date.now();
-state.vipUntil = baseTime + VIP_DURATION_MS;
-save();
-toast(👑 VIP активирован на ${VIP_DAYS} дней!);
-renderPage("shop");
+if (target.dataset.donatePack) {
+const pack = DONATE_PACKS.find(x => x.id === target.dataset.donatePack);
+if (!pack) return;
+const total = pack.diamonds + pack.bonus;
+const text = Здравствуйте! Хочу купить ${total} алмазов (${pack.priceText}). Мой код: ${state.refCode};
+if (navigator.clipboard) {
+navigator.clipboard.writeText(text).catch(() => {});
 }
-function handleDonatePack(packId){
-const pack = DONATE_PACKS.find(p => p.id === packId);
-if(!pack) return;
-const orderText = Привет! Хочу купить пакет ${pack.amount} 💎 (${pack.priceText}) в Pixel Store. Мой код: ${state.refCode};
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(orderText).catch(() => {});
-}
-toast("Текст заказа скопирован! Открываем Telegram...");
-setTimeout(() => {
+showToast(Текст заказа скопирован! Напишите ${DONATE_SELLER});
 window.open(DONATE_LINK, "_blank", "noopener");
-}, 500);
-}
-function applyPromo(){
-const input = document.getElementById("promoInput");
-if(!input) return;
-const code = input.value.trim().toUpperCase();
-if(!code){
-toast("Введите промокод");
 return;
 }
-if(state.usedCodes.includes(code)){
-toast("Этот промокод уже использован");
+if (target.dataset.claimDaily) {
+if (!canClaimDaily()) return;
+const reward = isVip() ? Math.round(DAILY_REWARD * 1.2) : DAILY_REWARD;
+state.balance += reward;
+state.lastDaily = Date.now();
+saveState();
+updateHeaderAndHero();
+renderPage("bonus");
+showToast(🎁 Получено +${reward} 💎!);
+return;
+}
+if (target.dataset.applyPromo) {
+const input = document.getElementById("promoInput");
+const code = (input ? input.value : "").trim().toUpperCase();
+if (!code) {
+showToast("Введите промокод");
+return;
+}
+if (state.usedPromos.includes(code)) {
+showToast("Этот промокод уже использован");
+return;
+}
+if (!PROMO_CODES[code]) {
+showToast("Неверный промокод");
 return;
 }
 const reward = PROMO_CODES[code];
-if(!reward){
-toast("Неверный промокод");
-return;
-}
-state.usedCodes.push(code);
-state.diamonds += reward;
-save();
-input.value = "";
-toast(🎉 Промокод активирован: +${reward} 💎);
-}
-function claimDaily(){
-if(!canClaimDaily()){
-toast("Бонус уже получен сегодня!");
-return;
-}
-const reward = hasActiveVip() ? 100 : DAILY_REWARD;
-state.lastDailyDate = getTodayKey();
-state.diamonds += reward;
-save();
-toast(🎁 Получен бонус дня: +${reward} 💎);
+state.usedPromos.push(code);
+state.balance += reward;
+saveState();
+updateHeaderAndHero();
 renderPage("bonus");
-}
-// Единое делегирование кликов
-document.addEventListener("click", (e) => {
-const tabTarget = e.target.closest("[data-tab]");
-if(tabTarget){
-navigate(tabTarget.dataset.tab);
+showToast(🎉 Промокод активирован: +${reward} 💎!);
 return;
 }
-const pageTarget = e.target.closest("[data-page]");
-if(pageTarget){
-navigate(pageTarget.dataset.page);
+if (target.dataset.copyRef) {
+if (navigator.clipboard) {
+navigator.clipboard.writeText(state.refCode).catch(() => {});
+}
+showToast(Код ${state.refCode} скопирован!);
 return;
 }
-const openCaseBtn = e.target.closest("[data-open-case]");
-if(openCaseBtn){
-openCase(openCaseBtn.dataset.openCase);
+if (target.dataset.saveName) {
+const input = document.getElementById("nameInput");
+const val = (input ? input.value : "").trim();
+if (val.length < 2) {
+showToast("Имя слишком короткое");
 return;
 }
-const previewBtn = e.target.closest("[data-preview-case]");
-if(previewBtn){
-const id = previewBtn.dataset.previewCase;
-previewCaseId = (previewCaseId === id || !id) ? null : id;
-renderPage("games");
+state.name = val;
+saveState();
+updateHeaderAndHero();
+showToast("Никнейм обновлён ✓");
 return;
 }
-const buyShopBtn = e.target.closest("[data-buy-shop]");
-if(buyShopBtn){
-buyShopItem(buyShopBtn.dataset.buyShop);
+if (target.dataset.selectAvatar) {
+if (target.dataset.unlocked !== "1") {
+showToast("Сначала откройте этот аватар в магазине или с VIP");
 return;
 }
-const donateBtn = e.target.closest("[data-donate-pack]");
-if(donateBtn){
-handleDonatePack(donateBtn.dataset.donatePack);
-return;
-}
-const avatarBtn = e.target.closest("[data-select-avatar]");
-if(avatarBtn){
-const av = avatarBtn.dataset.selectAvatar;
-if(!isAvatarUnlocked(av)){
-toast("Сначала откройте этот аватар в Магазине или купите VIP");
-return;
-}
-state.avatar = av;
-save();
+state.avatar = target.dataset.selectAvatar;
+saveState();
+updateHeaderAndHero();
 renderPage("profile");
-toast("Аватар обновлён!");
+showToast(Аватар ${state.avatar} установлен!);
 return;
 }
-const sellItemBtn = e.target.closest("[data-sell-item]");
-if(sellItemBtn){
-if(sellInventoryItem(sellItemBtn.dataset.sellItem)){
+if (target.dataset.sellItem) {
+const uid = target.dataset.sellItem;
+const idx = state.inventory.findIndex(x => x.uid === uid);
+if (idx !== -1) {
+const [sold] = state.inventory.splice(idx, 1);
+state.balance += sold.value;
+saveState();
+updateHeaderAndHero();
 renderPage("profile");
+showToast(Продано: +${sold.value} 💎);
 }
 return;
 }
-if(e.target.id === "buyVipBtn"){
-buyVip();
-return;
-}
-if(e.target.id === "applyPromoBtn"){
-applyPromo();
-return;
-}
-if(e.target.id === "claimDailyBtn"){
-claimDaily();
-return;
-}
-if(e.target.id === "copyRefBtn"){
-const refInput = document.getElementById("myRefCodeInput");
-if(refInput){
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(refInput.value).catch(() => {});
-}
-toast("Реферальный код скопирован!");
-}
-return;
-}
-if(e.target.id === "saveNameBtn"){
-const nameInput = document.getElementById("nameInput");
-const newName = nameInput ? nameInput.value.trim() : "";
-if(!newName){
-toast("Введите корректное имя");
-return;
-}
-state.name = newName.slice(0, 24);
-save();
-renderPage("profile");
-toast("Имя сохранено!");
-return;
-}
-if(e.target.id === "sellAllBtn"){
-if(state.inventory.length === 0) return;
-const total = state.inventory.reduce((sum, it) => sum + getSellPrice(it.value), 0);
-const count = state.inventory.length;
+if (target.dataset.sellAll) {
+const sum = state.inventory.reduce((s, it) => s + it.value, 0);
 state.inventory = [];
-state.diamonds += total;
-state.sold += count;
-state.earned += total;
-save();
+state.balance += sum;
+saveState();
+updateHeaderAndHero();
 renderPage("profile");
-toast(Продано ${count} шт. за ${total} 💎);
+showToast(Весь инвентарь продан: +${sum} 💎);
 return;
 }
-if(e.target.id === "resetProgressBtn"){
+if (target.dataset.resetSave) {
 localStorage.removeItem(STORAGE_KEY);
-state = loadState();
-save();
-renderPage("profile");
-toast("Прогресс сброшен");
-return;
-}
-if(e.target.id === "wheelSellBtn"){
-if(lastWonItemId && sellInventoryItem(lastWonItemId)){
-lastWonItemId = null;
-}
-closeWheelModal();
-return;
-}
-if(e.target.id === "wheelCloseBtn"){
-closeWheelModal();
+state = Object.assign({}, DEFAULT_STATE);
+saveState();
+switchTab("home");
+showToast("Прогресс сброшен");
 }
 });
+// Кнопки внутри модального окна колеса
+document.getElementById("wheelSellBtn").addEventListener("click", () => {
+if (isSpinning) return;
+const idx = state.inventory.findIndex(x => x.uid === lastWonUid);
+if (idx !== -1) {
+const [sold] = state.inventory.splice(idx, 1);
+state.balance += sold.value;
+saveState();
+updateHeaderAndHero();
+if (currentTab !== "home") renderPage(currentTab);
+showToast(Продано за ${sold.value} 💎);
+}
+document.getElementById("wheelModal").hidden = true;
+});
+document.getElementById("wheelCloseBtn").addEventListener("click", () => {
+if (isSpinning) return;
+document.getElementById("wheelModal").hidden = true;
+showToast("Предмет сохранён в инвентаре 🎒");
+});
 // Инициализация при запуске
-renderBalance();
-renderHomeCases();
-
-
-
-
+updateHeaderAndHero();
+renderHomeStrip();
