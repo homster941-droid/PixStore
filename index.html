@@ -753,55 +753,73 @@ var SHOP_ITEMS = [
   { id: "avatar_leopard", title: "Аватар «Снежный Барс»", desc: "Открывает редкий аватар 🐆 в профиле", icon: "🐆", price: 300, type: "unlock_avatar", avatar: "🐆", theme: "Аватары" },
   { id: "avatar_dragon", title: "Аватар «Дракон»", desc: "Открывает редкий аватар 🐉 в профиле", icon: "🐉", price: 150, type: "unlock_avatar", avatar: "🐉", theme: "Аватары" },
   { id: "avatar_bolt", title: "Аватар «Молния»", desc: "Открывает редкий аватар ⚡ в профиле", icon: "⚡", price: 180, type: "unlock_avatar", avatar: "⚡", theme: "Аватары" },
-  { id: "item_blade", title: "Клинок «Кибер-ночь»", desc: "Коллекционный предмет в инвентарь", icon: "⚔️", price: 220, type: "inventory", value: 200, theme: "Предмет" }
+  { id: "item_blade", title: "Клинок «Кибер-ночь»", desc: "Коллекционный предмет в инвентарь", icon: "⚔️", price: 220, type: "inventory", value: 200, theme: "Предмет" },
+  { id: "item_crown", title: "Корона Императора", desc: "Редкий сувенир с высокой ценой продажи", icon: "🏆", price: 400, type: "inventory", value: 380, theme: "Предмет" }
 ];
 
 var DONATE_PACKS = [
   { id: "pack_1", amount: 100, price: "99 ₽", icon: "💎", label: "Стартовый набор" },
   { id: "pack_2", amount: 300, price: "249 ₽", icon: "💠", label: "Выбор игроков" },
-  { id: "pack_3", amount: 750, price: "549 ₽", icon: "👑", label: "VIP-запас (+бонус)" },
-  { id: "pack_4", amount: 2000, price: "1 290 ₽", icon: "🔥", label: "Мега-пак" }
+  { id: "pack_3", amount: 750, price: "549 ₽", icon: "👑", label: "Популярный" },
+  { id: "pack_4", amount: 2000, price: "1 290 ₽", icon: "🔥", label: "Максимум" }
 ];
 
-var BOT_LEADERS = [
-  { name: "CyberKing", avatar: "🐉", cases: 64, vip: true },
-  { name: "NeonFox", avatar: "🦊", cases: 48, vip: true },
-  { name: "ShadowNinja", avatar: "🥷", cases: 35, vip: false },
-  { name: "PixelQueen", avatar: "👑", cases: 27, vip: true },
-  { name: "AstroCat", avatar: "🤖", cases: 19, vip: false }
+var LEADERBOARD_BOTS = [
+  { name: "CyberWolf", avatar: "🐉", score: 2450, isVip: true },
+  { name: "NeonStrike", avatar: "⚡", score: 1820, isVip: true },
+  { name: "ShadowFox", avatar: "🦊", score: 1340, isVip: false },
+  { name: "GhostPixel", avatar: "👻", score: 890, isVip: false },
+  { name: "BotMaster", avatar: "🤖", score: 540, isVip: false }
 ];
 
-function defaultState() {
-  return {
-    name: "Игрок Pixel",
-    avatar: "👾",
-    balance: 250,
-    casesOpened: 0,
-    vipUntil: 0,
-    unlockedAvatars: BASE_AVATARS.slice(),
-    inventory: [],
-    usedPromos: [],
-    lastDaily: 0,
-    refCode: "PX-" + Math.floor(100000 + Math.random() * 900000),
-    refsCount: 0,
-    refActivated: false
-  };
-}
+var defaultState = {
+  diamonds: 250, avatar: "👾", opened: 0, sold: 0, earned: 0,
+  inventory: [], usedCodes: [], ownedShop: [], name: "Игрок Pixel",
+  vipUntil: 0, lastDailyDate: "", refCode: "", invitedCount: 0
+};
 
 var state = loadState();
-var currentPage = "home";
-var isSpinning = false;
-var lastWonItem = null;
 var toastTimer = null;
+var isSpinning = false;
+var lastWonItemId = null;
+var wheelRotation = 0;
+var previewCaseId = null;
+var activePage = "home";
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "'");
+}
+
+function toast(msg) {
+  var el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { el.style.display = "none"; }, 2400);
+}
+
+function generateRefCode() {
+  return "PX-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+}
 
 function loadState() {
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    var parsed = JSON.parse(raw);
-    return Object.assign(defaultState(), parsed);
+    var parsed = raw ? JSON.parse(raw) : {};
+    var merged = Object.assign({}, defaultState, parsed);
+    if (!Array.isArray(merged.inventory)) merged.inventory = [];
+    if (!Array.isArray(merged.usedCodes)) merged.usedCodes = [];
+    if (!Array.isArray(merged.ownedShop)) merged.ownedShop = [];
+    if (!merged.refCode) merged.refCode = generateRefCode();
+    return merged;
   } catch (e) {
-    return defaultState();
+    return Object.assign({}, defaultState, { refCode: generateRefCode() });
   }
 }
 
@@ -812,74 +830,76 @@ function saveState() {
 }
 
 function isVip() {
-  return Number(state.vipUntil) > Date.now();
+  return Number(state.vipUntil || 0) > Date.now();
 }
 
 function formatVipRemaining() {
-  var diff = state.vipUntil - Date.now();
+  var diff = Number(state.vipUntil || 0) - Date.now();
   if (diff <= 0) return "";
   var days = Math.floor(diff / (24 * 60 * 60 * 1000));
   var hours = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-  return days > 0 ? "VIP активен: " + days + " д. " + hours + " ч." : "VIP активен: " + hours + " ч.";
+  return days > 0 ? days + " д. " + hours + " ч." : Math.max(1, hours) + " ч.";
+}
+
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function canClaimDaily() {
-  return Date.now() - state.lastDaily >= 24 * 60 * 60 * 1000;
+  return state.lastDailyDate !== getTodayStr();
 }
 
-function showToast(msg) {
-  var el = document.getElementById("toast");
-  el.textContent = msg;
-  el.style.display = "block";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { el.style.display = "none"; }, 2400);
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, function(m) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-  });
+function isAvatarUnlocked(av) {
+  if (BASE_AVATARS.indexOf(av) !== -1) return true;
+  if (VIP_AVATARS.indexOf(av) !== -1 && isVip()) return true;
+  var shopItem = SHOP_ITEMS.find(function(i) { return i.type === "unlock_avatar" && i.avatar === av; });
+  if (shopItem && state.ownedShop.indexOf(shopItem.id) !== -1) return true;
+  return false;
 }
 
 function updateTopAndHome() {
-  document.getElementById("balanceValue").textContent = state.balance + " 💎";
-  document.getElementById("heroName").textContent = state.name;
-  document.getElementById("heroAvatarEmoji").textContent = state.avatar;
+  document.getElementById("balanceValue").textContent = state.diamonds.toLocaleString("ru-RU") + " 💎";
 
   var vip = isVip();
-  document.getElementById("heroVipBadge").hidden = !vip;
-  document.getElementById("heroCrown").hidden = !vip;
+  var activeAv = isAvatarUnlocked(state.avatar) ? state.avatar : "👾";
+  document.getElementById("heroAvatarEmoji").textContent = activeAv;
   document.getElementById("heroAvatar").classList.toggle("is-vip", vip);
+  document.getElementById("heroCrown").hidden = !vip;
+  document.getElementById("heroVipBadge").hidden = !vip;
+
   var timerEl = document.getElementById("heroVipTimer");
   if (vip) {
-    timerEl.textContent = formatVipRemaining();
     timerEl.hidden = false;
+    timerEl.textContent = "👑 VIP активен: осталось " + formatVipRemaining();
   } else {
     timerEl.hidden = true;
   }
 
-  var level = Math.floor(state.casesOpened / CASES_PER_LEVEL) + 1;
-  var progress = state.casesOpened % CASES_PER_LEVEL;
+  document.getElementById("heroName").textContent = state.name || "Игрок Pixel";
+
+  var level = Math.floor(state.opened / CASES_PER_LEVEL) + 1;
+  var progress = state.opened % CASES_PER_LEVEL;
   document.getElementById("heroLevelLabel").textContent = "Уровень " + level;
   document.getElementById("heroLevelProgress").textContent = progress + " / " + CASES_PER_LEVEL + " кейсов";
   document.getElementById("heroLevelFill").style.width = ((progress / CASES_PER_LEVEL) * 100) + "%";
 
-  var invCount = state.inventory.length;
-  document.getElementById("homeInvCount").textContent = invCount + " предм.";
-  var badge = document.getElementById("navInvBadge");
-  badge.textContent = invCount;
-  badge.hidden = invCount === 0;
-
   document.getElementById("dailyDot").hidden = !canClaimDaily();
+  document.getElementById("homeInvCount").textContent = state.inventory.length + " предм.";
+
+  var badge = document.getElementById("navInvBadge");
+  if (state.inventory.length > 0) {
+    badge.hidden = false;
+    badge.textContent = state.inventory.length > 99 ? "99+" : state.inventory.length;
+  } else {
+    badge.hidden = true;
+  }
 
   var strip = document.getElementById("homeCasesStrip");
-  strip.innerHTML = CASES.map(function(c) {
+  strip.innerHTML = CASES.slice(0, 4).map(function(c) {
     return '<div class="mini-case">' +
-      '<div>' +
-        '<span class="tag">' + c.theme + '</span>' +
-        '<div class="mini-case-icon">' + c.icon + '</div>' +
-        '<div class="mini-case-title">' + c.title + '</div>' +
-      '</div>' +
+      '<span class="tag" style="align-self:center">' + escapeHtml(c.theme) + '</span>' +
+      '<div class="mini-case-icon">' + c.icon + '</div>' +
+      '<div class="mini-case-title">' + escapeHtml(c.title) + '</div>' +
       '<button class="primary" data-open-case="' + c.id + '">' + c.price + ' 💎</button>' +
     '</div>';
   }).join("");
@@ -891,12 +911,12 @@ function setActiveNav(tab) {
   });
 }
 
-function navigate(page) {
-  currentPage = page;
+function showPage(pageName) {
+  activePage = pageName;
   var homeEl = document.getElementById("home");
   var pageEl = document.getElementById("page");
 
-  if (page === "home") {
+  if (pageName === "home") {
     homeEl.hidden = false;
     pageEl.hidden = true;
     setActiveNav("home");
@@ -907,209 +927,191 @@ function navigate(page) {
 
   homeEl.hidden = true;
   pageEl.hidden = false;
-  var navTab = ["games", "shop", "donate", "profile"].indexOf(page) !== -1 ? page : "home";
-  setActiveNav(navTab);
 
-  if (page === "games") renderGames(pageEl);
-  else if (page === "shop") renderShop(pageEl);
-  else if (page === "donate") renderDonate(pageEl);
-  else if (page === "bonus") renderBonus(pageEl);
-  else if (page === "rating") renderRating(pageEl);
-  else if (page === "profile") renderProfile(pageEl);
+  var navMap = { games: "games", shop: "shop", donate: "donate", profile: "profile", bonus: "home", rating: "home" };
+  setActiveNav(navMap[pageName] || "home");
+
+  if (pageName === "games") renderGamesPage();
+  else if (pageName === "shop") renderShopPage();
+  else if (pageName === "donate") renderDonatePage();
+  else if (pageName === "profile") renderProfilePage();
+  else if (pageName === "bonus") renderBonusPage();
+  else if (pageName === "rating") renderRatingPage();
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function renderGames(container) {
-  var subNote = isVip() ? " (VIP +15% к продаже)" : "";
-  var cards = CASES.map(function(c) {
-    var icons = c.items.map(function(i) { return i.icon; }).join(" ");
-    return '<div class="case">' +
-      '<div>' +
-        '<span class="tag">' + c.theme + '</span>' +
-        '<div class="case-art">' + c.icon + '</div>' +
-        '<h3>' + c.title + '</h3>' +
-        '<p>' + icons + '</p>' +
-      '</div>' +
-      '<div>' +
-        '<div class="case-price">' + c.price + ' 💎</div>' +
-        '<button data-open-case="' + c.id + '">Открыть</button>' +
-        '<button class="preview-btn" data-preview-case="' + c.id + '">Состав кейса</button>' +
-      '</div>' +
-    '</div>';
-  }).join("");
+function renderGamesPage() {
+  var pageEl = document.getElementById("page");
+  var previewCase = CASES.find(function(c) { return c.id === previewCaseId; });
 
-  container.innerHTML =
+  var previewHtml = "";
+  if (previewCase) {
+    previewHtml = '<div class="panel" style="border-color: var(--line-bright)">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+        '<h3>Состав: ' + escapeHtml(previewCase.title) + '</h3>' +
+        '<button style="padding:4px 10px;font-size:12px" data-close-preview>✕</button>' +
+      '</div>' +
+      previewCase.items.map(function(it) {
+        return '<div class="item">' +
+          '<div class="item-art">' + it.icon + '</div>' +
+          '<div class="item-info">' +
+            '<b>' + escapeHtml(it.name) + '</b>' +
+            '<small>Шанс: ' + it.weight + '% • Продажа: ' + it.value + ' 💎</small>' +
+          '</div>' +
+        '</div>';
+      }).join("") +
+    '</div>';
+  }
+
+  pageEl.innerHTML =
     '<button class="back" data-tab="home">← На главную</button>' +
-    '<h1>Кейсы и дропы</h1>' +
-    '<p class="sub">Крути колесо фортуны и забирай редкие призы' + subNote + '</p>' +
-    '<div class="grid">' + cards + '</div>';
+    '<h1>Кейсы Pixel</h1>' +
+    '<p class="sub">Испытай удачу в колесе фортуны — каждый дроп можно продать или оставить в коллекции.</p>' +
+    previewHtml +
+    '<div class="grid">' +
+      CASES.map(function(c) {
+        return '<div class="case">' +
+          '<div>' +
+            '<span class="tag">' + escapeHtml(c.theme) + '</span>' +
+            '<div class="case-art">' + c.icon + '</div>' +
+            '<h3>' + escapeHtml(c.title) + '</h3>' +
+            '<p>4 уникальных дропа</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="case-price">' + c.price + ' 💎</div>' +
+            '<button data-open-case="' + c.id + '">Открыть</button>' +
+            '<button class="preview-btn" data-preview-case="' + c.id + '">Что внутри?</button>' +
+          '</div>' +
+        '</div>';
+      }).join("") +
+    '</div>';
 }
 
-function renderShop(container) {
-  var vip = isVip();
-  var vipStatusHtml = vip ? '<div class="vip-status-box">✨ ' + formatVipRemaining() + '</div>' : '';
-  var vipBtnText = vip
-    ? 'Продлить ещё на ' + VIP_DAYS + ' дней — ' + VIP_COST + ' 💎'
-    : 'Купить VIP на ' + VIP_DAYS + ' дней — ' + VIP_COST + ' 💎';
+function renderShopPage() {
+  var pageEl = document.getElementById("page");
+  var vipActive = isVip();
 
-  var itemsHtml = SHOP_ITEMS.map(function(item) {
-    var isAvatar = item.type === "unlock_avatar";
-    var owned = isAvatar && state.unlockedAvatars.indexOf(item.avatar) !== -1;
-    return '<div class="shop-card">' +
-      '<div>' +
-        '<span class="tag">' + item.theme + '</span>' +
-        '<div class="case-art">' + item.icon + '</div>' +
-        '<h3>' + item.title + '</h3>' +
-        '<p>' + item.desc + '</p>' +
-      '</div>' +
-      '<button class="shop-btn ' + (owned ? 'owned' : '') + '" data-buy-shop="' + item.id + '" ' + (owned ? 'disabled' : '') + '>' +
-        (owned ? 'Куплено' : item.price + ' 💎') +
-      '</button>' +
-    '</div>';
-  }).join("");
-
-  container.innerHTML =
+  pageEl.innerHTML =
     '<button class="back" data-tab="home">← На главную</button>' +
     '<h1>Магазин</h1>' +
-    '<p class="sub">Уникальные аватары, эмоции и VIP-статус</p>' +
+    '<p class="sub">Эксклюзивные аватары, эмоции, VIP-привилегии и редкие предметы.</p>' +
     '<div class="vip-card">' +
-      '<span class="vip-pill">👑 ПРИВИЛЕГИЯ НА ' + VIP_DAYS + ' ДНЕЙ</span>' +
-      '<h2>VIP-Статус Pixel</h2>' +
-      vipStatusHtml +
+      '<span class="vip-pill">👑 СТАТУС PREMIUM</span>' +
+      '<h2>VIP-статус на ' + VIP_DAYS + ' дней</h2>' +
+      (vipActive ? '<div class="vip-status-box">✅ Активен ещё ' + formatVipRemaining() + ' (покупка продлит срок на +' + VIP_DAYS + ' д.)</div>' : '') +
       '<ul class="vip-perks">' +
-        '<li>Золотая корона над аватаром в профиле и топе</li>' +
-        '<li>Доступ к эксклюзивным VIP-аватарам (👑 🐉 ⚡)</li>' +
-        '<li>+15% к стоимости продажи предметов из кейсов</li>' +
-        '<li>Увеличенный ежедневный бонус (+30 💎)</li>' +
+        '<li>Золотая корона над аватаром и значок <b>VIP</b> в рейтинге</li>' +
+        '<li>Доступ к VIP-аватарам (👑, 🐉, ⚡)</li>' +
+        '<li>+25% к ежедневному бонусу алмазов</li>' +
       '</ul>' +
-      '<button class="gold-btn" style="width:100%" id="buyVipBtn">' + vipBtnText + '</button>' +
+      '<button class="gold-btn" style="width:100%" data-buy-vip>' +
+        (vipActive ? 'Продлить VIP ещё на ' + VIP_DAYS + ' д.' : 'Активировать VIP') + ' за ' + VIP_COST + ' 💎' +
+      '</button>' +
     '</div>' +
-    '<div class="grid">' + itemsHtml + '</div>';
-}
-
-function renderDonate(container) {
-  var packsHtml = DONATE_PACKS.map(function(p) {
-    return '<div class="donate-card">' +
-      '<div>' +
-        '<span class="tag">' + p.label + '</span>' +
-        '<div class="case-art">' + p.icon + '</div>' +
-        '<div class="donate-amount">' + p.amount + ' 💎</div>' +
-        '<div class="donate-ask">Цена: ' + p.price + '</div>' +
-      '</div>' +
-      '<a href="' + DONATE_LINK + '" target="_blank" rel="noopener" style="text-decoration:none">' +
-        '<button class="donate-buy-btn">Купить у ' + DONATE_SELLER + '</button>' +
-      '</a>' +
-    '</div>';
-  }).join("");
-
-  container.innerHTML =
-    '<button class="back" data-tab="home">← На главную</button>' +
-    '<h1>Пополнение баланса</h1>' +
-    '<p class="sub">Официальная покупка алмазов через администратора</p>' +
-    '<div class="donate-banner">' +
-      '<div>' +
-        '<h3 style="margin-bottom:4px">Продавец: ' + DONATE_SELLER + '</h3>' +
-        '<div class="muted">Выбери пакет ниже и напиши менеджеру в Telegram</div>' +
-      '</div>' +
-      '<a href="' + DONATE_LINK + '" target="_blank" rel="noopener" style="text-decoration:none">' +
-        '<button class="cyan-btn">Написать</button>' +
-      '</a>' +
-    '</div>' +
-    '<div class="grid">' + packsHtml + '</div>';
-}
-
-function renderBonus(container) {
-  var ready = canClaimDaily();
-  var bonusAmount = isVip() ? DAILY_REWARD + 30 : DAILY_REWARD;
-  var vipLabel = isVip() ? " (VIP бонус)" : "";
-  var friendSub = state.refActivated
-    ? "Ты уже активировал реферальный код"
-    : "Получи +" + REFERRAL_REWARD + " 💎 за ввод кода друга";
-
-  
+    '<div class="section-head"><span class="section-label">Товары за алмазы</span></div>' +
+    '<div class="grid">' +
+      SHOP_ITEMS.map(function(item) {
+        var owned = item.type === "unlock_avatar" && state.ownedShop.indexOf(item.id) !== -1;
+        return '<div class="shop-card">' +
+          '<div>' +
+            '<span class="tag">' + escapeHtml(item.theme) + '</span>' +
+            '<div class="case-art">' + item
 Используйте код с осторожностью.
-container.innerHTML =
-'← На главную' +
-'Бонусы и друзья' +
-'Забирай награду каждый день и активируй промокоды' +
+.icon + '' +
+'' + escapeHtml(item.title) + '' +
+'' + escapeHtml(item.desc) + '' +
 '' +
 '' +
-'🎁 Ежедневный бонус' +
-'Награда: ' + bonusAmount + ' 💎' + vipLabel + '' +
+'' + (owned ? 'Куплено' : item.price + ' 💎') + '' +
+'<button class="shop-btn ' + (owned ? 'owned' : '') + '" ' + (owned ? 'disabled' : '') + ' data-buy-shop="' + item.id + '">' +
+(owned ? 'В коллекции' : 'Купить') +
 '' +
-'<button class="primary" id="claimDailyBtn" ' + (ready ? '' : 'disabled') + '>' +
-(ready ? 'Забрать' : 'Получено') +
-'' +
-'' +
-'' +
-'🎟️ Промокод' +
-'Попробуй: PIXEL100, START50 или BETA2026' +
-'' +
-'' +
-'ОК' +
-'' +
-'' +
-'' +
-'🤝 Пригласи друга' +
-'Поделись своим кодом и получи +' + REFERRAL_REWARD + ' 💎 за активацию' +
-'' +
-'' +
-'Копировать' +
-'' +
-'' +
-'Приглашено: ' + state.refsCount + '' +
-'Заработано: ' + (state.refsCount * REFERRAL_REWARD) + ' 💎' +
-'' +
-'' +
-'' +
-'🔑 Активировать код друга' +
-'' + friendSub + '' +
-'' +
-'<input class="field" id="friendCodeInput" placeholder="Например: PX-123456" ' + (state.refActivated ? 'disabled' : '') + '>' +
-'<button class="primary" id="activateFriendBtn" ' + (state.refActivated ? 'disabled' : '') + '>Ввод' +
 '' +
 '';
+}).join("") +
+'';
 }
-function renderRating(container) {
-var list = BOT_LEADERS.concat([
-{ name: state.name, avatar: state.avatar, cases: state.casesOpened, vip: isVip(), isMe: true }
-]).sort(function(a, b) { return b.cases - a.cases; });
-var rowsHtml = list.map(function(u, idx) {
+function renderDonatePage() {
+var pageEl = document.getElementById("page");
+pageEl.innerHTML =
+'← На главную' +
+'Пополнение алмазов' +
+'Выберите нужный пакет — оформление проходит напрямую через продавца.' +
+'' +
+'' +
+'Официальный продавец' +
+'Быстрое зачисление алмазов по вашему ID или нику: ' + escapeHtml(DONATE_SELLER) + '' +
+'' +
+'💎' +
+'' +
+'' +
+DONATE_PACKS.map(function(p) {
 return '' +
-'#' + (idx + 1) + '' +
 '' +
-(u.vip ? '👑' : '') +
-'' + u.avatar + '' +
+'' + escapeHtml(p.label) + '' +
+'' + p.icon + '' +
+'' + p.amount + ' 💎' +
+'' + escapeHtml(p.price) + '' +
 '' +
-'' +
-'' + escapeHtml(u.name) + '' +
-(u.vip ? 'VIP' : '') +
-'' +
-'' + u.cases + ' 🎰' +
+'Написать ' + escapeHtml(DONATE_SELLER) + '' +
 '';
-}).join("");
-container.innerHTML =
-'← На главную' +
-'Топ игроков' +
-'Рейтинг по количеству открытых кейсов' +
-'' + rowsHtml + '';
+}).join("") +
+'' +
+'' +
+'Как получить алмазы?' +
+'' +
+'1. Нажмите на подходящий набор выше.
+' +
+'2. Отправьте продавцу ' + escapeHtml(DONATE_SELLER) + ' ваш ник (' + escapeHtml(state.name) + ') и код профиля (' + escapeHtml(state.refCode) + ').
+' +
+'3. После подтверждения баланс обновится.' +
+'' +
+'';
 }
-function renderProfile(container) {
+function renderProfilePage() {
+var pageEl = document.getElementById("page");
 var vip = isVip();
-var totalValue = state.inventory.reduce(function(sum, item) { return sum + item.value; }, 0);
-var avatarsHtml = ALL_AVATARS.map(function(av) {
-var unlocked = state.unlockedAvatars.indexOf(av) !== -1 || (vip && VIP_AVATARS.indexOf(av) !== -1);
+pageEl.innerHTML =
+'← На главную' +
+'Профиль игрока' +
+'Настройте никнейм, выберите аватар и управляйте инвентарём.' +
+'' +
+'Имя игрока' +
+'' +
+'' +
+'Сохранить' +
+'' +
+'' +
+'' +
+'' +
+'Выбор аватара' +
+'🔒 — магазин / VIP' +
+'' +
+'' +
+ALL_AVATARS.map(function(av) {
+var unlocked = isAvatarUnlocked(av);
 var selected = state.avatar === av;
-var cls = "avatar-choice" +
-(selected ? " selected" : "") +
-(vip && selected ? " has-vip" : "") +
-(unlocked ? "" : " locked");
-return '' + av + '';
-}).join("");
-var invHtml = state.inventory.length === 0
-? 'Инвентарь пуст. Открой кейс в разделе «Кейсы»!'
-: state.inventory.map(function(item, index) {
+return '' +
+av +
+'';
+}).join("") +
+'' +
+'' +
+'' +
+'Открыто кейсов' + state.opened + '' +
+'Продано дропа' + state.sold + '' +
+'Заработано 💎' + state.earned + '' +
+'Приглашено друзей' + state.invitedCount + '' +
+'' +
+'' +
+'' +
+'Инвентарь (' + state.inventory.length + ')' +
+(state.inventory.length > 0 ? 'Продать всё' : '') +
+'' +
+(state.inventory.length === 0
+? 'Инвентарь пуст. Откройте кейс, чтобы получить предметы!'
+: state.inventory.map(function(item) {
 return '' +
 '' + item.icon + '' +
 '' +
@@ -1118,138 +1120,181 @@ return '' +
 '' +
 '+' + item.value + ' 💎' +
 '';
-}).join("");
-var sellAllBtnHtml = state.inventory.length > 0
-? 'Продать всё'
-: '';
-container.innerHTML =
-'← На главную' +
-'Профиль игрока' +
-'Настройка никнейма, аватара и управление инвентарём' +
-'' +
-'' +
-'Открыто кейсов' +
-'' + state.casesOpened + ' 🎰' +
-'' +
-'' +
-'Инвентарь (' + state.inventory.length + ')' +
-'' + totalValue + ' 💎' +
-'' +
-'' +
-'' +
-'✏️ Имя игрока' +
-'' +
-'' +
-'Сохранить' +
-'' +
-'' +
-'' +
-'🎭 Выбор аватара' +
-'Закрытые аватары можно открыть в магазине или с VIP' +
-'' + avatarsHtml + '' +
-'' +
-'' +
-'' +
-'🎒 Инвентарь (' + state.inventory.length + ')' +
-sellAllBtnHtml +
-'' +
-invHtml +
+}).join("")
+) +
 '' +
 'Сбросить прогресс';
 }
-function getSellPrice(baseValue) {
-return isVip() ? Math.round(baseValue * 1.15) : baseValue;
+function renderBonusPage() {
+var pageEl = document.getElementById("page");
+var ready = canClaimDaily();
+var rewardAmount = isVip() ? Math.round(DAILY_REWARD * 1.25) : DAILY_REWARD;
+pageEl.innerHTML =
+'← На главную' +
+'Бонусы и промокоды' +
+'Забирайте ежедневную награду, активируйте коды и приглашайте друзей.' +
+'' +
+'' +
+'🎁 Ежедневный бонус' +
+'Награда: ' + rewardAmount + ' 💎 ' + (isVip() ? '(вкл. VIP +25%)' : '') + '' +
+'' +
+'<button class="primary" id="claimDailyBtn" ' + (!ready ? 'disabled' : '') + '>' +
+(ready ? 'Забрать' : 'Получено') +
+'' +
+'' +
+'' +
+'🎟️ Промокод' +
+'Попробуйте: START50, PIXEL100 или BETA2026' +
+'' +
+'' +
+'Активировать' +
+'' +
+'' +
+'' +
+'🤝 Реферальная программа' +
+'Поделитесь своим кодом с другом и получите +' + REFERRAL_REWARD + ' 💎 за приглашение.' +
+'' +
+'' +
+'Копировать' +
+'' +
+'' +
+'Приглашено: ' + state.invitedCount + '' +
+'Бонус за друга: ' + REFERRAL_REWARD + ' 💎' +
+'' +
+'';
+}
+function renderRatingPage() {
+var pageEl = document.getElementById("page");
+var myScore = state.opened * 100 + Math.floor(state.earned / 2);
+var allPlayers = LEADERBOARD_BOTS.map(function(b) { return Object.assign({}, b, { isMe: false }); });
+allPlayers.push({
+name: state.name || "Игрок Pixel",
+avatar: isAvatarUnlocked(state.avatar) ? state.avatar : "👾",
+score: myScore,
+isVip: isVip(),
+isMe: true
+});
+allPlayers.sort(function(a, b) { return b.score - a.score; });
+pageEl.innerHTML =
+'← На главную' +
+'Таблица лидеров' +
+'Рейтинг формируется по открытым кейсам и заработанным алмазам.' +
+'' +
+allPlayers.map(function(p, idx) {
+return '' +
+'#' + (idx + 1) + '' +
+'' +
+(p.isVip ? '👑' : '') +
+'' + p.avatar + '' +
+'' +
+'' +
+'' + escapeHtml(p.name) + '' +
+(p.isVip ? 'VIP' : '') +
+(p.isMe ? 'Вы' : '') +
+'' +
+'' + p.score.toLocaleString("ru-RU") + ' pts' +
+'';
+}).join("") +
+'';
 }
 function pickWeightedItem(items) {
-var total = items.reduce(function(s, i) { return s + i.weight; }, 0);
+var total = items.reduce(function(sum, it) { return sum + it.weight; }, 0);
 var r = Math.random() * total;
 for (var i = 0; i < items.length; i++) {
-if (r < items[i].weight) return { item: items[i], index: i };
 r -= items[i].weight;
+if (r <= 0) return i;
 }
-return { item: items [0], index: 0 };
+return 0;
 }
 function openCase(caseId) {
 if (isSpinning) return;
 var c = CASES.find(function(x) { return x.id === caseId; });
 if (!c) return;
-if (state.balance < c.price) {
-showToast("Недостаточно алмазов 💎");
+if (state.diamonds < c.price) {
+toast("Недостаточно алмазов 💎");
 return;
 }
-state.balance -= c.price;
-state.casesOpened += 1;
+state.diamonds -= c.price;
+state.opened += 1;
+var winIndex = pickWeightedItem(c.items);
+var wonTemplate = c.items[winIndex];
+var uid = "it_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+var newItem = {
+uid: uid,
+name: wonTemplate.name,
+icon: wonTemplate.icon,
+value: wonTemplate.value
+};
+state.inventory.unshift(newItem);
+lastWonItemId = uid;
 saveState();
 updateTopAndHome();
 var modal = document.getElementById("wheelModal");
 var disc = document.getElementById("wheelDisc");
-var resBox = document.getElementById("wheelResult");
+var resultBox = document.getElementById("wheelResult");
 var sellBtn = document.getElementById("wheelSellBtn");
 var closeBtn = document.getElementById("wheelCloseBtn");
 document.getElementById("wheelCaseTheme").textContent = c.theme;
 document.getElementById("wheelCaseTitle").textContent = c.title;
 document.getElementById("wheelHub").textContent = c.icon;
-var coords = [
+var sectorCoords = [
 { left: "73%", top: "27%" },
 { left: "73%", top: "73%" },
 { left: "27%", top: "73%" },
 { left: "27%", top: "27%" }
 ];
-disc.innerHTML = c.items.map(function(it, i) {
+disc.innerHTML = c.items.map(function(it, idx) {
 return '' +
 '' + it.icon + '' +
 '' + it.value + ' 💎' +
 '';
 }).join("");
-var picked = pickWeightedItem(c.items);
-var won = picked.item;
-var winIndex = picked.index;
-var sellPrice = getSellPrice(won.value);
-lastWonItem = { name: won.name, icon: won.icon, value: sellPrice };
-state.inventory.unshift(lastWonItem);
-saveState();
-isSpinning = true;
+resultBox.innerHTML = 'Крутим колесо удачи...';
 sellBtn.disabled = true;
 closeBtn.disabled = true;
-resBox.innerHTML = 'Колесо крутится...';
-disc.style.transition = "none";
-disc.style.transform = "rotate(0deg)";
+sellBtn.textContent = "Продать за " + newItem.value + " 💎";
 modal.hidden = false;
-var targetSectorAngle = 45 + winIndex * 90;
-var finalRotation = 360 * 5 + (360 - targetSectorAngle);
-requestAnimationFrame(function() {
-requestAnimationFrame(function() {
+isSpinning = true;
+var sectorCenterAngles = [45, 135, 225, 315];
+var targetAngle = (360 - sectorCenterAngles[winIndex]) % 360;
+var currentMod = ((wheelRotation % 360) + 360) % 360;
+var delta = ((targetAngle - currentMod + 360) % 360) + 360 * 5;
+wheelRotation += delta;
+disc.style.transition = "none";
+void disc.offsetWidth;
 disc.style.transition = "transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)";
-disc.style.transform = "rotate(" + finalRotation + "deg)";
-});
-});
+disc.style.transform = "rotate(" + wheelRotation + "deg)";
 setTimeout(function() {
 isSpinning = false;
 sellBtn.disabled = false;
 closeBtn.disabled = false;
-sellBtn.textContent = "Продать (+" + sellPrice + " 💎)";
-resBox.innerHTML =
-'Выпал предмет:' +
-'' + won.icon + ' ' + escapeHtml(won.name) + ' (' + sellPrice + ' 💎)';
-updateTopAndHome();
-if (currentPage === "profile") renderProfile(document.getElementById("page"));
+resultBox.innerHTML =
+'Ваш выигрыш:' +
+'' + newItem.icon + ' ' + escapeHtml(newItem.name) + ' (+' + newItem.value + ' 💎)';
+if (activePage === "profile") renderProfilePage();
 }, 3300);
 }
-function previewCase(caseId) {
-var c = CASES.find(function(x) { return x.id === caseId; });
-if (!c) return;
-var text = c.items.map(function(i) { return i.icon + " " + i.name + " (" + i.value + " 💎)"; }).join(" • ");
-showToast(text);
+function sellInventoryItem(uid) {
+var idx = state.inventory.findIndex(function(i) { return i.uid === uid; });
+if (idx === -1) return false;
+var item = state.inventory.splice(idx, 1) [0];
+state.diamonds += item.value;
+state.sold += 1;
+state.earned += item.value;
+saveState();
+updateTopAndHome();
+toast("Продано: +" + item.value + " 💎");
+return true;
 }
 document.addEventListener("click", function(e) {
 var tabBtn = e.target.closest("[data-tab]");
 if (tabBtn) {
-navigate(tabBtn.dataset.tab);
+showPage(tabBtn.dataset.tab);
 return;
 }
 var pageBtn = e.target.closest("[data-page]");
 if (pageBtn) {
-navigate(pageBtn.dataset.page);
+showPage(pageBtn.dataset.page);
 return;
 }
 var openCaseBtn = e.target.closest("[data-open-case]");
@@ -1257,179 +1302,178 @@ if (openCaseBtn) {
 openCase(openCaseBtn.dataset.openCase);
 return;
 }
-var prevBtn = e.target.closest("[data-preview-case]");
-if (prevBtn) {
-previewCase(prevBtn.dataset.previewCase);
+var previewBtn = e.target.closest("[data-preview-case]");
+if (previewBtn) {
+previewCaseId = previewCaseId === previewBtn.dataset.previewCase ? null : previewBtn.dataset.previewCase;
+renderGamesPage();
 return;
 }
-if (e.target.id === "buyVipBtn") {
-if (state.balance < VIP_COST) {
-showToast("Нужно " + VIP_COST + " 💎 для покупки VIP");
+if (e.target.closest("[data-close-preview]")) {
+previewCaseId = null;
+renderGamesPage();
 return;
 }
-state.balance -= VIP_COST;
-var baseTime = isVip() ? state.vipUntil : Date.now();
+if (e.target.closest("[data-buy-vip]")) {
+if (state.diamonds < VIP_COST) {
+toast("Нужно " + VIP_COST + " 💎 для активации VIP");
+return;
+}
+state.diamonds -= VIP_COST;
+var baseTime = Math.max(Date.now(), Number(state.vipUntil || 0));
 state.vipUntil = baseTime + VIP_DURATION_MS;
 saveState();
 updateTopAndHome();
-renderShop(document.getElementById("page"));
-showToast("👑 VIP активирован на " + VIP_DAYS + " дней!");
+renderShopPage();
+toast("👑 VIP-статус активирован на 7 дней!");
 return;
 }
-var shopBtn = e.target.closest("[data-buy-shop]");
-if (shopBtn) {
-var item = SHOP_ITEMS.find(function(x) { return x.id === shopBtn.dataset.buyShop; });
+var buyShopBtn = e.target.closest("[data-buy-shop]");
+if (buyShopBtn) {
+var item = SHOP_ITEMS.find(function(x) { return x.id === buyShopBtn.dataset.buyShop; });
 if (!item) return;
-if (state.balance < item.price) {
-showToast("Недостаточно алмазов 💎");
+if (item.type === "unlock_avatar" && state.ownedShop.indexOf(item.id) !== -1) return;
+if (state.diamonds < item.price) {
+toast("Недостаточно алмазов 💎");
 return;
 }
-state.balance -= item.price;
+state.diamonds -= item.price;
 if (item.type === "unlock_avatar") {
-if (state.unlockedAvatars.indexOf(item.avatar) === -1) {
-state.unlockedAvatars.push(item.avatar);
-}
+state.ownedShop.push(item.id);
 state.avatar = item.avatar;
-showToast("Аватар " + item.avatar + " разблокирован и установлен!");
+toast("Аватар " + item.avatar + " разблокирован и установлен!");
 } else {
-state.inventory.unshift({ name: item.title, icon: item.icon, value: getSellPrice(item.value) });
-showToast("Предмет «" + item.title + "» добавлен в инвентарь!");
+state.inventory.unshift({
+uid: "shop_" + Date.now(),
+name: item.title,
+icon: item.icon,
+value: item.value
+});
+toast("«" + item.title + "» добавлен в инвентарь!");
 }
 saveState();
 updateTopAndHome();
-renderShop(document.getElementById("page"));
+renderShopPage();
 return;
 }
-if (e.target.id === "claimDailyBtn") {
-if (!canClaimDaily()) return;
-var reward = isVip() ? DAILY_REWARD + 30 : DAILY_REWARD;
-state.balance += reward;
-state.lastDaily = Date.now();
-saveState();
-updateTopAndHome();
-renderBonus(document.getElementById("page"));
-showToast("+" + reward + " 💎 ежедневный бонус!");
-return;
-}
-if (e.target.id === "applyPromoBtn") {
-var input = document.getElementById("promoInput");
-var code = (input.value || "").trim().toUpperCase();
-if (!code) return;
-if (state.usedPromos.indexOf(code) !== -1) {
-showToast("Этот промокод уже использован");
-return;
-}
-if (!PROMO_CODES[code]) {
-showToast("Неверный промокод");
-return;
-}
-var promoReward = PROMO_CODES[code];
-state.balance += promoReward;
-state.usedPromos.push(code);
-saveState();
-updateTopAndHome();
-input.value = "";
-showToast("Промокод активирован: +" + promoReward + " 💎!");
-return;
-}
-if (e.target.id === "copyRefBtn") {
-if (navigator.clipboard) navigator.clipboard.writeText(state.refCode);
-showToast("Код " + state.refCode + " скопирован!");
-return;
-}
-if (e.target.id === "activateFriendBtn") {
-if (state.refActivated) return;
-var val = (document.getElementById("friendCodeInput").value || "").trim().toUpperCase();
-if (!val || val === state.refCode) {
-showToast("Введи корректный код друга");
-return;
-}
-state.refActivated = true;
-state.balance += REFERRAL_REWARD;
-saveState();
-updateTopAndHome();
-renderBonus(document.getElementById("page"));
-showToast("+" + REFERRAL_REWARD + " 💎 за код друга!");
+var donateBtn = e.target.closest("[data-donate-pack]");
+if (donateBtn) {
+var pack = DONATE_PACKS.find(function(p) { return p.id === donateBtn.dataset.donatePack; });
+if (!pack) return;
+toast("Переход к " + DONATE_SELLER + " (" + pack.amount + " 💎 за " + pack.price + ")");
+window.open(DONATE_LINK, "_blank", "noopener");
 return;
 }
 if (e.target.id === "saveNameBtn") {
-var nameVal = (document.getElementById("nameInput").value || "").trim();
-if (!nameVal) {
-showToast("Имя не может быть пустым");
+var inp = document.getElementById("nameInput");
+var val = (inp ? inp.value : "").trim();
+if (!val) {
+toast("Введите корректное имя");
 return;
 }
-state.name = nameVal;
+state.name = val;
 saveState();
 updateTopAndHome();
-showToast("Имя обновлено!");
+toast("Никнейм обновлён!");
 return;
 }
 var avBtn = e.target.closest("[data-select-avatar]");
 if (avBtn) {
 var av = avBtn.dataset.selectAvatar;
-var unlocked = state.unlockedAvatars.indexOf(av) !== -1 || (isVip() && VIP_AVATARS.indexOf(av) !== -1);
-if (!unlocked) {
-showToast("Купи этот аватар в магазине или оформи VIP");
+if (!isAvatarUnlocked(av)) {
+toast("Этот аватар открывается в Магазине или с VIP");
 return;
 }
 state.avatar = av;
 saveState();
 updateTopAndHome();
-renderProfile(document.getElementById("page"));
-showToast("Аватар " + av + " выбран!");
+renderProfilePage();
+toast("Аватар " + av + " выбран!");
 return;
 }
-var sellBtn = e.target.closest("[data-sell-item]");
-if (sellBtn) {
-var idx = Number(sellBtn.dataset.sellItem);
-var invItem = state.inventory[idx];
-if (!invItem) return;
-state.balance += invItem.value;
-state.inventory.splice(idx, 1);
-saveState();
-updateTopAndHome();
-renderProfile(document.getElementById("page"));
-showToast("Продано за +" + invItem.value + " 💎");
+var sellItemBtn = e.target.closest("[data-sell-item]");
+if (sellItemBtn) {
+if (sellInventoryItem(sellItemBtn.dataset.sellItem)) {
+renderProfilePage();
+}
 return;
 }
 if (e.target.id === "sellAllBtn") {
 if (state.inventory.length === 0) return;
-var sum = state.inventory.reduce(function(s, i) { return s + i.value; }, 0);
-state.balance += sum;
+var totalVal = state.inventory.reduce(function(sum, it) { return sum + it.value; }, 0);
+var count = state.inventory.length;
 state.inventory = [];
+state.diamonds += totalVal;
+state.sold += count;
+state.earned += totalVal;
 saveState();
 updateTopAndHome();
-renderProfile(document.getElementById("page"));
-showToast("Все предметы проданы за +" + sum + " 💎!");
+renderProfilePage();
+toast("Продано " + count + " предм. на +" + totalVal + " 💎");
 return;
 }
 if (e.target.id === "resetSaveBtn") {
+if (confirm("Точно сбросить весь прогресс и инвентарь?")) {
 localStorage.removeItem(STORAGE_KEY);
-state = defaultState();
+state = loadState();
+updateTopAndHome();
+renderProfilePage();
+toast("Прогресс сброшен");
+}
+return;
+}
+if (e.target.id === "claimDailyBtn") {
+if (!canClaimDaily()) return;
+var reward = isVip() ? Math.round(DAILY_REWARD * 1.25) : DAILY_REWARD;
+state.diamonds += reward;
+state.lastDailyDate = getTodayStr();
 saveState();
 updateTopAndHome();
-renderProfile(document.getElementById("page"));
-showToast("Прогресс сброшен");
+renderBonusPage();
+toast("Ежедневный бонус: +" + reward + " 💎!");
+return;
+}
+if (e.target.id === "applyPromoBtn") {
+var promoInp = document.getElementById("promoInput");
+var code = (promoInp ? promoInp.value : "").trim().toUpperCase();
+if (!code) return;
+if (state.usedCodes.indexOf(code) !== -1) {
+toast("Этот промокод уже активирован");
+return;
+}
+if (!PROMO_CODES[code]) {
+toast("Неверный промокод");
+return;
+}
+var bonus = PROMO_CODES[code];
+state.usedCodes.push(code);
+state.diamonds += bonus;
+saveState();
+updateTopAndHome();
+if (promoInp) promoInp.value = "";
+toast("Промокод " + code + ": +" + bonus + " 💎!");
+return;
+}
+if (e.target.id === "copyRefBtn") {
+if (navigator.clipboard) {
+navigator.clipboard.writeText(state.refCode).catch(function() {});
+}
+toast("Код " + state.refCode + " скопирован!");
 return;
 }
 if (e.target.id === "wheelSellBtn") {
-if (isSpinning || !lastWonItem) return;
-var wonIdx = state.inventory.indexOf(lastWonItem);
-if (wonIdx !== -1) state.inventory.splice(wonIdx, 1);
-state.balance += lastWonItem.value;
-saveState();
-updateTopAndHome();
+if (isSpinning || !lastWonItemId) return;
+sellInventoryItem(lastWonItemId);
+lastWonItemId = null;
 document.getElementById("wheelModal").hidden = true;
-showToast("Продано за +" + lastWonItem.value + " 💎");
-lastWonItem = null;
+if (activePage === "profile") renderProfilePage();
 return;
 }
 if (e.target.id === "wheelCloseBtn") {
 if (isSpinning) return;
 document.getElementById("wheelModal").hidden = true;
-updateTopAndHome();
-showToast("Предмет сохранён в инвентарь!");
-lastWonItem = null;
+toast("Предмет сохранён в инвентарь 🎒");
+return;
 }
 });
 updateTopAndHome();
+
