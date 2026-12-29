@@ -64,8 +64,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Int
 .ref-art-box.cyan{color:#38bdf8;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.3)}
 .ref-title{font-size:16px;font-weight:900;text-transform:uppercase;margin:4px 0}
 .glass-pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:800}
-.online-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;color:#d1d5db}
-.online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 h1{display:flex;align-items:center;gap:8px;font-size:23px;margin:2px 0 4px;font-weight:900}
 h2{display:flex;align-items:center;gap:7px;font-size:18px;margin:0 0 6px;font-weight:800}
 h3{display:flex;align-items:center;gap:6px;font-size:15px;margin:0 0 4px;font-weight:800}
@@ -119,6 +117,28 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .item-info small{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:12px}
 .leader{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:14px;border-bottom:1px solid rgba(255,255,255,.05)}
 .leader.is-me{background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.45)}
+
+.upg-arena{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:14px}
+.upg-slot{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:20px;padding:14px 8px;text-align:center;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.upg-slot.filled{border-style:solid;border-color:rgba(139,92,246,.45);background:radial-gradient(circle at 50% 30%,rgba(139,92,246,.2),rgba(16,13,28,.9))}
+.upg-slot.target{border-style:solid;border-color:rgba(56,189,248,.45);background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.18),rgba(16,13,28,.9))}
+.upg-slot-ico{font-size:34px;margin-bottom:6px;line-height:1}
+.upg-slot-name{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upg-slot-val{font-size:11px;color:#38bdf8;font-weight:800;margin-top:3px}
+.upg-wheel-box{position:relative;width:196px;height:196px;margin:8px auto 14px}
+.upg-ring{width:100%;height:100%;border-radius:50%;border:6px solid rgba(255,255,255,.09);position:relative;box-shadow:0 0 30px rgba(0,0,0,.5)}
+.upg-needle-wrap{position:absolute;inset:0;will-change:transform}
+.upg-needle{position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+.upg-center{position:absolute;inset:24px;border-radius:50%;background:#120f21;border:2px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.upg-chance{font-size:26px;font-weight:900;color:#4ade80;line-height:1}
+.upg-mults{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.upg-mult-btn{padding:9px 4px;font-size:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid transparent}
+.upg-mult-btn.active{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-color:rgba(255,255,255,.3);color:#fff}
+.upg-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:240px;overflow-y:auto;padding-right:2px}
+.upg-pick-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;transition:transform .14s,border-color .15s}
+.upg-pick-card:active{transform:scale(.95)}
+.upg-pick-card.selected{border-color:var(--purple);background:rgba(139,92,246,.22)}
+
 .nav-wrap{position:fixed;bottom:14px;left:14px;right:14px;max-width:452px;margin:0 auto;z-index:60}
 .nav{height:68px;background:rgba(15,13,26,.84);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.14);border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;gap:4px}
 .nav button{background:transparent;border-radius:20px;padding:5px 2px;flex-direction:column;gap:4px;font-size:10px;color:var(--muted);font-weight:700;position:relative;transition:all .22s}
@@ -159,21 +179,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main id="home">
   <div class="hero-banner" data-tab="games">
     <div class="snow-cap"></div>
-    <div><div class="hero-kicker" id="heroBadgeTilt">СЕЗОН 2027</div><div class="hero-banner-title">WINTER CASES</div><div class="hero-banner-sub" id="heroSubText">Все новогодние кейсы и призы 2027</div></div>
+    <div><div class="hero-kicker" id="heroBadgeTilt">❄️ СЕЗОН 2027</div><div class="hero-banner-title">🎁 WINTER CASES</div><div class="hero-banner-sub" id="heroSubText">Все новогодние кейсы и призы 2027</div></div>
     <div class="hero-banner-art" data-i="snow,30"></div>
   </div>
 
-  <div class="live-header"><div class="live-label"><span class="live-pulse"></span><span>Лента выигрышей</span></div><span class="muted" style="font-size:11px">Live</span></div>
+  <div class="live-header"><div class="live-label"><span class="live-pulse"></span><span>🔥 Лента выигрышей</span></div><span class="muted" style="font-size:11px">Live</span></div>
   <div class="live-strip" id="liveStrip"></div>
 
   <div class="event-card">
     <div class="snow-cap"></div>
-    <span class="top-pill-badge gold"><span data-i="zap"></span> ОГРАНИЧЕННОЕ СОБЫТИЕ</span>
+    <span class="top-pill-badge gold"><span data-i="zap"></span> ⚡ ОГРАНИЧЕННОЕ СОБЫТИЕ</span>
     <div class="event-row">
       <div class="event-art" data-i="spark,32"></div>
       <div style="flex:1;min-width:0">
         <div class="timer-pill"><span data-i="clock"></span> <span data-event-timer>00д 00ч 00м 00с</span></div>
-        <div class="event-title">Новогодний Джекпот</div>
+        <div class="event-title">🎰 Новогодний Джекпот</div>
         <p class="muted" style="margin:0;font-size:12px">Эксклюзивный дроп до <b style="color:#fde047">3 500 💎</b> пока идёт таймер</p>
       </div>
     </div>
@@ -185,24 +205,24 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
   <div class="bento-2">
     <div class="ref-card purple-glow" data-page="bonus">
-      <span class="top-pill-badge" id="freeBadgeText">Бесплатный</span>
+      <span class="top-pill-badge" id="freeBadgeText">🎁 Бесплатный</span>
       <div class="ref-art-box" data-i="gift,30"></div>
-      <div class="glass-pill-btn">Забрать бонус <span data-i="next"></span></div>
+      <div><div class="ref-title" style="font-size:14px;margin-bottom:6px">🎉 БОНУСЫ</div><div class="glass-pill-btn">Забрать бонус <span data-i="next"></span></div></div>
     </div>
     <div class="ref-card dark-glow" data-page="shop">
       <div class="ref-art-box gold" data-i="crown,30"></div>
-      <div><div class="ref-title">МАГАЗИН</div><div class="online-pill"><span class="online-dot"></span><span>98 Онлайн</span></div></div>
+      <div><div class="ref-title">👑 МАГАЗИН</div><span class="muted" style="font-size:11px">VIP, аватары и трофеи</span></div>
     </div>
   </div>
 
   <div class="bento-2">
-    <div class="ref-card dark-glow" style="min-height:142px" data-page="donate">
-      <div class="ref-art-box sm cyan" data-i="gem,24"></div>
-      <div><div class="ref-title" style="font-size:14px">ПОПОЛНИТЬ</div><span class="muted" style="font-size:11px">Алмазы и код NY2027</span></div>
+    <div class="ref-card dark-glow" style="min-height:142px" data-tab="upgrade">
+      <div class="ref-art-box sm cyan" data-i="up,24"></div>
+      <div><div class="ref-title" style="font-size:14px">🚀 АПГРЕЙД</div><span class="muted" style="font-size:11px">Улучши дроп до 10x</span></div>
     </div>
     <div class="ref-card purple-glow" style="min-height:142px" data-tab="profile">
       <div class="ref-art-box sm" data-i="bag,24"></div>
-      <div><div class="ref-title" style="font-size:14px">ИНВЕНТАРЬ</div><span class="muted" style="font-size:11px" id="homeInvCount">0 предметов</span></div>
+      <div><div class="ref-title" style="font-size:14px">🎒 ИНВЕНТАРЬ</div><span class="muted" style="font-size:11px" id="homeInvCount">0 предметов</span></div>
     </div>
   </div>
 </main>
@@ -225,11 +245,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <div class="nav-wrap">
   <nav class="nav">
-    <button class="active" data-tab="home"><span class="nav-ico" data-i="home,20"></span><span>Главная</span></button>
-    <button data-tab="games"><span class="nav-ico" data-i="box,20"></span><span>Кейсы</span></button>
-    <button data-tab="profile"><span class="nav-ico" data-i="bag,20"></span><span>Склад</span><span class="nav-badge" id="navInvBadge" hidden>0</span></button>
-    <button data-tab="bonus"><span class="nav-ico" data-i="gift,20"></span><span>Бонусы</span><span class="nav-badge" id="navBonusBadge" hidden>1</span></button>
-    <button data-tab="rating"><span class="nav-ico" data-i="trophy,20"></span><span>Топ</span></button>
+    <button class="active" data-tab="home"><span class="nav-ico" data-i="home,20"></span><span>🏠 Главная</span></button>
+    <button data-tab="games"><span class="nav-ico" data-i="box,20"></span><span>🎁 Кейсы</span></button>
+    <button data-tab="upgrade"><span class="nav-ico" data-i="up,20"></span><span>🚀 Апгрейд</span><span class="nav-badge" id="navInvBadge" hidden>0</span></button>
+    <button data-tab="bonus"><span class="nav-ico" data-i="gift,20"></span><span>🎉 Бонусы</span><span class="nav-badge" id="navBonusBadge" hidden>1</span></button>
+    <button data-tab="rating"><span class="nav-ico" data-i="trophy,20"></span><span>🏆 Топ</span></button>
   </nav>
 </div>
 
@@ -240,7 +260,7 @@ var PATHS={
   box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
   bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
   gift:'<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
-  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
   gem:'<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
   crown:'<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
   ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
@@ -255,7 +275,8 @@ var PATHS={
   check:'<polyline points="20 6 9 17 4 12"/>',
   zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
   spark:'<path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>',
-  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  up:'<polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>'
 };
 function ic(n,sz,col){
   var st=col?' style="color:'+col+'"':'';
@@ -286,6 +307,20 @@ var CASES=[
   {id:"case_vip",title:"Сейф Деда Мороза",theme:"Легендарный",icon:"🎄",price:900,items:[{name:"Платиновый слиток",icon:"🪙",value:550,w:40},{name:"Квантовый подарок",icon:"🎁",value:950,w:30},{name:"Трон Зимы",icon:"🪑",value:1600,w:20},{name:"Артефакт Pixel",icon:"💎",value:2800,w:10}]}
 ];
 var ALL_CASES=[LIMITED_CASE].concat(CASES);
+var UPGRADE_TIERS=[
+  {val:60,name:"Снежный бластер",icon:"🔫"},
+  {val:120,name:"Снежный визор",icon:"🥽"},
+  {val:220,name:"Ледяной клинок",icon:"🗡️"},
+  {val:380,name:"Морозное ядро",icon:"🔮"},
+  {val:650,name:"Сани Деда Мороза",icon:"🛷"},
+  {val:1050,name:"Галактика 2027",icon:"🌌"},
+  {val:1650,name:"Пламя праздника",icon:"❤️‍🔥"},
+  {val:2800,name:"Артефакт Pixel",icon:"💎"},
+  {val:5000,name:"Императорский Кристалл",icon:"💠"},
+  {val:10000,name:"Корона Вселенной",icon:"👑"}
+];
+var UPG_MULTS=[1.5,2,3,5,10];
+
 var SHOP=[
   {id:"av_santa",title:"Аватар «Санта»",desc:"Новогодний образ",icon:"🎅",price:150,type:"av",av:"🎅",theme:"Новый год"},
   {id:"av_snow",title:"Аватар «Снеговик»",desc:"Зимний образ",icon:"⛄",price:170,type:"av",av:"⛄",theme:"Новый год"},
@@ -303,6 +338,7 @@ var LIVE_DROPS=[{m:"100x",ic:"🎊",v:3500},{m:"15x",ic:"🌟",v:1450},{m:"10x",
 
 var def={diamonds:250,avatar:"👾",opened:0,sold:0,earned:0,inventory:[],usedCodes:[],ownedShop:[],name:"Игрок Pixel",vipUntil:0,lastDailyDate:"",refCode:"",invitedCount:0,snowDisabled:false};
 var st=load(),tTimer=null,spinning=false,lastUid=null,rot=0,curPage="home",confirmAction=null,confirmTimer=null;
+var upgSelUid=null,upgMult=2,upgSpinning=false,upgRot=0;
 
 function initSnow(){
   var g=["❄","❅","❆","•"],h="";
@@ -320,161 +356,380 @@ function tickEventTimers(){
   var exp=EVENT_END<=Date.now(),txt=formatEventTime();
   document.querySelectorAll("[data-event-timer]").forEach(function(e){e.textContent=txt});
   var b=document.getElementById("homeEventOpenBtn");
-  if(b){b.disabled=exp;b.innerHTML=exp?"Событие окончено":"Открыть за "+casePrice(LIMITED_CASE)+" "+ic("gem",0,"#1a1200")+(isVip()?" (-15% VIP)":"");}
+  if(b){b.disabled=exp;b.innerHTML=exp?"Событие окончено":"Открыть за "+casePrice(LIMITED_CASE)+" "+ic("gem",0,"#1a1200")+(isVip
+Используйте код с осторожностью.
+()?" (-15% VIP)":"");}
 }
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function esc(s){return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""")}
 function toast(m){var e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(tTimer);tTimer=setTimeout(function(){e.style.display="none"},2300)}
 function genRef(){return"PX-"+Math.random().toString(36).slice(2,7).toUpperCase()}
 function getUnlockedAvatars(){
-  var u=BASE_AVATARS.concat(isVip()?VIP_AVATARS:[]);
-  SHOP.forEach(function(it){if(it.type==="av"&&st.ownedShop.indexOf(it.id)!==-1&&u.indexOf(it.av)===-1)u.push(it.av)});
-  return u;
+var u=BASE_AVATARS.concat(isVip()?VIP_AVATARS:[]);
+SHOP.forEach(function(it){if(it.type==="av"&&st.ownedShop.indexOf(it.id)!==-1&&u.indexOf(it.av)===-1)u.push(it.av)});
+return u;
 }
 function load(){
-  try{
-    var r=JSON.parse(localStorage.getItem(KEY)||"{}"),s=Object.assign({},def,r&&typeof r==="object"?r:{});
-    if(!Array.isArray(s.inventory))s.inventory=[];if(!Array.isArray(s.usedCodes))s.usedCodes=[];if(!Array.isArray(s.ownedShop))s.ownedShop=[];
-    if(typeof s.diamonds!=="number"||isNaN(s.diamonds))s.diamonds=250;if(!s.refCode)s.refCode=genRef();s.snowDisabled=!!s.snowDisabled;return s;
-  }catch(e){return Object.assign({},def,{refCode:genRef()})}
+try{
+var r=JSON.parse(localStorage.getItem(KEY)||"{}"),s=Object.assign({},def,r&&typeof r==="object"?r:{});
+if(!Array.isArray(s.inventory))s.inventory=[];if(!Array.isArray(s.usedCodes))s.usedCodes=[];if(!Array.isArray(s.ownedShop))s.ownedShop=[];
+if(typeof s.diamonds!=="number"||isNaN(s.diamonds))s.diamonds=250;if(!s.refCode)s.refCode=genRef();s.snowDisabled=!!s.snowDisabled;return s;
+}catch(e){return Object.assign({},def,{refCode:genRef()})}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function isVip(){return st.vipUntil>Date.now()}
 function vipLeft(){var d=st.vipUntil-Date.now();return d>0?"VIP активен: "+Math.floor(d/864e5)+"д "+Math.floor((d%864e5)/36e5)+"ч":""}
 function today(){return new Date().toISOString().slice(0,10)}
-function sPrice(v){return isVip()?Math.round(v*1.2):v}
-function casePrice(c){return isVip()?Math.max(1,Math.round(c.price*(1-VIP_DISC))):c.price}
-
+function sPrice(v){return isVip()?Math.round(v1.2):v}
+function casePrice(c){return isVip()?Math.max(1,Math.round(c.price(1-VIP_DISC))):c.price}
+function getUpgradeTarget(baseVal,mult){
+var targetVal=Math.round(baseVal*mult);
+var best=UPGRADE_TIERS[UPGRADE_TIERS.length-1];
+for(var i=0;i<UPGRADE_TIERS.length;i++){
+if(UPGRADE_TIERS[i].val>=targetVal){best=UPGRADE_TIERS[i];break;}
+}
+var chance=Math.min(62,Math.max(8,Math.round((baseVal/targetVal)*92)));
+return{name:best.name+" ("+mult+"x)",icon:best.icon,value:targetVal,chance:chance};
+}
 function updateHome(){
-  var v=isVip(),unl=getUnlockedAvatars();
-  if(unl.indexOf(st.avatar)===-1){st.avatar=BASE_AVATARS[0];save();}
-  var lvl=Math.floor(st.opened/PER_LVL)+1,daily=st.lastDailyDate!==today();
-  document.getElementById("balanceValue").textContent=st.diamonds;
-  document.getElementById("topAvatar").textContent=st.avatar;
-  document.getElementById("topLvl").textContent="Ур. "+lvl;
-  document.getElementById("homeInvCount").textContent=st.inventory.length+" предм.";
-  document.getElementById("freeBadgeText").textContent=daily?"Бесплатный":"Получено";
-  document.getElementById("heroBadgeTilt").innerHTML=v?ic("crown",0,"#fbbf24")+" VIP СКИДКА -15%":ic("snow",0,"#7dd3fc")+" СЕЗОН 2027";
-  document.getElementById("heroSubText").textContent=v?"VIP-скидка 15% активна на все кейсы":"Все новогодние кейсы и призы 2027";
-  var ib=document.getElementById("navInvBadge");ib.hidden=!st.inventory.length;ib.textContent=st.inventory.length;
-  document.getElementById("navBonusBadge").hidden=!daily;
-  document.getElementById("liveStrip").innerHTML=LIVE_DROPS.map(function(d){return'<div class="live-card"><div class="live-mult">'+d.m+'</div><div class="live-icon">'+d.ic+'</div><div class="live-val">'+d.v+' '+ic("gem",0,"#38bdf8")+'</div></div>'}).join("");
-  tickEventTimers();
+var v=isVip(),unl=getUnlockedAvatars();
+if(unl.indexOf(st.avatar)===-1){st.avatar=BASE_AVATARS [0];save();}
+var lvl=Math.floor(st.opened/PER_LVL)+1,daily=st.lastDailyDate!==today();
+document.getElementById("balanceValue").textContent=st.diamonds;
+document.getElementById("topAvatar").textContent=st.avatar;
+document.getElementById("topLvl").textContent="Ур. "+lvl;
+document.getElementById("homeInvCount").textContent=st.inventory.length+" предм.";
+document.getElementById("freeBadgeText").textContent=daily?"🎁 Бесплатный":"✅ Получено";
+document.getElementById("heroBadgeTilt").innerHTML=v?ic("crown",0,"#fbbf24")+" 👑 VIP СКИДКА -15%":ic("snow",0,"#7dd3fc")+" ❄️ СЕЗОН 2027";
+document.getElementById("heroSubText").textContent=v?"VIP-скидка 15% активна на все кейсы":"Все новогодние кейсы и призы 2027";
+var ib=document.getElementById("navInvBadge");ib.hidden=!st.inventory.length;ib.textContent=st.inventory.length;
+document.getElementById("navBonusBadge").hidden=!daily;
+document.getElementById("liveStrip").innerHTML=LIVE_DROPS.map(function(d){return''+d.m+''+d.ic+''+d.v+' '+ic("gem",0,"#38bdf8")+''}).join("");
+tickEventTimers();
 }
-
 function nav(p){
-  curPage=p;confirmAction=null;clearTimeout(confirmTimer);
-  document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tab")===p)});
-  document.getElementById("home").hidden=p!=="home";document.getElementById("page").hidden=p==="home";
-  if(p==="home")updateHome();else render(p);window.scrollTo(0,0);
+if(spinning||upgSpinning)return;
+curPage=p;confirmAction=null;clearTimeout(confirmTimer);
+document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tab")===p)});
+document.getElementById("home").hidden=p!=="home";document.getElementById("page").hidden=p==="home";
+if(p==="home")updateHome();else render(p);window.scrollTo(0,0);
 }
-
 function render(p){
-  var el=document.getElementById("page"),v=isVip(),gem=ic("gem",0,"#38bdf8"),bk='<button class="back" data-tab="home">'+ic("back")+' На главную</button>';
-  if(p==="games"){
-    var exp=EVENT_END<=Date.now(),lp=casePrice(LIMITED_CASE);
-    var lbtn=exp?"Событие окончено":"Открыть за "+lp+" "+ic("gem",0,"#1a1200")+(v?" (-15% VIP)":"");
-    var lim='<div class="event-card" style="margin-bottom:14px"><div class="snow-cap"></div><span class="top-pill-badge gold">'+ic("zap")+' ЭКСКЛЮЗИВ СОБЫТИЯ</span><div class="event-row"><div class="event-art">'+ic("spark",32)+'</div><div
-Используйте код с осторожностью.
-style="flex:1;min-width:0">'+ic("clock")+' '+formatEventTime()+''+esc(LIMITED_CASE.title)+'Призы от 320 до 3 500 💎<button class="gold-btn" style="flex:1" data-open="'+LIMITED_CASE.id+'" '+(exp?'disabled':'')+'>'+lbtn+''+ic("eye")+' Дроп';
-el.innerHTML=bk+''+ic("box")+' Новогодние кейсы'+(v?'Ваша VIP-скидка 15% применена ко всем кейсам':'Испытай удачу в зимнем колесе фортуны')+''+lim+''+CASES.map(function(c){
-var fp=casePrice(c),ph=v?''+c.price+''+fp+' '+gem:''+c.price+' '+gem;
-return''+esc(c.theme)+''+c.icon+''+esc(c.title)+''+(v?'-15% VIP':'')+''+ph+'Открыть'+ic("eye")+' Дроп';
-}).join("")+'';
+var el=document.getElementById("page"),v=isVip(),gem=ic("gem",0,"#38bdf8"),bk=''+ic("back")+' На главную';
+if(p==="games"){
+var exp=EVENT_END<=Date.now(),lp=casePrice(LIMITED_CASE);
+var lbtn=exp?"Событие окончено":"Открыть за "+lp+" "+ic("gem",0,"#1a1200")+(v?" (-15% VIP)":"");
+var lim=''+ic("zap")+' ⚡ ЭКСКЛЮЗИВ СОБЫТИЯ'+ic("spark",32)+''+ic("clock")+' '+formatEventTime()+'🎰 '+esc(LIMITED_CASE.title)+'Призы от 320 до 3 500 💎<button class="gold-btn" style="flex:1" data-open="'+LIMITED_CASE.id+'" '+(exp?'disabled':'')+'>'+lbtn+''+ic("eye")+' Дроп';
+var cards=CASES.map(function(c){
+var cp=casePrice(c);
+var pr=v?''+c.price+''+cp+' '+gem:cp+' '+gem;
+return''+esc(c.theme)+''+c.icon+''+esc(c.title)+'4 приза внутри'+(v?'VIP -15%':'')+''+pr+'Открыть'+ic("eye")+' Дроп';
+}).join("");
+el.innerHTML=bk+'🎁 Новогодние кейсы'+(v?'Ваша VIP-скидка 15% активна на все кейсы':'Открывайте кейсы и собирайте редкие призы')+''+lim+''+cards+'';
+}
+else if(p==="upgrade"){
+if(upgSelUid&&!st.inventory.some(function(x){return x.uid===upgSelUid}))upgSelUid=null;
+if(!upgSelUid&&st.inventory.length)upgSelUid=st.inventory [0].uid;
+var src=st.inventory.find(function(x){return x.uid===upgSelUid});
+var trg=src?getUpgradeTarget(src.value,upgMult):null;
+var ch=trg?trg.chance:0;
+var deg=Math.round((ch/100)*360);
+var leftSlot=src?''+src.icon+''+esc(src.name)+''+src.value+' 💎':'📦Нет предмета';
+var rightSlot=trg?''+trg.icon+''+esc(trg.name)+''+trg.value+' 💎':'✨Цель апгрейда';
+var multBtns=UPG_MULTS.map(function(m){
+return''+m+'x';
+}).join("");
+var invGrid=st.inventory.length?st.inventory.map(function(it){
+return''+it.icon+''+esc(it.name)+''+it.value+' 💎';
+}).join(""):'Склад пуст. Откройте кейс, чтобы получить предмет для апгрейда!';
+el.innerHTML=bk+'🚀 Апгрейд предметовВыберите предмет, множитель и испытайте удачу'+
+''+
+''+(src?ch+'%':'—')+'Шанс успеха'+
+''+leftSlot+''+ic("next",20)+''+rightSlot+''+
+''+multBtns+''+
+'<button class="primary" style="width:100%" id="upgRunBtn" '+(src?'':'disabled')+'>'+(src?'Улучшить ('+ch+'% шанс)':'Выберите предмет со склада')+''+
+''+
+'🎒 Ваши предметы ('+st.inventory.length+')При неудаче выбранный предмет сгорает'+invGrid+'';
 }
 else if(p==="shop"){
-el.innerHTML=bk+''+ic("crown",0,"#fbbf24")+' МагазинУникальные аватары, VIP-статус и сувениры'+ic("crown",0,"#fbbf24")+' VIP-статус ('+VIP_DAYS+' дн.)PROСкидка 15% на открытие всех кейсов+20% к цене продажи предметовЭксклюзивные аватары 👑 🐉 ⚡'+(v?''+vipLeft()+'':'')+''+(v?'Продлить VIP за '+VIP_COST+' '+ic("gem",0,"#1a1200"):'Купить VIP за '+VIP_COST+' '+ic("gem",0,"#1a1200"))+''+SHOP.map(function(it){
-var ow=st.ownedShop.indexOf(it.id)!==-1;
-return''+esc(it.theme)+''+it.icon+''+esc(it.title)+''+esc(it.desc)+''+it.price+' '+gem+'<button class="shop-btn '+(ow?'owned':'primary')+'" data-buy="'+it.id+'" '+(ow?'disabled':'')+'>'+(ow?ic("check")+' Куплено':'Купить')+'';
-}).join("")+'';
-}
-else if(p==="bonus"){
-var rdy=st.lastDailyDate!==today();
-el.innerHTML=bk+''+ic("gift")+' Награды и бонусыЗабирай бесплатные алмазы каждый день'+ic("snow",0,"#7dd3fc")+' Ежедневный подарокПолучай '+DAILY_REWARD+' 💎 каждые 24 часа<button class="primary" style="width:100%" id="claimDailyBtn" '+(rdy?'':'disabled')+'>'+(rdy?'Забрать '+DAILY_REWARD+' '+ic("gem"):ic("check")+' Уже получено сегодня')+''+ic("ticket")+' ПромокодПопробуй NY2027, PIXEL100 или START50Активировать'+ic("users")+' Пригласить другаТвой код: '+esc(st.refCode)+' (Приглашено: '+st.invitedCount+')Скопировать кодТест +'+REF_REWARD+' '+ic("gem")+'';
+var vipBlock='👑 VIP-статус7 ДНЕЙ'+(v?vipLeft():'Премиум-привилегии для максимального профита')+'Скидка 15% на открытие всех кейсов+20% к цене продажи предметов со складаЭксклюзивные VIP-аватары: 👑 🐉 ⚡'+(v?'Продлить на 7 дней за '+VIP_COST+' 💎':'Купить VIP за '+VIP_COST+' 💎')+'';
+var scards=SHOP.map(function(it){
+var owned=st.ownedShop.indexOf(it.id)!==-1;
+return''+esc(it.theme)+''+it.icon+''+esc(it.title)+''+esc(it.desc)+''+it.price+' '+gem+'<button class="shop-btn '+(owned?'owned':'primary')+'" data-buy="'+it.id+'" '+(owned?'disabled':'')+'>'+(owned?ic("check")+' Куплено':'Купить')+'';
+}).join("");
+el.innerHTML=bk+'👑 МагазинVIP-статус, редкие аватары и праздничные трофеи'+vipBlock+''+scards+'';
 }
 else if(p==="donate"){
-el.innerHTML=bk+''+gem+' ПополнениеВыбери набор алмазов или активируй код'+PACKS.map(function(pk){
-return''+esc(pk.lb)+''+ic("gem",24)+''+pk.amt+' '+gem+''+esc(pk.pr)+'Пополнить';
-}).join("")+''+ic("ticket")+' Есть промокод?ВвестиПоддержка: '+esc(SELLER)+'';
+var pcards=PACKS.map(function(pk){
+return''+esc(pk.lb)+'💎'+pk.amt+' алмазовМгновенное пополнение'+esc(pk.pr)+'Пополнить';
+}).join("");
+el.innerHTML=bk+'💎 ПополнениеВыберите пакет алмазов или активируйте промокод'+pcards+'🎟️ ПромокодПопробуйте коды: START50, PIXEL100, NY2027АктивироватьПо вопросам оплаты и крупных пакетов пишите продавцу: '+SELLER+'';
 }
-else if(p==="rating"){
-var ms=st.earned+st.diamonds,ls=BOTS.map(function(b){return{name:b.name,av:b.av,sc:b.sc,vip:b.vip,me:false}}).concat([{name:st.name,av:st.avatar,sc:ms,vip:v,me:true}]).sort(function(a,b){return b.sc-a.sc});
-el.innerHTML=bk+''+ic("trophy",0,"#fbbf24")+' Лидеры сезонаРейтинг лучших игроков Pixel Store'+ls.map(function(u,i){
-var m=i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1);
-return''+m+''+u.av+''+esc(u.name)+' '+(u.vip?'VIP':'')+''+u.sc+' '+gem+'';
-}).join("")+'';
+else if(p==="bonus"){
+var canDaily=st.lastDailyDate!==today();
+el.innerHTML=bk+'🎉 БонусыЕжедневные награды и приглашение друзей✨ Ежедневный бонус+'+DAILY_REWARD+' 💎Заходите каждый день, чтобы забирать бесплатные алмазы.<button class="'+(canDaily?'gold-btn':'')+'" style="width:100%" id="dailyBtn" '+(canDaily?'':'disabled')+'>'+(canDaily?'Забрать '+DAILY_REWARD+' 💎':'Уже получено сегодня')+'🤝 Реферальная программаДелитесь кодом с друзьями и получайте +'+REF_REWARD+' 💎 за каждого приглашённого. Приглашено: '+st.invitedCount+'Копировать';
 }
 else if(p==="profile"){
-var lvl=Math.floor(st.opened/PER_LVL)+1,pct=((st.opened%PER_LVL)/PER_LVL)*100,unl=getUnlockedAvatars(),ts=st.inventory.reduce(function(s,it){return s+sPrice(it.value)},0);
-el.innerHTML=bk+''+st.avatar+''+esc(st.name)+' '+(v?'VIP':'')+'Уровень '+lvl+' • Открыто кейсов: '+st.opened+''+ic("bag")+' Инвентарь ('+st.inventory.length+')'+(st.inventory.length?'Продать всё за '+ts+' '+ic("gem",0,"#1a1200")+''+st.inventory.map(function(it){return''+it.icon+''+esc(it.name)+'Цена: '+sPrice(it.value)+' '+gem+'Продать'}).join(""):'Инвентарь пуст. Открой кейс!')+''+ic("user")+' Выбор аватара'+ALL_AVATARS.map(function(av){var ok=unl.indexOf(av)!==-1;return''+av+''}).join("")+''+ic("settings")+' НастройкиСохранить'+ic("snow",0,"#7dd3fc")+' СнегопадАнимация снежинокСбросить прогресс';
+var lvl=Math.floor(st.opened/PER_LVL)+1,prog=((st.opened%PER_LVL)/PER_LVL)*100,unl=getUnlockedAvatars();
+var avHtml=ALL_AVATARS.map(function(a){
+var ok=unl.indexOf(a)!==-1,sel=st.avatar===a;
+return''+a+'';
+}).join("");
+var totalVal=st.inventory.reduce(function(sum,it){return sum+sPrice(it.value)},0);
+var invHtml=st.inventory.length?st.inventory.map(function(it){
+var sp=sPrice(it.value);
+return''+it.icon+''+esc(it.name)+'Цена продажи: '+sp+' '+gem+(v?' (+20% VIP)':'')+'Продать';
+}).join(""):'На складе пока пусто. Откройте кейс!';
+el.innerHTML=bk+'<h1>😎 Профиль и склад</h1><p class="sub">Управление аккаунтом, аватаром и предметами</p>'+
+'<div class="panel"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:38px;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.07);display:grid;place-items:center">'+st.avatar+'</div><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><b style="font-size:16px">'+esc(st.name)+'</b>'+(v?'<span class="vip-tag">VIP</span>':'')+'</div><div class="muted" style="font-size:12px">Уровень '+lvl+' • Открыто кейсов: '+st.opened+'</div><div class="lvl-bar-wrap"><div class="lvl-bar-fill" style="width:'+prog+'%"></div></div></div></div>'+
+'<div class="field-row" style="margin-top:12px"><input class="field" id="nameInput" maxlength="18" value="'+esc(st.name)+'"><button id="saveNameBtn">Имя</button></div></div>'+
+'<div class="panel"><h3>🎭 Выбор аватара</h3><p class="muted" style="margin:0 0 10px">Закрытые аватары открываются в магазине или с VIP</p><div class="avatar-grid">'+avHtml+'</div></div>'+
+'<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><h3>🎒 Склад ('+st.inventory.length+')</h3>'+(st.inventory.length?'<button class="primary" style="padding:7px 11px;font-size:12px" id="sellAllBtn">Продать всё ('+totalVal+' 💎)</button>':'')+'</div>'+invHtml+'</div>'+
+'<div class="panel"><h3>⚙️ Настройки</h3><div class="setting-row"><div class="setting-info"><b>❄️ Снегопад на экране</b><small>Новогодняя анимация снежинок</small></div><button class="switch '+(st.snowDisabled?'':'on')+'" id="snowToggle"></button></div><div style="padding-top:12px"><button class="danger-btn" id="resetBtn">Сбросить прогресс</button></div></div>';}
+else if(p==="rating"){
+var mySc=st.opened*50+st.earned;
+var list=BOTS.map(function(b){return{name:b.name,av:b.av,sc:b.sc,vip:b.vip,me:false}}).concat([{name:st.name,av:st.avatar,sc:mySc,vip:v,me:true}]);
+list.sort(function(a,b){return b.sc-a.sc});
+var rows=list.map(function(u,idx){
+var medal=idx===0?"🥇":idx===1?"🥈":idx===2?"🥉":"#"+(idx+1);
+return''+medal+''+u.av+''+esc(u.name)+' '+(u.vip?'VIP':'')+'Очки рейтинга'+u.sc+'';
+}).join("");
+el.innerHTML=bk+'🏆 Топ игроковРейтинг формируется за открытие кейсов и стоимость дропа'+rows+'';
 }
 }
-function getCaseById(id){for(var i=0;i<ALL_CASES.length;i++)if(ALL_CASES[i].id===id)return ALL_CASES[i];return null}
-function previewCase(id){var c=getCaseById(id);if(c)toast(c.items.map(function(it){return it.icon+" "+it.name+" ("+it.value+" 💎)"}).join(" • "))}
+function getCase(id){return ALL_CASES.find(function(c){return c.id===id})}
+function previewCase(id){
+var c=getCase(id);if(!c)return;
+var tot=c.items.reduce(function(s,x){return s+x.w},0);
+var modal=document.getElementById("wheelModal");
+document.getElementById("wheelCaseTheme").textContent=c.theme;
+document.getElementById("wheelCaseTitle").textContent="Дроп: "+c.title;
+document.getElementById("wheelHub").textContent=c.icon;
+var disc=document.getElementById("wheelDisc");
+disc.style.transition="none";disc.style.transform="rotate(0deg)";
+renderWheelSectors(c.items);
+document.getElementById("wheelResult").innerHTML=c.items.map(function(it){
+var ch=Math.round((it.w/tot)*100);
+return''+it.icon+' '+esc(it.name)+''+it.value+' 💎 ('+ch+'%)';
+}).join("");
+var sb=document.getElementById("wheelSellBtn"),cb=document.getElementById("wheelCloseBtn");
+sb.style.display="none";cb.textContent="Закрыть";
+modal.hidden=false;
+}
+function renderWheelSectors(items){
+var coords=[{x:50,y:22},{x:78,y:50},{x:50,y:78},{x:22,y:50}];
+document.getElementById("wheelDisc").innerHTML=items.map(function(it,i){
+var p=coords[i%4];
+return''+it.icon+''+it.value+' 💎';
+}).join("");
+}
 function openCase(id){
-if(spinning)return;var c=getCaseById(id);if(!c)return;
-if(c.limited&&EVENT_END<=Date.now()){toast("Время события вышло!");return;}
-var cost=casePrice(c);if(st.diamonds<cost){toast("Недостаточно алмазов! Нужно "+cost+" 💎");return;}
-st.diamonds-=cost;st.opened+=1;
-var tw=c.items.reduce(function(a,b){return a+b.w},0),r=Math.random()tw,wi=0;
-for(var i=0;i<c.items.length;i++){r-=c.items[i].w;if(r<=0){wi=i;break;}}
-var won=c.items[wi],uid="it_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
-lastUid=uid;st.inventory.unshift({uid:uid,name:won.name,icon:won.icon,value:won.value});save();updateHome();if(curPage!=="home")render(curPage);
-var modal=document.getElementById("wheelModal"),disc=document.getElementById("wheelDisc"),res=document.getElementById("wheelResult"),sb=document.getElementById("wheelSellBtn"),cb=document.getElementById("wheelCloseBtn");
-document.getElementById("wheelCaseTheme").textContent=c.theme;document.getElementById("wheelCaseTitle").textContent=c.title;document.getElementById("wheelHub").textContent=c.icon;
-var cr=[{x:50,y:22},{x:78,y:50},{x:50,y:78},{x:22,y:50}];
-disc.innerHTML=c.items.map(function(it,idx){var pt=cr[idx%4];return''+it.icon+''+it.value+' 💎'}).join("");
-res.innerHTML='Крутим колесо удачи...';sb.disabled=true;cb.disabled=true;sb.textContent="Продать";modal.hidden=false;spinning=true;
-var ta=(360-(wi90))%360,cm=((rot%360)+360)%360;rot+=1440+((ta-cm+360)%360);
-disc.style.transition="none";disc.getBoundingClientRect();disc.style.transition="transform 3.2s cubic-bezier(.15,.85,.25,1)";disc.style.transform="rotate("+rot+"deg)";
+if(spinning||upgSpinning)return;
+var c=getCase(id);if(!c)return;
+if(c.limited&&EVENT_END<=Date.now()){toast("Событие уже завершилось");return;}
+var price=casePrice(c);
+if(st.diamonds<price){toast("Недостаточно алмазов!");return;}
+st.diamonds-=price;st.opened++;
+var tot=c.items.reduce(function(s,x){return s+x.w},0),rnd=Math.random()*tot,winIdx=0;
+for(var i=0;i<c.items.length;i++){rnd-=c.items[i].w;if(rnd<=0){winIdx=i;break;}}
+var win=c.items[winIdx];
+var uid="it_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+st.inventory.unshift({uid:uid,name:win.name,icon:win.icon,value:win.value});
+st.earned+=win.value;
+lastUid=uid;
+save();updateHome();
+spinning=true;
+var modal=document.getElementById("wheelModal"),disc=document.getElementById("wheelDisc");
+var sb=document.getElementById("wheelSellBtn"),cb=document.getElementById("wheelCloseBtn");
+document.getElementById("wheelCaseTheme").textContent=c.theme;
+document.getElementById("wheelCaseTitle").textContent=c.title;
+document.getElementById("wheelHub").textContent=c.icon;
+renderWheelSectors(c.items);
+document.getElementById("wheelResult").innerHTML='Крутим барабан...';
+sb.style.display="inline-flex";sb.disabled=true;cb.disabled=true;cb.textContent="В инвентарь";
+modal.hidden=false;
+var targetAngle=(360-(winIdx*90))%360;
+var curMod=((rot%360)+360)%360;
+var delta=(targetAngle-curMod+360)%360;
+rot+=1440+delta;
+disc.style.transition="none";
+disc.offsetHeight;
+disc.style.transition="transform 3.2s cubic-bezier(.15,.85,.25,1)";
+disc.style.transform="rotate("+rot+"deg)";
 setTimeout(function(){
-spinning=false;var sp=sPrice(won.value);
-res.innerHTML=''+won.icon+' '+esc(won.name)+'Продажа: '+sp+' 💎';
-sb.disabled=false;cb.disabled=false;sb.innerHTML="Продать за "+sp+" "+ic("gem");
+spinning=false;
+var sp=sPrice(win.value);
+document.getElementById("wheelResult").innerHTML=''+win.icon+' '+esc(win.name)+'Стоимость продажи: '+sp+' 💎';
+sb.disabled=false;sb.textContent="Продать за "+sp+" 💎";cb.disabled=false;
+if(curPage==="games")render("games");
 },3250);
 }
-function sellItemByUid(uid){
-for(var i=0;i<st.inventory.length;i++)if(st.inventory[i].uid===uid){
-var gain=sPrice(st.inventory[i].value);st.inventory.splice(i,1);st.diamonds+=gain;st.sold+=1;st.earned+=gain;
-save();updateHome();if(curPage!=="home")render(curPage);toast("Продано: +"+gain+" 💎");return;
+function runUpgrade(){
+if(upgSpinning||spinning)return;
+var idx=st.inventory.findIndex(function(x){return x.uid===upgSelUid});
+if(idx===-1){toast("Выберите предмет со склада");return;}
+var src=st.inventory[idx];
+var trg=getUpgradeTarget(src.value,upgMult);
+var winDeg=(trg.chance/100)*360;
+var rollDeg=Math.random()*360;
+var isWin=rollDeg<winDeg;
+upgSpinning=true;
+var btn=document.getElementById("upgRunBtn");
+if(btn){btn.disabled=true;btn.textContent="Крутим радар...";}
+var needle=document.getElementById("upgNeedleWrap");
+var curMod=((upgRot%360)+360)%360;
+var delta=(rollDeg-curMod+360)%360;
+upgRot+=1440+delta;
+if(needle){
+needle.style.transition="transform 2.6s cubic-bezier(.15,.85,.25,1)";
+needle.style.transform="rotate("+upgRot+"deg)";
 }
+setTimeout(function(){
+upgSpinning=false;
+st.inventory.splice(idx,1);
+if(isWin){
+var newUid="upg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+st.inventory.unshift({uid:newUid,name:trg.name,icon:trg.icon,value:trg.value});
+st.earned+=Math.max(0,trg.value-src.value);
+upgSelUid=newUid;
+toast("Успех! Получено: "+trg.name+" ("+trg.value+" 💎)");
+}else{
+upgSelUid=st.inventory.length?st.inventory [0].uid:null;
+toast("Неудача! Предмет сгорел");
+}
+save();updateHome();
+if(curPage==="upgrade")render("upgrade");
+},2650);
+}
+function sellItem(uid){
+var idx=st.inventory.findIndex(function(x){return x.uid===uid});
+if(idx===-1)return false;
+var it=st.inventory[idx],sp=sPrice(it.value);
+st.inventory.splice(idx,1);st.diamonds+=sp;st.sold++;
+save();updateHome();toast("Продано: +"+sp+" 💎");return true;
 }
 document.addEventListener("click",function(e){
-var t=e.target,el;
-if((el=t.closest("[data-tab]"))){nav(el.getAttribute("data-tab"));return;}
-if((el=t.closest("[data-page]"))){nav(el.getAttribute("data-page"));return;}
-if((el=t.closest("[data-open]"))){openCase(el.getAttribute("data-open"));return;}
-if((el=t.closest("[data-prev]"))){previewCase(el.getAttribute("data-prev"));return;}
-if((el=t.closest("[data-buy]"))){
-var sid=el.getAttribute("data-buy"),it=SHOP.filter(function(x){return x.id===sid}) [0];
-if(!it||st.ownedShop.indexOf(sid)!==-1)return;if(st.diamonds<it.price){toast("Недостаточно алмазов!");return;}
-st.diamonds-=it.price;st.ownedShop.push(sid);
-if(it.type==="av"){st.avatar=it.av;toast("Куплено и надето: "+it.av);}else{st.inventory.unshift({uid:"sh_"+Date.now(),name:it.title,icon:it.icon,value:it.val});toast("Добавлено в инвентарь!");}
-save();updateHome();render("shop");return;
+var tab=e.target.closest("[data-tab]");
+if(tab){nav(tab.getAttribute("data-tab"));return;}
+var pg=e.target.closest("[data-page]");
+if(pg){nav(pg.getAttribute("data-page"));return;}
+var op=e.target.closest("[data-open]");
+if(op){openCase(op.getAttribute("data-open"));return;}
+var pr=e.target.closest("[data-prev]");
+if(pr){previewCase(pr.getAttribute("data-prev"));return;}
+var uPick=e.target.closest("[data-upg-pick]");
+if(uPick&&!upgSpinning){
+upgSelUid=uPick.getAttribute("data-upg-pick");
+render("upgrade");
+return;
 }
-if((el=t.closest("[data-pack]"))){var a=parseInt(el.getAttribute("data-pack"),10)||0;st.diamonds+=a;st.earned+=a;save();updateHome();toast("Пополнено на +"+a+" 💎");return;}
-if((el=t.closest("[data-sell]"))){sellItemByUid(el.getAttribute("data-sell"));return;}
-if((el=t.closest("[data-av]"))){
-var av=el.getAttribute("data-av");if(getUnlockedAvatars().indexOf(av)===-1){toast("Аватар закрыт (нужен VIP или магазин)");return;}
-st.avatar=av;save();updateHome();render("profile");toast("Аватар обновлён "+av);return;
+var uMult=e.target.closest("[data-upg-mult]");
+if(uMult&&!upgSpinning){
+upgMult=parseFloat(uMult.getAttribute("data-upg-mult"))||2;
+render("upgrade");
+return;
 }
-var b=t.closest("button"),id=b?b.id:t.id;
-if(id==="buyVipBtn"){if(st.diamonds<VIP_COST){toast("Недостаточно алмазов!");return;}st.diamonds-=VIP_COST;st.vipUntil=(isVip()?st.vipUntil:Date.now())+VIP_MS;save();updateHome();render("shop");toast("VIP активирован на 7 дней!");}
-else if(id==="claimDailyBtn"){if(st.lastDailyDate===today())return;st.lastDailyDate=today();st.diamonds+=DAILY_REWARD;st.earned+=DAILY_REWARD;save();updateHome();render("bonus");toast("Получено +"+DAILY_REWARD+" 💎!");}
-else if(id==="promoBtn"){
-var inp=document.getElementById("promoInput"),c=(inp?inp.value:"").trim().toUpperCase();
-if(!c){toast("Введите промокод");return;}if(!PROMO_CODES[c]){toast("Неверный промокод");return;}if(st.usedCodes.indexOf(c)!==-1){toast("Код уже активирован");return;}
-var bn=PROMO_CODES[c];st.usedCodes.push(c);st.diamonds+=bn;st.earned+=bn;save();updateHome();if(inp)inp.value="";toast("Промокод: +"+bn+" 💎");
+if(e.target.id==="upgRunBtn"){
+runUpgrade();
+return;
 }
-else if(id==="copyRefBtn"){if(navigator.clipboard)navigator.clipboard.writeText(st.refCode).catch(function(){});toast("Код "+st.refCode+" скопирован!");}
-else if(id==="simRefBtn"){st.invitedCount+=1;st.diamonds+=REF_REWARD;st.earned+=REF_REWARD;save();updateHome();render("bonus");toast("Друг приглашён: +"+REF_REWARD+" 💎");}
-else if(id==="sellAllBtn"){if(!st.inventory.length)return;var s=st.inventory.reduce(function(a,x){return a+sPrice(x.value)},0);st.sold+=st.inventory.length;st.inventory=[];st.diamonds+=s;st.earned+=s;save();updateHome();render("profile");toast("Продано за +"+s+" 💎");}
-else if(id==="saveNameBtn"){var v=(document.getElementById("nameInput").value||"").trim();if(!v){toast("Введите имя");return;}st.name=v;save();render("profile");toast("Никнейм сохранён!");}
-else if(id==="toggleSnowBtn"){st.snowDisabled=!st.snowDisabled;save();applySnow();render("profile");}
-else if(id==="resetBtn"){
-if(confirmAction!=="reset"){confirmAction="reset";b.textContent="Нажмите ещё раз для сброса";clearTimeout(confirmTimer);confirmTimer=setTimeout(function(){confirmAction=null;if(curPage==="profile")render("profile")},3000);return;}
-localStorage.removeItem(KEY);st=load();save();applySnow();updateHome();render("profile");toast("Прогресс сброшен");
+var sellBtn=e.target.closest("[data-sell]");
+if(sellBtn){
+if(sellItem(sellBtn.getAttribute("data-sell"))&&curPage==="profile")render("profile");
+return;
 }
-else if(id==="wheelSellBtn"){if(spinning)return;if(lastUid)sellItemByUid(lastUid);lastUid=null;document.getElementById("wheelModal").hidden=true;}
-else if(id==="wheelCloseBtn"){if(spinning)return;lastUid=null;document.getElementById("wheelModal").hidden=true;toast("Сохранено в инвентарь");}
+var avBtn=e.target.closest("[data-av]");
+if(avBtn){
+var av=avBtn.getAttribute("data-av");
+if(getUnlockedAvatars().indexOf(av)===-1){toast("Этот аватар закрыт");return;}
+st.avatar=av;save();updateHome();render("profile");toast("Аватар обновлён!");
+return;
+}
+var buyShop=e.target.closest("[data-buy]");
+if(buyShop){
+var sid=buyShop.getAttribute("data-buy"),item=SHOP.find(function(x){return x.id===sid});
+if(!item||st.ownedShop.indexOf(sid)!==-1)return;
+if(st.diamonds<item.price){toast("Недостаточно алмазов!");return;}
+st.diamonds-=item.price;st.ownedShop.push(sid);
+if(item.type==="av")st.avatar=item.av;
+else st.inventory.unshift({uid:"sh_"+Date.now(),name:item.title,icon:item.icon,value:item.val});
+save();updateHome();render("shop");toast("Куплено: "+item.title);
+return;
+}
+if(e.target.closest("[data-buy-vip]")){
+if(st.diamonds<VIP_COST){toast("Нужно "+VIP_COST+" 💎 для VIP");return;}
+st.diamonds-=VIP_COST;
+st.vipUntil=Math.max(Date.now(),st.vipUntil)+VIP_MS;
+save();updateHome();render("shop");toast("VIP-статус активирован на 7 дней!");
+return;
+}
+var pk=e.target.closest("[data-pack]");
+if(pk){
+var amt=parseInt(pk.getAttribute("data-pack"),10)||0;
+st.diamonds+=amt;save();updateHome();toast("Баланс пополнен на +"+amt+" 💎");
+return;
+}
+if(e.target.id==="wheelSellBtn"&&!spinning){
+if(lastUid)sellItem(lastUid);
+document.getElementById("wheelModal").hidden=true;
+if(curPage!=="home")render(curPage);
+return;
+}
+if(e.target.id==="wheelCloseBtn"&&!spinning){
+document.getElementById("wheelModal").hidden=true;
+if(curPage!=="home")render(curPage);
+return;
+}
+if(e.target.id==="promoBtn"){
+var inp=document.getElementById("promoInput"),code=(inp.value||"").trim().toUpperCase();
+if(!code){toast("Введите промокод");return;}
+if(st.usedCodes.indexOf(code)!==-1){toast("Промокод уже использован");return;}
+if(!PROMO_CODES[code]){toast("Неверный промокод");return;}
+var rew=PROMO_CODES[code];
+st.usedCodes.push(code);st.diamonds+=rew;save();updateHome();inp.value="";
+toast("Промокод активирован: +"+rew+" 💎");
+return;
+}
+if(e.target.id==="dailyBtn"){
+if(st.lastDailyDate===today())return;
+st.lastDailyDate=today();st.diamonds+=DAILY_REWARD;save();updateHome();render("bonus");
+toast("Ежедневный бонус: +"+DAILY_REWARD+" 💎");
+return;
+}
+if(e.target.id==="copyRefBtn"){
+var rf=document.getElementById("refField");
+if(navigator.clipboard)navigator.clipboard.writeText(rf.value);
+st.invitedCount++;st.diamonds+=REF_REWARD;save();updateHome();render("bonus");
+toast("Код скопирован! Бонус +"+REF_REWARD+" 💎");
+return;
+}
+if(e.target.id==="saveNameBtn"){
+var nm=(document.getElementById("nameInput").value||"").trim();
+if(!nm){toast("Введите имя");return;}
+st.name=nm;save();render("profile");toast("Имя сохранено");
+return;
+}
+if(e.target.id==="sellAllBtn"){
+if(!st.inventory.length)return;
+var sum=st.inventory.reduce(function(acc,it){return acc+sPrice(it.value)},0);
+st.sold+=st.inventory.length;st.inventory=[];st.diamonds+=sum;
+save();updateHome();render("profile");toast("Всё продано: +"+sum+" 💎");
+return;
+}
+if(e.target.id==="snowToggle"){
+st.snowDisabled=!st.snowDisabled;save();applySnow();render("profile");
+return;
+}
+if(e.target.id==="resetBtn"){
+if(confirmAction!=="reset"){
+confirmAction="reset";e.target.textContent="Нажмите ещё раз для подтверждения";
+clearTimeout(confirmTimer);confirmTimer=setTimeout(function(){confirmAction=null;if(curPage==="profile")render("profile")},3000);
+return;
+}
+localStorage.removeItem(KEY);st=load();applySnow();nav("home");toast("Прогресс сброшен");
+}
 });
-hydrateIcons();initSnow();applySnow();updateHome();setInterval(tickEventTimers,1000);
+hydrateIcons();
+initSnow();
+applySnow();
+updateHome();
+setInterval(tickEventTimers,1000);
