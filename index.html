@@ -3,223 +3,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel Store — Кейсы и игры</title>
+<title>Pixel Store — Новогодние кейсы</title>
 <style>
-:root{--bg:#05040a;--panel:rgba(20,17,38,.72);--panel-solid:#120f24;--panel-2:rgba(34,28,66,.78);--line:rgba(168,85,247,.24);--line-bright:rgba(216,180,254,.45);--text:#f8f7ff;--muted:#9890bd;--accent:#8b5cf6;--accent-2:#ec4899;--cyan:#38bdf8;--gold:#fbbf24;--green:#34d399}
+:root{--bg:#06050b;--card:#12101d;--card-2:#191628;--line:rgba(255,255,255,.08);--purple:#8b5cf6;--pink:#d946ef;--cyan:#38bdf8;--gold:#fbbf24;--text:#ffffff;--muted:#8e8aa6;--green:#22c55e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(ellipse 80% 45% at 15% -5%,rgba(139,92,246,.32) 0%,transparent 60%),radial-gradient(ellipse 70% 45% at 90% 10%,rgba(236,72,153,.22) 0%,transparent 55%),radial-gradient(ellipse 80% 50% at 50% 105%,rgba(56,189,248,.16) 0%,transparent 60%);background-attachment:fixed;color:var(--text);padding:78px 16px 108px;max-width:520px;margin-inline:auto;min-height:100vh}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(56,189,248,.18),transparent 65%),radial-gradient(ellipse 70% 45% at 85% 15%,rgba(168,85,247,.18),transparent 60%);color:var(--text);padding:74px 14px 96px;max-width:480px;margin-inline:auto;min-height:100vh;overflow-x:hidden}
 [hidden]{display:none!important}
-.topbar{position:fixed;top:0;left:0;right:0;max-width:520px;margin:0 auto;height:66px;padding:0 16px;background:rgba(5,4,10,.75);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;z-index:50}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.4px;cursor:pointer}
-.brand-logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:20px;box-shadow:0 4px 18px rgba(139,92,246,.5),inset 0 1px 1px rgba(255,255,255,.35)}
-.balance-wrap{display:flex;align-items:center;gap:9px;background:linear-gradient(145deg,rgba(38,30,74,.92),rgba(22,17,46,.92));border:1px solid var(--line-bright);padding:6px 8px 6px 14px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.balance-wrap:active{transform:scale(.96)}
-.balance-plus{width:23px;height:23px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1}
-h1{font-size:26px;margin:4px 0;letter-spacing:-.5px;background:linear-gradient(180deg,#fff 20%,#d8b4fe 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* Падающие снежинки */
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.snowflake{position:absolute;top:-24px;color:#e0f2fe;user-select:none;opacity:.78;text-shadow:0 0 8px rgba(186,230,253,.65);animation:snowFall linear infinite}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg)}
+  50%{transform:translate3d(18px,50vh,0) rotate(180deg)}
+  100%{transform:translate3d(-12px,104vh,0) rotate(360deg)}
+}
+
+/* Новогодняя гирлянда */
+.garland{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;height:14px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:60;padding:0 8px}
+.bulb{width:7px;height:10px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;margin-top:2px;animation:bulbGlow 1.8s ease-in-out infinite alternate}
+.bulb:nth-child(4n+1){background:#fb7185;box-shadow:0 2px 10px #fb7185;animation-delay:0s}
+.bulb:nth-child(4n+2){background:#38bdf8;box-shadow:0 2px 10px #38bdf8;animation-delay:.45s}
+.bulb:nth-child(4n+3){background:#fde047;box-shadow:0 2px 10px #fde047;animation-delay:.9s}
+.bulb:nth-child(4n+4){background:#c084fc;box-shadow:0 2px 10px #c084fc;animation-delay:1.35s}
+@keyframes bulbGlow{0%{opacity:.45;transform:scale(.9)}100%{opacity:1;transform:scale(1.12)}}
+
+/* Верхняя панель */
+.topbar{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;height:66px;padding:8px 14px 0;background:rgba(6,5,11,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;z-index:50;border-bottom:1px solid rgba(186,230,253,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px;cursor:pointer;position:relative}
+.brand-logo{position:relative;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#9333ea,#ec4899);display:grid;place-items:center;font-size:19px;box-shadow:0 0 16px rgba(168,85,247,.5)}
+.santa-hat{position:absolute;top:-11px;left:-6px;font-size:17px;transform:rotate(-18deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));pointer-events:none}
+.top-pills{display:flex;align-items:center;gap:8px}
+.pill-stat{display:flex;align-items:center;gap:6px;background:#161423;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800;cursor:pointer}
+.pill-bal{display:flex;align-items:center;gap:7px;background:#161423;border:1px solid rgba(56,189,248,.38);padding:5px 7px 5px 12px;border-radius:99px;font-size:13px;font-weight:800;cursor:pointer}
+.pill-plus{width:20px;height:20px;border-radius:50%;background:#3b82f6;color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+
+/* Главный новогодний баннер */
+.hero-banner{position:relative;border-radius:22px;padding:18px 16px;margin-bottom:12px;background:radial-gradient(circle at 75% 30%,rgba(56,189,248,.35),transparent 55%),radial-gradient(circle at 20% 80%,rgba(168,85,247,.42),transparent 60%),linear-gradient(135deg,#1d163b,#110d24);border:1px solid rgba(186,230,253,.3);overflow:hidden;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.snow-cap{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(180deg,rgba(240,249,255,.85),rgba(186,230,253,.15));border-radius:22px 22px 50% 50% / 8px 8px 4px 4px;pointer-events:none}
+.hero-banner-title{font-size:25px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 0 18px rgba(56,189,248,.65),2px 2px 0 #160e30;line-height:1.05}
+.hero-banner-sub{font-size:12px;color:#bae6fd;font-weight:700;margin-top:4px}
+.hero-banner-art{font-size:50px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));transform:rotate(-6deg)}
+.badge-tilt{position:absolute;right:12px;bottom:10px;background:#090812;border:1px solid rgba(186,230,253,.35);color:#e0f2fe;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;transform:rotate(-5deg)}
+
+/* Лента лайв-дропов */
+.live-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.live-strip::-webkit-scrollbar{display:none}
+.live-card{min-width:74px;height:78px;border-radius:16px;background:linear-gradient(180deg,#201936,#120f20);border:1px solid rgba(186,230,253,.22);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;flex-shrink:0}
+.live-mult{font-size:15px;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(186,230,253,.65)}
+.live-icon{font-size:22px;line-height:1}
+.live-val{background:rgba(0,0,0,.45);border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;color:#bae6fd}
+
+/* Сетка карточек */
+.bento-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ref-card{position:relative;border-radius:24px;padding:16px 14px;min-height:192px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;cursor:pointer;overflow:hidden;border:1px solid rgba(255,255,255,.09);transition:transform .14s}
+.ref-card:active{transform:scale(.97)}
+.ref-card.purple-glow{background:radial-gradient(circle at 50% 45%,rgba(139,92,246,.42) 0%,rgba(22,18,38,.95) 75%);border-color:rgba(186,230,253,.3)}
+.ref-card.dark-glow{background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.22) 0%,rgba(19,17,31,.96) 72%)}
+
+/* Эксклюзивный лимитированный кейс с таймером */
+.event-card{position:relative;border-radius:24px;padding:22px 16px 16px;margin-bottom:12px;background:radial-gradient(circle at 80% 25%,rgba(251,191,36,.26),transparent 55%),radial-gradient(circle at 18% 75%,rgba(56,189,248,.32),transparent 60%),linear-gradient(145deg,#261b47,#120e24);border:1px solid rgba(251,191,36,.48);box-shadow:0 12px 32px rgba(251,191,36,.12);overflow:hidden}
+.event-row{display:flex;align-items:center;gap:14px}
+.event-art{font-size:56px;filter:drop-shadow(0 6px 16px rgba(251,191,36,.45));flex-shrink:0}
+.event-title{font-size:19px;font-weight:900;letter-spacing:.3px;text-transform:uppercase;color:#fff;margin:2px 0 4px}
+.timer-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(10,8,20,.75);border:1px solid rgba(251,191,36,.45);color:#fde047;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:99px;margin-bottom:6px}
+.event-actions{display:flex;gap:8px;margin-top:12px}
+
+.top-pill-badge{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#231f38;border:1px solid rgba(186,230,253,.22);border-top:none;color:#e0f2fe;font-size:11px;font-weight:800;padding:4px 12px;border-radius:0 0 12px 12px;white-space:nowrap;pointer-events:none}
+.top-pill-badge.gold{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1c1300;border:none}
+.ref-art{font-size:56px;margin:14px 0 6px;filter:drop-shadow(0 8px 16px rgba(56,189,248,.35))}
+.ref-title{font-size:18px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;margin:4px 0}
+.glass-pill-btn{width:100%;padding:9px 12px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:700}
+.online-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;color:#d1d5db}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* Общие элементы внутренних страниц */
+h1{font-size:24px;margin:4px 0 4px;font-weight:900}
 h2{font-size:18px;margin:0 0 6px}
 h3{font-size:15px;margin:0 0 4px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 .muted{color:var(--muted);font-size:13px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
-.section-label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:0}
-.section-link{font-size:12px;font-weight:700;color:#e9d5ff;cursor:pointer;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.25);padding:4px 10px;border-radius:99px}
-.panel{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.tag{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,.18);border:1px solid rgba(192,132,252,.22);color:#e9d5ff;font-size:11px;font-weight:700}
-.vip-tag{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1a1200;font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px}
-button{font:inherit;cursor:pointer;border:none;border-radius:14px;padding:11px 16px;font-weight:700;font-size:14px;background:var(--panel-2);color:var(--text);border:1px solid rgba(255,255,255,.06);transition:transform .14s,opacity .15s}
-button:hover{border-color:var(--line-bright)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px;margin-bottom:12px}
+.tag{display:inline-block;padding:3px 9px;border-radius:8px;background:rgba(139,92,246,.2);color:#d8b4fe;font-size:11px;font-weight:700}
+.vip-tag{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1a1200;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px}
+button{font:inherit;cursor:pointer;border:none;border-radius:14px;padding:11px 14px;font-weight:700;font-size:13px;background:var(--card-2);color:var(--text);transition:transform .14s,opacity .15s}
 button:active{transform:scale(.96)}
-button:disabled{opacity:.48;cursor:not-allowed}
-.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 22px rgba(139,92,246,.42)}
-.gold-btn{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1f1400;border:1px solid rgba(255,255,255,.35)}
-.cyan-btn{background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.danger-btn{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-.back{background:var(--panel);border:1px solid var(--line);padding:8px 14px;font-size:13px;margin-bottom:12px;border-radius:12px}
-.field-row{display:flex;gap:8px;margin-top:8px}
-.field{flex:1;min-width:0;background:rgba(8,6,18,.85);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--text);font:inherit;outline:none}
-.field:focus{border-color:var(--accent)}
-.av-crown{position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:20px;line-height:1;filter:drop-shadow(0 2px 6px rgba(251,191,36,.75));pointer-events:none;z-index:3;animation:crownFloat 2.6s ease-in-out infinite}
-@keyframes crownFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-8deg)}50%{transform:translateX(-50%) translateY(-2px) rotate(-3deg)}}
-.player-hero{background:linear-gradient(145deg,rgba(44,30,86,.85),rgba(17,13,35,.94));border:1px solid var(--line-bright);border-radius:26px;padding:20px 18px 18px;margin-bottom:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.player-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.player-av{position:relative;width:58px;height:58px;border-radius:19px;background:rgba(15,12,32,.9);border:2px solid var(--accent);display:grid;place-items:center;font-size:31px;flex-shrink:0;cursor:pointer}
-.player-av.is-vip{border-color:var(--gold);box-shadow:0 0 22px rgba(251,191,36,.55)}
-.player-meta{flex:1;min-width:0}
-.player-name-row{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;margin-bottom:4px}
-.player-name-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vip-timer-mini{font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px}
-.lvl-bar-wrap{margin-top:6px}
-.lvl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.lvl-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.lvl-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--cyan));transition:width .35s ease}
-.hero-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
-.quick-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
-.quick-tile{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:13px 8px;text-align:center;cursor:pointer;position:relative}
-.quick-tile:active{transform:scale(.96)}
-.quick-dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.quick-tile-icon{font-size:23px;margin-bottom:4px}
-.quick-tile-label{font-size:12px;font-weight:700}
-.h-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.h-scroll::-webkit-scrollbar{display:none}
-.mini-case{min-width:146px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
-.mini-case-icon{font-size:38px;margin:6px 0}
-.mini-case-title{font-size:13px;font-weight:800;margin-bottom:8px}
-.mini-case button{padding:8px 10px;font-size:12px;width:100%}
-.bento-grid,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bento-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
-.bento-card:active{transform:scale(.97)}
-.bento-icon{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,rgba(139,92,246,.22),rgba(236,72,153,.14));border:1px solid var(--line-bright);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
-.bento-card h3{font-size:15px;margin:0 0 3px}
-.bento-card p{font-size:12px;color:var(--muted);margin:0}
-.case,.shop-card,.donate-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:15px 13px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
-.case-art{font-size:44px;margin:8px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff;box-shadow:0 6px 20px rgba(139,92,246,.35)}
+.gold-btn{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1a1200;font-weight:800}
+.cyan-btn{background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff}
+.danger-btn{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.28)}
+.back{background:var(--card);border:1px solid var(--line);padding:8px 12px;font-size:12px;margin-bottom:12px;border-radius:12px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case,.shop-card,.donate-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.case-art{font-size:42px;margin:8px 0}
 .case p,.shop-card p,.donate-card p{color:var(--muted);font-size:12px;margin:0 0 10px}
-.case-price{font-weight:800;color:#e9d5ff;margin-bottom:10px;font-size:15px}
-.case button,.shop-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.case .preview-btn{background:var(--panel-2);color:#d8b4fe;margin-top:6px;padding:8px;font-size:12px}
-.shop-btn.owned{background:var(--panel-2);color:var(--muted)}
-.donate-banner{background:linear-gradient(135deg,rgba(14,165,233,.2),rgba(139,92,246,.25));border:1px solid rgba(56,189,248,.45);border-radius:22px;padding:16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.donate-card{border-color:rgba(56,189,248,.35);background:linear-gradient(180deg,rgba(28,25,58,.88),rgba(15,13,33,.95))}
-.donate-amount{font-size:21px;font-weight:900;color:#fff;margin:4px 0 6px}
-.donate-ask{display:inline-block;font-size:12px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.3);padding:5px 9px;border-radius:10px;margin-bottom:12px}
-.donate-buy-btn{width:100%;padding:10px 8px;font-size:12px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
-.vip-card{background:linear-gradient(160deg,rgba(48,33,82,.9),rgba(24,17,46,.95));border:1px solid rgba(251,191,36,.5);border-radius:24px;padding:18px;margin-bottom:16px}
-.vip-pill{display:inline-block;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.35);color:var(--gold);font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;margin-bottom:8px}
-.vip-status-box{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#fde68a;font-weight:700}
-.vip-perks{margin:10px 0 16px;padding-left:18px;color:#e2d9f3;font-size:13px;line-height:1.65}
+.case-price{font-weight:800;color:#e9d5ff;margin-bottom:8px;font-size:14px}
+.old-price{text-decoration:line-through;color:var(--muted);font-size:11px;margin-right:4px;font-weight:600}
+.vip-disc-pill{display:inline-block;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.38);color:#fde047;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;margin-bottom:6px}
+.case button,.shop-btn{width:100%}
+.case .preview-btn{background:var(--card-2);color:#c4b5fd;margin-top:6px;padding:8px;font-size:12px}
+.shop-btn.owned{background:var(--card-2);color:var(--muted)}
+
+.field-row{display:flex;gap:8px;margin-top:8px}
+.field{flex:1;min-width:0;background:#0a0912;border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--text);font:inherit;outline:none}
+.field:focus{border-color:var(--purple)}
+
+/* Настройки в профиле */
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.setting-info b{display:block;font-size:13px}
+.setting-info small{color:var(--muted);font-size:11px}
+.switch{position:relative;width:46px;height:26px;border-radius:99px;background:#26223b;border:1px solid rgba(255,255,255,.12);padding:0;flex-shrink:0;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:linear-gradient(135deg,#8b5cf6,#d946ef);border-color:transparent}
+.switch.on::after{transform:translateX(20px)}
+.danger-zone{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.danger-zone button{width:100%;padding:11px 14px;font-size:13px}
+
+.vip-card{background:linear-gradient(160deg,#251942,#130e24);border:1px solid rgba(251,191,36,.45);border-radius:22px;padding:16px;margin-bottom:14px}
+.vip-perks{margin:8px 0 14px;padding-left:18px;color:#e2d9f3;font-size:13px;line-height:1.6}
 .avatar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.avatar-choice{aspect-ratio:1;font-size:21px;padding:0;display:grid;place-items:center;border:2px solid transparent;border-radius:13px}
-.avatar-choice.selected{border-color:var(--accent);background:#2f2454}
-.avatar-choice.selected.has-vip{border-color:var(--gold)}
-.avatar-choice.locked{opacity:.42}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:4px}
-.stat strong{font-size:19px}
-.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.avatar-choice{aspect-ratio:1;font-size:20px;padding:0;display:grid;place-items:center;border:2px solid transparent;border-radius:12px}
+.avatar-choice.selected{border-color:var(--purple);background:#261d45}
+.avatar-choice.locked{opacity:.4}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .item:last-child{border-bottom:none}
-.item-art{width:44px;height:44px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.item-art{width:42px;height:42px;border-radius:12px;background:var(--card-2);display:grid;place-items:center;font-size:20px;flex-shrink:0}
 .item-info{flex:1;min-width:0}
-.item-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item-info small{color:var(--muted);font-size:12px}
-.item button{padding:8px 11px;font-size:12px;background:rgba(139,92,246,.22);color:#e9d5ff}
-.empty{text-align:center;color:var(--muted);padding:20px 0;font-size:13px}
-.daily-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ref-stats{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
-.leader{display:flex;align-items:center;gap:10px;padding:12px 8px 10px;border-radius:14px;border-bottom:1px solid rgba(255,255,255,.05)}
-.leader.is-me{background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45)}
-.rank{width:28px;font-weight:800;color:var(--muted)}
-.leader-av{position:relative;width:34px;height:34px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
-.leader-av .av-crown{top:-11px;font-size:14px}
-.leader-name{flex:1;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
-.nav-wrap{position:fixed;bottom:12px;left:12px;right:12px;max-width:496px;margin:0 auto;z-index:50}
-.nav{height:68px;background:rgba(16,13,32,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.11);border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.65);display:grid;grid-template-columns:repeat(5,1fr);padding:5px}
-.nav button{background:transparent;border:none;border-radius:20px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--muted);font-weight:700;position:relative}
-.nav button span:first-child{font-size:20px;transition:transform .15s}
-.nav button.active{color:#fff;background:linear-gradient(180deg,rgba(139,92,246,.34),rgba(236,72,153,.16));box-shadow:inset 0 0 0 1px rgba(216,180,254,.38)}
-.nav button.active span:first-child{transform:scale(1.1)}
-.nav-badge{position:absolute;top:5px;right:16px;background:var(--accent-2);color:#fff;font-size:9px;font-weight:800;min-width:15px;height:15px;padding:0 4px;border-radius:99px;display:grid;place-items:center}
-.modal{position:fixed;inset:0;background:rgba(4,3,10,.88);backdrop-filter:blur(12px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal-card{width:100%;max-width:380px;background:var(--panel-solid);border:1px solid var(--line-bright);border-radius:28px;padding:20px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.78)}
-.wheel-wrap{position:relative;width:236px;height:236px;margin:18px auto}
+.leader{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.leader.is-me{background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.45)}
+
+/* Нижняя панель навигации */
+.nav-wrap{position:fixed;bottom:10px;left:12px;right:12px;max-width:456px;margin:0 auto;z-index:50}
+.nav{height:64px;background:rgba(18,16,29,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(186,230,253,.14);border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);padding:4px}
+.nav button{background:transparent;border-radius:16px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted);font-weight:700;position:relative}
+.nav button.active{color:#fff}
+.nav button.active .nav-ico{transform:scale(1.1);filter:drop-shadow(0 0 8px rgba(186,230,253,.6))}
+.nav-ico{font-size:19px;line-height:1;transition:transform .15s}
+.nav-badge{position:absolute;top:5px;right:22px;background:#a855f7;color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:99px;display:grid;place-items:center}
+
+/* Модальное окно колеса */
+.modal{position:fixed;inset:0;background:rgba(4,3,10,.9);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:100%;max-width:360px;background:#141122;border:1px solid rgba(168,85,247,.4);border-radius:26px;padding:20px;text-align:center}
+.wheel-wrap{position:relative;width:228px;height:228px;margin:16px auto}
 .wheel-pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:24px;z-index:6}
-.wheel-disc{width:100%;height:100%;border-radius:50%;background:conic-gradient(#2d2154 0deg 90deg,#1d1538 90deg 180deg,#2d2154 180deg 270deg,#1d1538 270deg 360deg);border:4px solid var(--accent);box-shadow:0 0 28px rgba(139,92,246,.42);position:relative;will-change:transform}
-.wheel-sector{position:absolute;text-align:center;width:74px;transform:translate(-50%,-50%)}
-.wheel-sector-icon{font-size:26px}
+.wheel-disc{width:100%;height:100%;border-radius:50%;background:conic-gradient(#291d4d 0deg 90deg,#1a1333 90deg 180deg,#291d4d 180deg 270deg,#1a1333 270deg 360deg);border:4px solid var(--purple);position:relative;will-change:transform}
+.wheel-sector{position:absolute;text-align:center;width:72px;transform:translate(-50%,-50%)}
+.wheel-sector-icon{font-size:25px}
 .wheel-sector-price{font-size:11px;font-weight:700;color:#e9d5ff}
-.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--panel-solid);border:3px solid var(--accent);display:grid;place-items:center;font-size:24px;z-index:4}
-.wheel-result{min-height:56px;background:var(--panel-2);border-radius:14px;padding:10px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.wheel-result-name{font-size:16px;font-weight:800;margin-top:2px}
-#toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#271d4d;border:1px solid var(--line-bright);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;z-index:200;display:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#141122;border:3px solid var(--purple);display:grid;place-items:center;font-size:22px;z-index:4}
+.wheel-result{min-height:54px;background:#1d1833;border-radius:14px;padding:10px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:center}
+#toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#231b42;border:1px solid rgba(186,230,253,.45);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:200;display:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
+
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+<div class="garland" aria-hidden="true">
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+</div>
+
 <header class="topbar">
-  <div class="brand" data-tab="home"><div class="brand-logo">👾</div><span>Pixel Store</span></div>
-  <div class="balance-wrap" data-page="donate" title="Пополнить баланс"><span id="balanceValue">250 💎</span><span class="balance-plus">+</span></div>
+  <div class="brand" data-tab="home">
+    <div class="brand-logo"><span class="santa-hat">🎅</span>👾</div>
+    <span>Pixel Store</span>
+  </div>
+  <div class="top-pills">
+    <div class="pill-stat" data-tab="profile" title="Уровень и профиль">
+      <span id="topAvatar">👾</span>
+      <span id="topLvl">Ур. 1</span>
+    </div>
+    <div class="pill-bal" data-page="donate" title="Пополнить баланс">
+      <span>💎</span>
+      <span id="balanceValue">250</span>
+      <span class="pill-plus">+</span>
+    </div>
+  </div>
 </header>
+
 <div id="toast"></div>
+
 <main id="home">
-  <div class="player-hero">
-    <div class="player-top">
-      <div class="player-av" id="heroAvatar" data-tab="profile"><span class="av-crown" id="heroCrown" hidden>👑</span><span id="heroAvatarEmoji">👾</span></div>
-      <div class="player-meta">
-        <div class="player-name-row"><span class="player-name-text" id="heroName">Игрок Pixel</span><span class="vip-tag" id="heroVipBadge" hidden>VIP</span></div>
-        <div class="vip-timer-mini" id="heroVipTimer" hidden></div>
-        <div class="lvl-bar-wrap">
-          <div class="lvl-labels"><span id="heroLevelLabel">Уровень 1</span><span id="heroLevelProgress">0 / 5 кейсов</span></div>
-          <div class="lvl-track"><div class="lvl-fill" id="heroLevelFill" style="width:0%"></div></div>
-        </div>
+  <div class="hero-banner" data-tab="games">
+    <div class="snow-cap"></div>
+    <div>
+      <div class="hero-banner-title">❄️ WINTER CASES</div>
+      <div class="hero-banner-sub" id="heroSubText">Все новогодние кейсы и призы 2027</div>
+    </div>
+    <div class="hero-banner-art">🎄</div>
+    <span class="badge-tilt" id="heroBadgeTilt">New YEAR!</span>
+  </div>
+
+  <div class="live-strip" id="liveStrip"></div>
+
+  <div class="event-card">
+    <div class="snow-cap"></div>
+    <span class="top-pill-badge gold">⚡ ОГРАНИЧЕННОЕ СОБЫТИЕ</span>
+    <div class="event-row">
+      <div class="event-art">🎅</div>
+      <div style="flex:1;min-width:0">
+        <div class="timer-pill">⏳ <span data-event-timer>00д 00ч 00м 00с</span></div>
+        <div class="event-title">Новогодний Джекпот</div>
+        <p class="muted" style="margin:0;font-size:12px">Эксклюзивный дроп до <b style="color:#fde047">3 500 💎</b> пока идёт таймер</p>
       </div>
     </div>
-    <div class="hero-actions"><button class="primary" data-page="games">🎰 Открыть кейсы</button><button class="cyan-btn" data-page="donate">💎 Донат</button></div>
+    <div class="event-actions">
+      <button class="gold-btn" style="flex:1" data-open="case_ny_limited" id="homeEventOpenBtn">Открыть за 450 💎</button>
+      <button data-prev="case_ny_limited">Дроп 🎁</button>
+    </div>
   </div>
-  <div class="quick-strip">
-    <div class="quick-tile" data-page="bonus"><span class="quick-dot" id="dailyDot" hidden></span><div class="quick-tile-icon">🎁</div><div class="quick-tile-label">Бонус дня</div></div>
-    <div class="quick-tile" data-page="bonus"><div class="quick-tile-icon">🤝</div><div class="quick-tile-label">Друзья</div></div>
-    <div class="quick-tile" data-page="rating"><div class="quick-tile-icon">🏆</div><div class="quick-tile-label">Рейтинг</div></div>
+
+  <div class="bento-2">
+    <div class="ref-card purple-glow" data-page="bonus">
+      <span class="top-pill-badge" id="freeBadgeText">Бесплатный ❄️</span>
+      <div class="ref-art">🎁</div>
+      <div class="glass-pill-btn">Открыть ›</div>
+    </div>
+
+    <div class="ref-card dark-glow" data-page="shop">
+      <div class="ref-art">👑</div>
+      <div>
+        <div class="ref-title">МАГАЗИН</div>
+        <div class="online-pill"><span class="online-dot"></span><span>98 Онлайн</span></div>
+      </div>
+    </div>
   </div>
-  <div class="section-head"><span class="section-label">Популярные кейсы</span><button class="section-link" data-page="games">Все 6 →</button></div>
-  <div class="h-scroll" id="homeCasesStrip"></div>
-  <div class="section-head"><span class="section-label">Меню разделов</span></div>
-  <div class="bento-grid">
-    <div class="bento-card" data-page="games"><div class="bento-icon">🎰</div><div><h3>Кейсы</h3><p>Колесо фортуны и дропы</p></div></div>
-    <div class="bento-card" data-page="shop"><div class="bento-icon">🛒</div><div><h3>Магазин</h3><p>VIP на 7 дней, эмоции и аватары</p></div></div>
-    <div class="bento-card" data-page="donate"><div class="bento-icon">💎</div><div><h3>Донат</h3><p>Покупка алмазов у @Donstion</p></div></div>
-    <div class="bento-card" data-page="profile"><div class="bento-icon">🎒</div><div><h3>Инвентарь</h3><p id="homeInvCount">0 предметов</p></div></div>
+
+  <div class="bento-2">
+    <div class="ref-card dark-glow" style="min-height:145px" data-page="donate">
+      <div class="ref-art" style="font-size:44px;margin:4px 0">💎</div>
+      <div>
+        <div class="ref-title" style="font-size:15px">ПОПОЛНИТЬ</div>
+        <span class="muted" style="font-size:11px">Алмазы и код NY2027</span>
+      </div>
+    </div>
+
+    <div class="ref-card purple-glow" style="min-height:145px" data-tab="profile">
+      <div class="ref-art" style="font-size:44px;margin:4px 0">🎒</div>
+      <div>
+        <div class="ref-title" style="font-size:15px">ИНВЕНТАРЬ</div>
+        <span class="muted" style="font-size:11px" id="homeInvCount">0 предметов</span>
+      </div>
+    </div>
   </div>
 </main>
+
 <section id="page" hidden></section>
+
 <div class="modal" id="wheelModal" hidden>
   <div class="modal-card">
     <span class="tag" id="wheelCaseTheme">Тема</span>
     <h2 id="wheelCaseTitle" style="margin-top:8px">Кейс</h2>
-    <div class="wheel-wrap"><div class="wheel-pointer">🔻</div><div class="wheel-disc" id="wheelDisc"></div><div class="wheel-hub" id="wheelHub">🎁</div></div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">🔻</div>
+      <div class="wheel-disc" id="wheelDisc"></div>
+      <div class="wheel-hub" id="wheelHub">🎁</div>
+    </div>
     <div class="wheel-result" id="wheelResult"></div>
-    <div style="display:flex;gap:8px"><button class="primary" style="flex:1" id="wheelSellBtn">Продать</button><button id="wheelCloseBtn">В инвентарь</button></div>
+    <div style="display:flex;gap:8px">
+      <button class="primary" style="flex:1" id="wheelSellBtn">Продать</button>
+      <button id="wheelCloseBtn">В инвентарь</button>
+    </div>
   </div>
 </div>
+
 <div class="nav-wrap">
   <nav class="nav">
-    <button class="active" data-tab="home"><span>🏠</span><span>Меню</span></button>
-    <button data-tab="games"><span>🎰</span><span>Кейсы</span></button>
-    <button data-tab="shop"><span>🛒</span><span>Магазин</span></button>
-    <button data-tab="donate"><span>💎</span><span>Донат</span></button>
-    <button data-tab="profile"><span>👤</span><span>Профиль</span><span class="nav-badge" id="navInvBadge" hidden>0</span></button>
+    <button class="active" data-tab="home">
+      <span class="nav-ico">🏠</span>
+      <span>Главная</span>
+    </button>
+    <button data-tab="profile">
+      <span class="nav-ico">🎒</span>
+      <span>Инвентарь</span>
+      <span class="nav-badge" id="navInvBadge" hidden>0</span>
+    </button>
+    <button data-tab="bonus">
+      <span class="nav-ico">🎁</span>
+      <span>Награды</span>
+      <span class="nav-badge" id="navBonusBadge" hidden>1</span>
+    </button>
+    <button data-tab="rating">
+      <span class="nav-ico">👑</span>
+      <span>Лидеры</span>
+    </button>
   </nav>
 </div>
+
 <script>
 "use strict";
-var BASE_AVATARS=["👾","🤖","👻","🐸","🦊","🐼"],VIP_AVATARS=["👑","🐉","⚡"],SHOP_AVATARS=["🥷","🐆","🥵","😶‍🌫️","😈"];
+var BASE_AVATARS=["👾","🤖","👻","🐸","🦊","🐼"];
+var VIP_AVATARS=["👑","🐉","⚡"];
+var SHOP_AVATARS=["🎅","⛄","🥵","😶‍🌫️","😈"];
 var ALL_AVATARS=BASE_AVATARS.concat(VIP_AVATARS,SHOP_AVATARS);
-var PROMO_CODES={"PIXEL100":100,"START50":50,"BETA2026":150};
-var VIP_COST=350,VIP_DAYS=7,VIP_MS=604800000,REF_REWARD=100,DAILY_REWARD=60,PER_LVL=5,KEY="pixelStorSave",SELLER="@Donstion",DLINK="https://t.me";
+var PROMO_CODES={"PIXEL100":100,"START50":50,"NY2027":200};
+var VIP_COST=350;
+var VIP_DAYS=7;
+var VIP_MS=604800000;
+var VIP_CASE_DISCOUNT=0.15;
+var REF_REWARD=100;
+var DAILY_REWARD=60;
+var PER_LVL=5;
+var KEY="pixelStorSave";
+var SELLER="@Donstion";
+var DLINK="https://t.me";
+
+var EVENT_END=(function(){
+  var target=Date.UTC(2026,11,31,21,0,0);
+  return target>Date.now()?target:Date.now()+172800000;
+})();
+
+var LIMITED_CASE={
+  id:"case_ny_limited",
+  title:"Новогодний Джекпот",
+  theme:"Лимитированный 2027",
+  icon:"🎅",
+  price:450,
+  limited:true,
+  items:[
+    {name:"Волшебные куранты",icon:"🕰️",value:320,w:42},
+    {name:"Сани Деда Мороза",icon:"🛷",value:650,w:30},
+    {name:"Звезда 2027",icon:"🌟",value:1450,w:19},
+    {name:"Сундук Нового Года",icon:"🎊",value:3500,w:9}
+  ]
+};
+
 var CASES=[
-  {id:"case_starter",title:"Стартовый кейс",theme:"Базовый",icon:"📦",price:50,items:[{name:"Пиксельный щит",icon:"🛡️",value:30,w:40},{name:"Лазерный бластер",icon:"🔫",value:55,w:30},{name:"Неоновый скейт",icon:"🛹",value:90,w:20},{name:"Золотой джойстик",icon:"🕹️",value:160,w:10}]},
-  {id:"case_cyber",title:"Кибер-бокс",theme:"Киберпанк",icon:"💠",price:120,items:[{name:"Чип памяти",icon:"💾",value:70,w:40},{name:"Кибер-визор",icon:"🥽",value:130,w:30},{name:"Плазменный меч",icon:"🗡️",value:220,w:20},{name:"Нейро-ядро",icon:"🔮",value:380,w:10}]},
-  {id:"case_neon",title:"Неоновый драйв",theme:"Стиль",icon:"🎆",price:200,items:[{name:"Неон-кроссовки",icon:"👟",value:120,w:40},{name:"Диджей-пульт",icon:"🎧",value:210,w:30},{name:"Спорткар X1",icon:"🏎️",value:360,w:20},{name:"Голо-корона",icon:"👑",value:600,w:10}]},
-  {id:"case_space",title:"Космо-капсула",theme:"Космос",icon:"🛸",price:350,items:[{name:"Лунный камень",icon:"🪨",value:210,w:40},{name:"Скафандр Альфа",icon:"🧑‍🚀",value:370,w:30},{name:"Звёздный крейсер",icon:"🚀",value:620,w:20},{name:"Чёрная дыра",icon:"🌌",value:1050,w:10}]},
-  {id:"case_dragon",title:"Сокровище Дракона",theme:"Фэнтези",icon:"🐉",price:550,items:[{name:"Чешуя дракона",icon:"🐲",value:330,w:40},{name:"Магический посох",icon:"🪄",value:580,w:30},{name:"Яйцо феникса",icon:"🥚",value:980,w:20},{name:"Сердце огня",icon:"❤️‍🔥",value:1650,w:10}]},
-  {id:"case_vip",title:"Элитный сейф",theme:"Легендарный",icon:"🏆",price:900,items:[{name:"Платиновый слиток",icon:"🪙",value:550,w:40},{name:"Квантовый куб",icon:"🧊",value:950,w:30},{name:"Трон Императора",icon:"🪑",value:1600,w:20},{name:"Артефакт Pixel",icon:"💎",value:2800,w:10}]}
+  {id:"case_starter",title:"Зимний старт",theme:"Новый год",icon:"🧦",price:50,items:[{name:"Ледяной щит",icon:"🛡️",value:30,w:40},{name:"Снежный бластер",icon:"🔫",value:55,w:30},{name:"Новогодний скейт",icon:"🛹",value:90,w:20},{name:"Золотой джойстик",icon:"🕹️",value:160,w:10}]},
+  {id:"case_cyber",title:"Ледяной бокс",theme:"Мороз",icon:"🧊",price:120,items:[{name:"Кристалл памяти",icon:"💾",value:70,w:40},{name:"Снежный визор",icon:"🥽",value:130,w:30},{name:"Ледяной клинок",icon:"🗡️",value:220,w:20},{name:"Морозное ядро",icon:"🔮",value:380,w:10}]},
+  {id:"case_neon",title:"Праздничный драйв",theme:"Стиль",icon:"🎆",price:200,items:[{name:"Зимние кроссы",icon:"👟",value:120,w:40},{name:"Новогодний сет",icon:"🎧",value:210,w:30},{name:"Сани Turbo X1",icon:"🏎️",value:360,w:20},{name:"Снежная корона",icon:"👑",value:600,w:10}]},
+  {id:"case_space",title:"Северное сияние",theme:"Космос",icon:"🛸",price:350,items:[{name:"Метеоритный лёд",icon:"🪨",value:210,w:40},{name:"Скафандр Санты",icon:"🧑‍🚀",value:370,w:30},{name:"Звёздный экспресс",icon:"🚀",value:620,w:20},{name:"Галактика 2027",icon:"🌌",value:1050,w:10}]},
+  {id:"case_dragon",title:"Подарок Дракона",theme:"Фэнтези",icon:"🐉",price:550,items:[{name:"Ледяная чешуя",icon:"🐲",value:330,w:40},{name:"Посох Мороза",icon:"🪄",value:580,w:30},{name:"Яйцо феникса",icon:"🥚",value:980,w:20},{name:"Пламя праздника",icon:"❤️‍🔥",value:1650,w:10}]},
+  {id:"case_vip",title:"Сейф Деда Мороза",theme:"Легендарный",icon:"🎄",price:900,items:[{name:"Платиновый слиток",icon:"🪙",value:550,w:40},{name:"Квантовый подарок",icon:"🎁",value:950,w:30},{name:"Трон Зимы",icon:"🪑",value:1600,w:20},{name:"Артефакт Pixel",icon:"💎",value:2800,w:10}]}
 ];
+
+var ALL_CASES=[LIMITED_CASE].concat(CASES);
+
 var SHOP=[
+  {id:"av_santa",title:"Аватар «Санта»",desc:"Новогодний образ 🎅",icon:"🎅",price:150,type:"av",av:"🎅",theme:"Новый год"},
+  {id:"av_snow",title:"Аватар «Снеговик»",desc:"Зимний образ ⛄",icon:"⛄",price:170,type:"av",av:"⛄",theme:"Новый год"},
   {id:"av_hot",title:"Аватар «Жаркий»",desc:"Открывает эмоцию 🥵",icon:"🥵",price:160,type:"av",av:"🥵",theme:"Эмоции"},
   {id:"av_fog",title:"Аватар «В облаках»",desc:"Открывает эмоцию 😶‍🌫️",icon:"😶‍🌫️",price:190,type:"av",av:"😶‍🌫️",theme:"Эмоции"},
   {id:"av_dev",title:"Аватар «Демон»",desc:"Открывает эмоцию 😈",icon:"😈",price:210,type:"av",av:"😈",theme:"Эмоции"},
-  {id:"av_nin",title:"Аватар «Ниндзя»",desc:"Редкий аватар 🥷",icon:"🥷",price:250,type:"av",av:"🥷",theme:"Аватары"},
-  {id:"av_leo",title:"Аватар «Снежный Барс»",desc:"Редкий аватар 🐆",icon:"🐆",price:300,type:"av",av:"🐆",theme:"Аватары"},
   {id:"av_dra",title:"Аватар «Дракон»",desc:"Редкий аватар 🐉",icon:"🐉",price:150,type:"av",av:"🐉",theme:"Аватары"},
   {id:"av_blt",title:"Аватар «Молния»",desc:"Редкий аватар ⚡",icon:"⚡",price:180,type:"av",av:"⚡",theme:"Аватары"},
-  {id:"it_bld",title:"Клинок «Кибер-ночь»",desc:"Предмет в инвентарь",icon:"⚔️",price:220,type:"inv",val:200,theme:"Предмет"},
-  {id:"it_crw",title:"Корона Императора",desc:"Редкий сувенир",icon:"🏆",price:400,type:"inv",val:380,theme:"Предмет"}
+  {id:"it_tree",title:"Золотая Ёлка",desc:"Праздничный трофей",icon:"🎄",price:240,type:"inv",val:220,theme:"Сувенир"},
+  {id:"it_crw",title:"Корона Императора",desc:"Редкий сувенир",icon:"🏆",price:400,type:"inv",val:380,theme:"Сувенир"}
 ];
-var PACKS=[{id:"p1",amt:100,pr:"99 ₽",ic:"💎",lb:"Стартовый"},{id:"p2",amt:300,pr:"249 ₽",ic:"💠",lb:"Выбор игроков"},{id:"p3",amt:750,pr:"549 ₽",ic:"👑",lb:"Популярный"},{id:"p4",amt:2000,pr:"1 290 ₽",ic:"🔥",lb:"Максимум"}];
-var BOTS=[{name:"CyberWolf",av:"🐉",sc:2450,vip:true},{name:"NeonStrike",av:"⚡",sc:1820,vip:true},{name:"ShadowFox",av:"🦊",sc:1340,vip:false},{name:"GhostPixel",av:"👻",sc:890,vip:false},{name:"BotMaster",av:"🤖",sc:540,vip:false}];
-var def={diamonds:250,avatar:"👾",opened:0,sold:0,earned:0,inventory:[],usedCodes:[],ownedShop:[],name:"Игрок Pixel",vipUntil:0,lastDailyDate:"",refCode:"",invitedCount:0};
-var st=load(),tTimer=null,spinning=false,lastUid=null,rot=0,curPage="home";
 
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function toast(m){var e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(tTimer);tTimer=setTimeout(function(){e.style.display="none"},2300)}
-function genRef(){return"PX-"+Math.random().toString(36).slice(2,7).toUpperCase()}
+var PACKS=[
+  {id:"p1",amt:100,pr:"99 ₽",ic:"💎",lb:"Стартовый"},
+  {id:"p2",amt:300,pr:"249 ₽",ic:"💠",lb:"Выбор игроков"},
+  {id:"p3",amt:750,pr:"549 ₽",ic:"👑",lb:"Популярный"},
+  {id:"p4",amt:2000,pr:"1 290 ₽",ic:"🔥",lb:"Максимум"}
+];
+
+var BOTS=[
+  {name:"SantaPixel",av:"🎅",sc:2450,vip:true},
+  {name:"FrostWolf",av:"🐉",sc:1820,vip:true},
+  {name:"SnowFox",av:"🦊",sc:1340,vip:false},
+  {name:"IceGhost",av:"⛄",sc:890,vip:false},
+  {name:"WinterBot",av:"🤖",sc:540,vip:false}
+];
+
+var LIVE_DROPS=[
+  {m:"100x",ic:"🎊",v:3500},
+  {m:"15x",ic:"🌟",v:1450},
+  {m:"10x",ic:"🚀",v:620},
+  {m:"7.9x",ic:"🔮",v:380},
+  {m:"5.8x",ic:"🏎️",v:360},
+  {m:"3.2x",ic:"🗡️",v:220}
+];
+
+var def={
+  diamonds:250,
+  avatar:"👾",
+  opened:0,
+  sold:0,
+  earned:0,
+  inventory:[],
+  usedCodes:[],
+  ownedShop:[],
+  name:"Игрок Pixel",
+  vipUntil:0,
+  lastDailyDate:"",
+  refCode:"",
+  invitedCount:0,
+  snowDisabled:false
+};
+
+var st=load();
+var tTimer=null;
+var spinning=false;
+var lastUid=null;
+var rot=0;
+var curPage="home";
+var confirmAction=null;
+var confirmTimer=null;
+
+function initSnow(){
+  var layer=document.getElementById("snowLayer");
+  var glyphs=["❄","❅","❆","•"];
+  var html="";
+  for(var i=0;i<26;i++){
+    var left=(i*3.9)%100;
+    var size=10+(i%4)*4;
+    var dur=6+(i%6)*1.6;
+    var delay=-(i*0.7);
+    var glyph=glyphs[i%glyphs.length];
+    html+='<span class="snowflake" style="left:'+left+'%;font-size:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+glyph+'</span>';
+  }
+  layer.innerHTML=html;
+}
+
+function applySnow(){
+  document.getElementById("snowLayer").hidden=!!st.snowDisabled;
+}
+
+function formatEventTime(){
+  var diff=EVENT_END-Date.now();
+  if(diff<=0)return"Событие завершено";
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000);
+  var s=Math.floor((diff%60000)/1000);
+  function pad(n){return n<10?"0"+n:n}
+  return(d>0?d+"д ":"")+pad(h)+"ч "+pad(m)+"м "+pad(s)+"с";
+}
+
+function tickEventTimers(){
+  var expired=EVENT_END<=Date.now();
+  var text=formatEventTime();
+  document.querySelectorAll("[data-event-timer]").forEach(function(el){
+    el.textContent=text;
+  });
+  var homeBtn=document.getElementById("homeEventOpenBtn");
+  if(homeBtn){
+    if(expired){
+      homeBtn.disabled=true;
+      homeBtn.textContent="Событие окончено";
+    }else{
+      var limPrice=casePrice(LIMITED_CASE);
+      homeBtn.disabled=false;
+      homeBtn.textContent=isVip()?"Открыть за "+limPrice+" 💎 (-15% VIP)":"Открыть за "+limPrice+" 💎";
+    }
+  }
+}
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function toast(m){
+  var e=document.getElementById("toast");
+  e.textContent=m;
+  e.style.display="block";
+  clearTimeout(tTimer);
+  tTimer=setTimeout(function(){e.style.display="none"},2300);
+}
+
+function genRef(){
+  return"PX-"+Math.random().toString(36).slice(2,7).toUpperCase();
+}
+
+function getUnlockedAvatars(){
+  var unl=BASE_AVATARS.concat(isVip()?VIP_AVATARS:[]);
+  SHOP.forEach(function(it){
+    if(it.type==="av"&&st.ownedShop.indexOf(it.id)!==-1&&unl.indexOf(it.av)===-1){
+      unl.push(it.av);
+    }
+  });
+  return unl;
+}
+
 function load(){
   try{
     var raw=JSON.parse(localStorage.getItem(KEY)||"{}");
@@ -229,42 +491,75 @@ function load(){
     if(!Array.isArray(s.ownedShop))s.ownedShop=[];
     if(typeof s.diamonds!=="number"||isNaN(s.diamonds))s.diamonds=250;
     if(!s.refCode)s.refCode=genRef();
+    s.snowDisabled=!!s.snowDisabled;
     return s;
   }catch(e){
     return Object.assign({},def,{refCode:genRef()});
   }
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function isVip(){return st.vipUntil>Date.now()}
-function vipLeft(){var d=st.vipUntil-Date.now();return d>0?"VIP активен: "+Math.floor(d/86400000)+"д "+Math.floor((d%86400000)/3600000)+"ч":""}
-function today(){return new Date().toISOString().slice(0,10)}
-function sPrice(v){return isVip()?Math.round(v*1.2):v}
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
+
+function isVip(){
+  return st.vipUntil>Date.now();
+}
+
+function vipLeft(){
+  var d=st.vipUntil-Date.now();
+  return d>0?"VIP активен: "+Math.floor(d/86400000)+"д "+Math.floor((d%86400000)/3600000)+"ч":"";
+}
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function sPrice(v){
+  return isVip()?Math.round(v*1.2):v;
+}
+
+function casePrice(c){
+  return isVip()?Math.max(1,Math.round(c.price*(1-VIP_CASE_DISCOUNT))):c.price;
+}
 
 function updateHome(){
-  var v=isVip(),lvl=Math.floor(st.opened/PER_LVL)+1,pr=st.opened%PER_LVL;
-  document.getElementById("balanceValue").textContent=st.diamonds+" 💎";
-  document.getElementById("heroName").textContent=st.name;
-  document.getElementById("heroAvatarEmoji").textContent=st.avatar;
-  document.getElementById("heroVipBadge").hidden=!v;
-  document.getElementById("heroCrown").hidden=!v;
-  document.getElementById("heroAvatar").classList.toggle("is-vip",v);
-  var t=document.getElementById("heroVipTimer");t.hidden=!v;if(v)t.textContent=vipLeft();
-  document.getElementById("heroLevelLabel").textContent="Уровень "+lvl;
-  document.getElementById("heroLevelProgress").textContent=pr+" / "+PER_LVL+" кейсов";
-  document.getElementById("heroLevelFill").style.width=(pr/PER_LVL*100)+"%";
+  var v=isVip();
+  var unl=getUnlockedAvatars();
+  if(unl.indexOf(st.avatar)===-1){
+    st.avatar=BASE_AVATARS[0];
+    save();
+  }
+  var lvl=Math.floor(st.opened/PER_LVL)+1;
+  var dailyReady=st.lastDailyDate!==today();
+  document.getElementById("balanceValue").textContent=st.diamonds;
+  document.getElementById("topAvatar").textContent=st.avatar;
+  document.getElementById("topLvl").textContent="Ур. "+lvl;
   document.getElementById("homeInvCount").textContent=st.inventory.length+" предм.";
-  var b=document.getElementById("navInvBadge");b.hidden=!st.inventory.length;b.textContent=st.inventory.length;
-  document.getElementById("dailyDot").hidden=st.lastDailyDate===today();
-  document.getElementById("homeCasesStrip").innerHTML=CASES.slice(0,4).map(function(c){
-    return'<div class="mini-case"><span class="tag">'+esc(c.theme)+'</span><div class="mini-case-icon">'+c.icon+'</div><div class="mini-case-title">'+esc(c.title)+'</div><button class="primary" data-open="'+c.id+'">'+c.price+' 💎</button></div>';
+  document.getElementById("freeBadgeText").textContent=dailyReady?"Бесплатный ❄️":"Получено ✓";
+  document.getElementById("heroBadgeTilt").textContent=v?"VIP -15% 👑":"New YEAR!";
+  document.getElementById("heroSubText").textContent=v?"VIP-скидка 15% активна на все кейсы":"Все новогодние кейсы и призы 2027";
+
+  var invB=document.getElementById("navInvBadge");
+  invB.hidden=!st.inventory.length;
+  invB.textContent=st.inventory.length;
+
+  var bonB=document.getElementById("navBonusBadge");
+  bonB.hidden=!dailyReady;
+
+  document.getElementById("liveStrip").innerHTML=LIVE_DROPS.map(function(d){
+    return'<div class="live-card"><div class="live-mult">'+d.m+'</div><div class="live-icon">'+d.ic+'</div><div class="live-val">'+d.v+' 💎</div></div>';
   }).join("");
+  tickEventTimers();
 }
 
 function nav(p){
   curPage=p;
+  confirmAction=null;
+  clearTimeout(confirmTimer);
   document.querySelectorAll(".nav button").forEach(function(b){
     var t=b.getAttribute("data-tab");
-    b.classList.toggle("active",t===p||((p==="bonus"||p==="rating")&&t==="home"));
+    b.classList.toggle("active",t===p);
   });
   document.getElementById("home").hidden=p!=="home";
   document.getElementById("page").hidden=p==="home";
@@ -273,253 +568,315 @@ function nav(p){
 }
 
 function render(p){
-  var el=document.getElementById("page"),v=isVip();
+  var el=document.getElementById("page");
+  var v=isVip();
   if(p==="games"){
-    el.innerHTML='<h1>🎰 Кейсы</h1><p class="sub">Испытай удачу в колесе фортуны</p><div class="grid">'+CASES.map(function(c){
-      return'<div class="case"><div><span class="tag">'+esc(c.theme)+'</span><div class="case-art">'+c.icon+'</div><h3>'+esc(c.title)+'</h3><p>'+c.items.length+' наград</p></div><div><div class="case-price">'+c.price+' 💎</div><button class="primary" data-open="'+c.id+'">Открыть</button><button class="preview-btn" data-prev="'+c.id+'">Содержимое</button></div></div>';
+    var exp=EVENT_END<=Date.now();
+    var limP=casePrice(LIMITED_CASE);
+    var limBtnText=exp?"Событие окончено":(v?"Открыть за "+limP+" 💎 (-15% VIP)":"Открыть за "+limP+" 💎");
+    var limHtml='<div class="event-card" style="margin-bottom:14px"><div class="snow-cap"></div><span class="top-pill-badge gold">⚡ ЭКСКЛЮЗИВ СОБЫТИЯ</span><div class="event-row"><div class="event-art">'+LIMITED_CASE.icon+'</div><div style="flex:1;min-width:0"><div class="timer-pill">⏳ <span data-event-timer>'+formatEventTime()+'</span></div><div class="event-title">'+esc(LIMITED_CASE.title)+'</div><p class="muted" style="margin:0;font-size:12px">Призы от 320 до 3 500 💎</p></div></div><div class="event-actions"><button class="gold-btn" style="flex:1" data-open="'+LIMITED_CASE.id+'" '+(exp?'disabled':'')+'>'+limBtnText+'</button><button data-prev="'+LIMITED_CASE.id+'">Содержимое</button></div></div>';
+
+    el.innerHTML='<button class="back" data-tab="home">← На главную</button><h1>🎄 Новогодние кейсы</h1><p class="sub">'+(v?'👑 Ваша VIP-скидка 15% применена ко всем кейсам':'Испытай удачу в зимнем колесе фортуны')+'</p>'+limHtml+'<div class="grid">'+CASES.map(function(c){
+      var finalP=casePrice(c);
+      var priceHtml=v
+        ?'<span class="vip-disc-pill">-15% VIP</span><div class="case-price"><span class="old-price">'+c.price+'</span>'+finalP+' 💎</div>'
+        :'<div class="case-price">'+finalP+' 💎</div>';
+      return'<div class="case"><div><span class="tag">'+esc(c.theme)+'</span><div class="case-art">'+c.icon+'</div><h3>'+esc(c.title)+'</h3><p>'+c.items.length+' наград</p></div><div>'+priceHtml+'<button class="primary" data-open="'+c.id+'">Открыть</button><button class="preview-btn" data-prev="'+c.id+'">Содержимое</button></div></div>';
     }).join("")+'</div>';
   }else if(p==="shop"){
-    el.innerHTML='<h1>🛒 Магазин</h1><p class="sub">Статусы, эмоции и аватары</p><div class="vip-card"><span class="vip-pill">👑 VIP НА '+VIP_DAYS+' ДНЕЙ</span><h2>Pixel VIP</h2>'+(v?'<div class="vip-status-box">✨ '+vipLeft()+'</div>':'')+'<ul class="vip-perks"><li>Золотая корона и рамка</li><li>VIP-аватары (👑, 🐉, ⚡)</li><li>+20% к продаже предметов</li></ul><button class="gold-btn" style="width:100%" id="buyVip">'+(v?'Продлить VIP — ':'Купить VIP — ')+VIP_COST+' 💎</button></div><div class="grid">'+SHOP.map(function(i){
+    el.innerHTML='<button class="back" data-tab="home">← На главную</button><h1>👑 Магазин</h1><p class="sub">VIP-статус, новогодние образы и аватары</p><div class="vip-card"><span class="vip-tag">VIP НА '+VIP_DAYS+' ДНЕЙ</span><h2 style="margin-top:6px">Pixel VIP</h2>'+(v?'<div style="color:#fde047;font-size:13px;font-weight:700;margin-bottom:6px">✨ '+vipLeft()+'</div>':'')+'<ul class="vip-perks"><li>Скидка <b>15%</b> на открытие всех кейсов</li><li><b>+20%</b> к стоимости продажи предметов</li><li>Золотая корона и VIP-аватары (👑, 🐉, ⚡)</li></ul><button class="gold-btn" style="width:100%" id="buyVip">'+(v?'Продлить VIP — ':'Купить VIP — ')+VIP_COST+' 💎</button></div><div class="grid">'+SHOP.map(function(i){
       var own=i.type==="av"&&st.ownedShop.indexOf(i.id)!==-1;
-      return'<div class="shop-card"><div><span class="tag">'+esc(i.theme)+'</span><div class="case-art">'+i.icon+'</div><h3>'+esc(i.title)+'</h3><p>'+esc(i.desc)+'</p></div><button class="shop-btn '+(own?'owned':'')+'" data-buy="'+i.id+'" '+(own?'disabled':'')+'>'+(own?'Куплено ✓':i.price+' 💎')+'</button></div>';
+      return'<div class="shop-card"><div><span class="tag">'+esc(i.theme)+'</span><div class="case-art">'+i.icon+'</div><h3>'+esc(i.title)+'</h3><p>'+esc(i.desc)+'</p></div><button class="shop-btn primary '+(own?'owned':'')+'" data-buy="'+i.id+'" '+(own?'disabled':'')+'>'+(own?'Куплено ✓':i.price+' 💎')+'</button></div>';
     }).join("")+'</div>';
   }else if(p==="donate"){
-    el.innerHTML='<h1>💎 Донат</h1><p class="sub">Пополнение баланса алмазов</p><div class="donate-banner"><div><h3>Продавец '+SELLER+'</h3><p class="muted" style="margin:2px 0 0">Быстрое зачисление</p></div><a href="'+DLINK+'" target="_blank" rel="noopener"><button class="cyan-btn">Написать</button></a></div><div class="grid">'+PACKS.map(function(k){
-      return'<div class="donate-card"><span class="tag">'+esc(k.lb)+'</span><div class="case-art">'+k.ic+'</div><div class="donate-amount">'+k.amt+' 💎</div><div class="donate-ask">'+k.pr+'</div><button class="donate-buy-btn" data-pack="'+k.id+'">Купить</button></div>';
-    }).join("")+'</div><div class="panel" style="margin-top:16px"><h3>🎟️ Промокод</h3><p class="muted">Например: PIXEL100, START50</p><div class="field-row"><input class="field" id="promoIn" placeholder="КОД"><button class="primary" id="promoBtn">Ввод</button></div></div>';
+    el.innerHTML='<button class="back" data-tab="home">← На главную</button><h1>💎 Пополнение</h1><p class="sub">Покупка алмазов и активация промокодов</p><div class="panel" style="display:flex;align-items:center;justify-content:space-between"><div><h3>Продавец '+SELLER+'</h3><p class="muted" style="margin:2px 0 0">Быстрое зачисление</p></div><a href="'+DLINK+'" target="_blank" rel="noopener"><button class="cyan-btn">Написать</button></a></div><div class="grid">'+PACKS.map(function(k){
+      return'<div class="donate-card"><span class="tag">'+esc(k.lb)+'</span><div class="case-art">'+k.ic+'</div><div style="font-size:20px;font-weight:900;margin:4px 0">'+k.amt+' 💎</div><div class="muted" style="margin-bottom:10px">'+k.pr+'</div><button class="cyan-btn" style="width:100%" data-pack="'+k.id+'">Купить</button></div>';
+    }).join("")+'</div><div class="panel" style="margin-top:14px"><h3>🎟️ Новогодний промокод</h3><p class="muted">Попробуй: NY2027, PIXEL100, START50</p><div class="field-row"><input class="field" id="promoIn" placeholder="ВВЕДИТЕ КОД"><button class="primary" id="promoBtn">Ок</button></div></div>';
   }else if(p==="bonus"){
     var cl=st.lastDailyDate===today();
-    el.innerHTML='<button class="back" data-tab="home">← В меню</button><h1>🎁 Бонусы</h1><p class="sub">Ежедневная награда и друзья</p><div class="daily-box"><div><h3>Бонус дня</h3><p class="muted" style="margin:2px 0 0">+'+DAILY_REWARD+' 💎 каждые 24ч</p></div><button class="primary" id="dailyBtn" '+(cl?'disabled':'')+'>'+(cl?'Получено ✓':'Забрать')+'</button></div><div class="panel"><h3>🤝 Реферальный код</h3><p class="muted">+'+REF_REWARD+' 💎 за друга</p><div class="field-row"><input class="field" id="refCodeInput" value="'+esc(st.refCode)+'" readonly><button class="primary" id="copyRef">Копировать</button></div><div class="ref-stats"><span>Друзей: <b>'+st.invitedCount+'</b></span><span>Бонус: <b>'+(st.invitedCount*REF_REWARD)+' 💎</b></span></div></div>';
+    el.innerHTML='<h1>🎁 Награды</h1><p class="sub">Ежедневный подарок и бонусы за друзей</p><div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h3>Подарок дня ❄️</h3><p class="muted" style="margin:2px 0 0">+'+DAILY_REWARD+' 💎 каждые 24 часа</p></div><button class="primary" id="dailyBtn" '+(cl?'disabled':'')+'>'+(cl?'Получено ✓':'Забрать')+'</button></div><div class="panel"><h3>🤝 Пригласить друга</h3><p class="muted">+'+REF_REWARD+' 💎 за каждого приглашённого</p><div class="field-row"><input class="field" id="refCodeInput" value="'+esc(st.refCode)+'" readonly><button class="primary" id="copyRef">Копировать</button></div><div style="display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--muted)"><span>Друзей: <b style="color:#fff">'+st.invitedCount+'</b></span><span>Бонус: <b style="color:#fff">'+(st.invitedCount*REF_REWARD)+' 💎</b></span></div></div>';
   }else if(p==="rating"){
     var list=BOTS.concat([{name:st.name+" (Вы)",av:st.avatar,sc:st.opened*100+st.earned,vip:v,me:true}]).sort(function(a,b){return b.sc-a.sc});
-    el.innerHTML='<button class="back" data-tab="home">← В меню</button><h1>🏆 Рейтинг</h1><p class="sub">Топ игроков</p><div class="panel">'+list.map(function(u,i){
-      return'<div class="leader '+(u.me?'is-me':'')+'"><div class="rank">#'+(i+1)+'</div><div class="leader-av">'+(u.vip?'<span class="av-crown">👑</span>':'')+u.av+'</div><div class="leader-name">'+esc(u.name)+(u.vip?' <span class="vip-tag">VIP</span>':'')+'</div><b>'+u.sc+'</b></div>';
+    el.innerHTML='<h1>👑 Лидеры</h1><p class="sub">Зимний топ игроков Pixel Store</p><div class="panel">'+list.map(function(u,i){
+      return'<div class="leader '+(u.me?'is-me':'')+'"><div style="width:26px;font-weight:800;color:var(--muted)">#'+(i+1)+'</div><div style="font-size:22px">'+u.av+'</div><div style="flex:1;font-weight:700;font-size:14px">'+esc(u.name)+(u.vip?' <span class="vip-tag">VIP</span>':'')+'</div><b>'+u.sc+'</b></div>';
     }).join("")+'</div>';
   }else if(p==="profile"){
-    var unl=BASE_AVATARS.concat(v?VIP_AVATARS:[]);
-    SHOP.forEach(function(it){if(it.type==="av"&&st.ownedShop.indexOf(it.id)!==-1)unl.push(it.av)});
-    el.innerHTML='<h1>👤 Профиль</h1><p class="sub">Персонаж и инвентарь</p><div class="stats"><div class="stat"><span class="muted">Кейсов</span><strong>'+st.opened+'</strong></div><div class="stat"><span class="muted">Предметов</span><strong>'+st.inventory.length+'</strong></div></div><div class="panel"><h3>Имя</h3><div class="field-row"><input class="field" id="nameIn" value="'+esc(st.name)+'" maxlength="20"><button class="primary" id="saveName">Ок</button></div><h3 style="margin-top:14px">Аватар</h3><div class="avatar-grid" style="margin-top:8px">'+ALL_AVATARS.map(function(av){
+    var unl=getUnlockedAvatars();
+    var restartLabel=confirmAction==="restart"?"Нажмите ещё раз для подтверждения":"Начать сначала";
+    var deleteLabel=confirmAction==="delete"?"Точно удалить аккаунт? Нажмите снова":"Удалить аккаунт";
+    el.innerHTML='<h1>🎒 Инвентарь и профиль</h1><p class="sub">Открыто кейсов: '+st.opened+' • Уровень '+(Math.floor(st.opened/PER_LVL)+1)+(v?' • <span style="color:#fde047">VIP активен</span>':'')+'</p><div class="panel"><h3>Имя игрока</h3><div class="field-row"><input class="field" id="nameIn" value="'+esc(st.name)+'" maxlength="20"><button class="primary" id="saveName">Сохранить</button></div><h3 style="margin-top:14px">Аватар</h3><div class="avatar-grid" style="margin-top:8px">'+ALL_AVATARS.map(function(av){
       var ok=unl.indexOf(av)!==-1,sel=st.avatar===av;
-      return'<button class="avatar-choice '+(sel?'selected ':'')+(v&&sel?'has-vip ':'')+(!ok?'locked':'')+'" data-av="'+av+'">'+av+'</button>';
-    }).join("")+'</div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>🎒 Инвентарь ('+st.inventory.length+')</h3>'+(st.inventory.length?'<button class="danger-btn" id="sellAll" style="padding:6px 10px;font-size:12px">Продать всё</button>':'')+'</div>'+(!st.inventory.length?'<div class="empty">Пусто</div>':st.inventory.map(function(it){
+      return'<button class="avatar-choice '+(sel?'selected ':'')+(!ok?'locked':'')+'" data-av="'+av+'">'+av+'</button>';
+    }).join("")+'</div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>Предметы ('+st.inventory.length+')</h3>'+(st.inventory.length?'<button class="danger-btn" id="sellAll" style="padding:6px 10px;font-size:12px">Продать всё</button>':'')+'</div>'+(!st.inventory.length?'<div class="muted" style="text-align:center;padding:16px 0">Инвентарь пока пуст</div>':st.inventory.map(function(it){
       return'<div class="item"><div class="item-art">'+it.icon+'</div><div class="item-info"><b>'+esc(it.name)+'</b><small>'+sPrice(it.value)+' 💎</small></div><button data-sell="'+it.uid+'">Продать</button></div>';
-    }).join(""))+'</div>';
+    }).join(""))+'</div><div class="panel"><h3>⚙️ Настройки</h3><div class="setting-row"><div class="setting-info"><b>Отключение снега</b><small>Убрать падающие снежинки с экрана</small></div><button class="switch '+(st.snowDisabled?'on':'')+'" id="toggleSnow" aria-label="Отключение снега"></button></div><div class="danger-zone"><button id="restartAccount">'+restartLabel+'</button><button class="danger-btn" id="deleteAccount">'+deleteLabel+'</button></div></div>';
   }
 }
 
 function openCase(id){
   if(spinning)return;
-  var c=CASES.find(function(x){return x.id===id});if(!c)return;
-  if(st.diamonds<c.price)return toast("Недостаточно алмазов 💎");
-  st.diamonds-=c.price;st.opened+=1;
-  var tot=c.items.reduce(function(a,b){return a+b.w},0),r=Math.random()*tot,win=0;
-  for(var i=0;i<c.items.length;i++){r-=c.items[i].w;if(r<=0){win=i;break}}
-  var won=c.items[win],uid="it_"+Date.now()+"_"+Math.floor(Math.random()*999);
-  st.inventory.unshift({uid:uid,name:won.name,icon:won.icon,value:won.value});
-  lastUid=uid;save();updateHome();
-  var disc=document.getElementById("wheelDisc"),sBtn=document.getElementById("wheelSellBtn"),cBtn=document.getElementById("wheelCloseBtn");
-  sBtn.removeAttribute("data-open-now");
-  cBtn.textContent="В инвентарь";
-  document.getElementById("wheelCaseTheme").textContent=c.theme;
-  document.getElementById("wheelCaseTitle").textContent=c.title;
-  document.getElementById("wheelHub").textContent=c.icon;
-  var pos=[{t:"24%",l:"68%"},{t:"68%",l:"68%"},{t:"68%",l:"32%"},{t:"24%",l:"32%"}];
-  disc.innerHTML=c.items.map(function(it,idx){
-    return'<div class="wheel-sector" style="top:'+pos[idx].t+';left:'+pos[idx].l+'"><div class="wheel-sector-icon">'+it.icon+'</div><div class="wheel-sector-price">'+it.value+' 💎</div></div>';
-  }).join("");
-  document.getElementById("wheelResult").innerHTML='<span class="muted">Крутим барабан...</span>';
-  sBtn.disabled=true;cBtn.disabled=true;
-  document.getElementById("wheelModal").hidden=false;
+  var c=ALL_CASES.find(function(x){return x.id===id});
+  if(!c)return;
+  if(c.limited&&EVENT_END<=Date.now())return toast("Время новогоднего события истекло ⏳");
+  var cost=casePrice(c);
+  if(st.diamonds<cost)return toast("Недостаточно алмазов 💎");
 
-  spinning=true;
-  var targetDeg=360-(win*90+45);
-  var mod=((rot%360)+360)%360;
-  var delta=(targetDeg-mod+360)%360;
-  rot+=1440+delta;
-
-  disc.style.transition="none";
-  disc.getBoundingClientRect();
-  disc.style.transition="transform 3.4s cubic-bezier(.15,.85,.2,1)";
-  disc.style.transform="rotate("+rot+"deg)";
-
-  setTimeout(function(){
-    spinning=false;
-    sBtn.disabled=false;
-    cBtn.disabled=false;
-    var price=sPrice(won.value);
-    sBtn.textContent="Продать за "+price+" 💎";
-    document.getElementById("wheelResult").innerHTML='<span class="muted">Ваш выигрыш:</span><div class="wheel-result-name">'+won.icon+" "+esc(won.name)+" (+"+price+" 💎)</div>";
-    if(curPage==="profile")render("profile");
-  },3450);
-}
-
-function showPreview(id){
-  if(spinning)return;
-  var c=CASES.find(function(x){return x.id===id});if(!c)return;
+  st.diamonds-=cost;
+  st.opened+=1;
   var tot=c.items.reduce(function(a,b){return a+b.w},0);
-  var disc=document.getElementById("wheelDisc"),sBtn=document.getElementById("wheelSellBtn"),cBtn=document.getElementById("wheelCloseBtn");
-  document.getElementById("wheelCaseTheme").textContent=c.theme+" • Содержимое";
+  var r=Math.random()*tot;
+  var win=0;
+  for(var i=0;i<c.items.length;i++){
+    r-=c.items[i].w;
+    if(r<=0){win=i;break;}
+  }
+  var won=c.items[win];
+  var uid="it_"+Date.now()+"_"+Math.floor(Math.random()*999);
+  st.inventory.unshift({uid:uid,name:won.name,icon:won.icon,value:won.value});
+  lastUid=uid;
+  save();
+  updateHome();
+
+  var disc=document.getElementById("wheelDisc");
+  var res=document.getElementById("wheelResult");
+  var sellBtn=document.getElementById("wheelSellBtn");
+  var closeBtn=document.getElementById("wheelCloseBtn");
+  var modal=document.getElementById("wheelModal");
+
+  document.getElementById("wheelCaseTheme").textContent=c.theme+(isVip()?" • VIP -15%":"");
   document.getElementById("wheelCaseTitle").textContent=c.title;
   document.getElementById("wheelHub").textContent=c.icon;
-  var pos=[{t:"24%",l:"68%"},{t:"68%",l:"68%"},{t:"68%",l:"32%"},{t:"24%",l:"32%"}];
-  disc.style.transition="none";
-  disc.style.transform="rotate(0deg)";
-  rot=0;
+
+  var coords=[{l:68,t:32},{l:68,t:68},{l:32,t:68},{l:32,t:32}];
   disc.innerHTML=c.items.map(function(it,idx){
-    var ch=Math.round(it.w/tot*100);
-    return'<div class="wheel-sector" style="top:'+pos[idx].t+';left:'+pos[idx].l+'"><div class="wheel-sector-icon">'+it.icon+'</div><div class="wheel-sector-price">'+it.value+' 💎 ('+ch+'%)</div></div>';
-  }).join("");
-  document.getElementById("wheelResult").innerHTML=c.items.map(function(it){
-    return'<div style="font-size:12px;display:flex;justify-content:space-between"><span>'+it.icon+' '+esc(it.name)+'</span><b>'+it.value+' 💎</b></div>';
-  }).join("");
-  lastUid=null;
-  sBtn.disabled=false;cBtn.disabled=false;
-  sBtn.textContent="Открыть за "+c.price+" 💎";
-  sBtn.setAttribute("data-open-now",c.id);
-  cBtn.textContent="Закрыть";
-  document.getElementById("wheelModal").hidden=false;
+    return'<div class="
+Используйте код с осторожностью.
+wheel-sector" style="left:'+coords[idx].l+'%;top:'+coords[idx].t+'%">'+it.icon+''+it.value+' 💎';
+}).join("");
+spinning=true;
+sellBtn.disabled=true;
+closeBtn.disabled=true;
+sellBtn.textContent="Крутим...";
+res.innerHTML='Колесо вращается...';
+modal.hidden=false;
+var targetAngle=360-(win*90+45);
+var currentMod=((rot%360)+360)%360;
+var delta=(targetAngle-currentMod+360)%360;
+rot+=1800+delta;
+disc.style.transition="none";
+disc.offsetHeight;
+disc.style.transition="transform 3.5s cubic-bezier(0.15, 0.85, 0.25, 1)";
+disc.style.transform="rotate("+rot+"deg)";
+setTimeout(function(){
+spinning=false;
+sellBtn.disabled=false;
+closeBtn.disabled=false;
+var sv=sPrice(won.value);
+sellBtn.textContent="Продать за "+sv+" 💎";
+res.innerHTML='Выпал подарок:'+won.icon+' '+esc(won.name)+'';
+toast("Выпало: "+won.name+"!");
+},3550);
 }
-
-function sellItem(uid){
-  var idx=st.inventory.findIndex(function(x){return x.uid===uid});
-  if(idx===-1)return false;
-  var it=st.inventory[idx],price=sPrice(it.value);
-  st.inventory.splice(idx,1);
-  st.diamonds+=price;st.sold+=1;st.earned+=price;
-  save();updateHome();
-  toast("Продано: +"+price+" 💎");
-  return true;
+function previewCase(id){
+var c=ALL_CASES.find(function(x){return x.id===id});
+if(!c)return;
+toast(c.items.map(function(it){return it.icon+" "+it.name+" ("+it.value+" 💎)"}).join(" • "));
 }
-
+function armConfirm(type){
+confirmAction=type;
+clearTimeout(confirmTimer);
+render("profile");
+confirmTimer=setTimeout(function(){
+confirmAction=null;
+if(curPage==="profile")render("profile");
+},3500);
+}
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-tab],[data-page],[data-open],[data-prev],[data-buy],[data-pack],[data-av],[data-sell],#buyVip,#promoBtn,#dailyBtn,#copyRef,#saveName,#sellAll,#wheelSellBtn,#wheelCloseBtn");
-  if(!t)return;
-
-  if(t.hasAttribute("data-tab"))return nav(t.getAttribute("data-tab"));
-  if(t.hasAttribute("data-page"))return nav(t.getAttribute("data-page"));
-  if(t.hasAttribute("data-open"))return openCase(t.getAttribute("data-open"));
-  if(t.hasAttribute("data-prev"))return showPreview(t.getAttribute("data-prev"));
-
-  if(t.id==="wheelSellBtn"){
-    if(spinning)return;
-    var openId=t.getAttribute("data-open-now");
-    if(openId)return openCase(openId);
-    if(lastUid&&sellItem(lastUid)){
-      lastUid=null;
-      document.getElementById("wheelModal").hidden=true;
-      if(curPage==="profile")render("profile");
-    }
-    return;
-  }
-
-  if(t.id==="wheelCloseBtn"){
-    if(spinning)return;
-    document.getElementById("wheelModal").hidden=true;
-    if(lastUid)toast("Предмет в инвентаре 🎒");
-    lastUid=null;
-    if(curPage==="profile")render("profile");
-    return;
-  }
-
-  if(t.id==="buyVip"){
-    if(st.diamonds<VIP_COST)return toast("Недостаточно алмазов 💎");
-    st.diamonds-=VIP_COST;
-    st.vipUntil=Math.max(st.vipUntil,Date.now())+VIP_MS;
-    save();updateHome();render("shop");
-    return toast("👑 VIP активирован на "+VIP_DAYS+" дней!");
-  }
-
-  if(t.hasAttribute("data-buy")){
-    var item=SHOP.find(function(x){return x.id===t.getAttribute("data-buy")});
-    if(!item)return;
-    if(item.type==="av"&&st.ownedShop.indexOf(item.id)!==-1)return;
-    if(st.diamonds<item.price)return toast("Недостаточно алмазов 💎");
-    st.diamonds-=item.price;
-    if(item.type==="av"){
-      st.ownedShop.push(item.id);
-      st.avatar=item.av;
-    }else{
-      st.inventory.unshift({uid:"it_"+Date.now()+"_"+Math.floor(Math.random()*999),name:item.title,icon:item.icon,value:item.val});
-    }
-    save();updateHome();render("shop");
-    return toast("Куплено: "+item.title);
-  }
-
-  if(t.hasAttribute("data-pack")){
-    var pk=PACKS.find(function(x){return x.id===t.getAttribute("data-pack")});
-    if(!pk)return;
-    toast("Напишите "+SELLER+" для покупки "+pk.amt+" 💎 ("+pk.pr+")");
-    window.open(DLINK,"_blank");
-    return;
-  }
-
-  if(t.id==="promoBtn"){
-    var inp=document.getElementById("promoIn");
-    var code=(inp.value||"").trim().toUpperCase();
-    if(!code)return toast("Введите промокод");
-    if(st.usedCodes.indexOf(code)!==-1)return toast("Промокод уже использован");
-    if(!PROMO_CODES[code])return toast("Неверный промокод");
-    var bonus=PROMO_CODES[code];
-    st.usedCodes.push(code);
-    st.diamonds+=bonus;
-    save();updateHome();
-    inp.value="";
-    return toast("Промокод активирован: +"+bonus+" 💎");
-  }
-
-  if(t.id==="dailyBtn"){
-    if(st.lastDailyDate===today())return toast("Сегодня уже получено");
-    st.lastDailyDate=today();
-    st.diamonds+=DAILY_REWARD;
-    save();updateHome();render("bonus");
-    return toast("Бонус дня: +"+DAILY_REWARD+" 💎");
-  }
-
-  if(t.id==="copyRef"){
-    var refEl=document.getElementById("refCodeInput");
-    if(refEl){refEl.select();refEl.setSelectionRange(0,99);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(st.refCode).catch(function(){document.execCommand("copy");});
-    }else{
-      try{document.execCommand("copy");}catch(err){}
-    }
-    return toast("Код скопирован: "+st.refCode);
-  }
-
-  if(t.id==="saveName"){
-    var val=(document.getElementById("nameIn").value||"").trim();
-    if(!val)return toast("Введите имя");
-    st.name=val.slice(0,20);
-    save();updateHome();render("profile");
-    return toast("Имя сохранено ✓");
-  }
-
-  if(t.hasAttribute("data-av")){
-    var av=t.getAttribute("data-av");
-    if(t.classList.contains("locked"))return toast("Аватар закрыт 🔒");
-    st.avatar=av;
-    save();updateHome();render("profile");
-    return toast("Аватар обновлён "+av);
-  }
-
-  if(t.hasAttribute("data-sell")){
-    if(sellItem(t.getAttribute("data-sell")))render("profile");
-    return;
-  }
-
-  if(t.id==="sellAll"){
-    if(!st.inventory.length)return;
-    var sum=st.inventory.reduce(function(acc,it){return acc+sPrice(it.value)},0);
-    var cnt=st.inventory.length;
-    st.inventory=[];
-    st.diamonds+=sum;st.sold+=cnt;st.earned+=sum;
-    save();updateHome();render("profile");
-    return toast("Продано "+cnt+" предм. за "+sum+" 💎");
-  }
-});
-
+var target=e.target&&e.target.nodeType===1?e.target:e.target.parentElement;
+if(!target)return;
+if(spinning)return;
+var tabBtn=target.closest("[data-tab]");
+if(tabBtn){nav(tabBtn.getAttribute("data-tab"));return;}
+var pageBtn=target.closest("[data-page]");
+if(pageBtn){nav(pageBtn.getAttribute("data-page"));return;}
+var openBtn=target.closest("[data-open]");
+if(openBtn){openCase(openBtn.getAttribute("data-open"));return;}
+var prevBtn=target.closest("[data-prev]");
+if(prevBtn){previewCase(prevBtn.getAttribute("data-prev"));return;}
+if(target.id==="toggleSnow"){
+st.snowDisabled=!st.snowDisabled;
+save();
+applySnow();
+render("profile");
+toast(st.snowDisabled?"Снег отключён":"Снег включён ❄️");
+return;
+}
+if(target.id==="restartAccount"){
+if(confirmAction!=="restart")return armConfirm("restart");
+confirmAction=null;
+clearTimeout(confirmTimer);
+var savedName=st.name;
+var savedSnow=st.snowDisabled;
+st=Object.assign({},def,{name:savedName,snowDisabled:savedSnow,refCode:genRef()});
+save();
+applySnow();
 updateHome();
-</script>
-</body>
-</html>
-
+render("profile");
+toast("Игра начата сначала 🔄");
+return;
+}
+if(target.id==="deleteAccount"){
+if(confirmAction!=="delete")return armConfirm("delete");
+confirmAction=null;
+clearTimeout(confirmTimer);
+try{localStorage.removeItem(KEY)}catch(err){}
+st=Object.assign({},def,{refCode:genRef()});
+applySnow();
+nav("home");
+toast("Аккаунт удалён");
+return;
+}
+if(target.id==="buyVip"){
+if(st.diamonds<VIP_COST)return toast("Недостаточно алмазов 💎");
+st.diamonds-=VIP_COST;
+st.vipUntil=Math.max(Date.now(),st.vipUntil)+VIP_MS;
+save();
+updateHome();
+render("shop");
+toast("VIP активирован! Скидка 15% на кейсы активна 👑");
+return;
+}
+var buyBtn=target.closest("[data-buy]");
+if(buyBtn){
+var item=SHOP.find(function(x){return x.id===buyBtn.getAttribute("data-buy")});
+if(!item)return;
+if(item.type==="av"&&st.ownedShop.indexOf(item.id)!==-1)return;
+if(st.diamonds<item.price)return toast("Недостаточно алмазов 💎");
+st.diamonds-=item.price;
+if(item.type==="av"){
+st.ownedShop.push(item.id);
+st.avatar=item.av;
+toast("Аватар "+item.av+" куплен и установлен!");
+}else{
+st.inventory.unshift({uid:"it_"+Date.now()+"_"+Math.floor(Math.random()*999),name:item.title,icon:item.icon,value:item.val});
+toast("Предмет добавлен в инвентарь!");
+}
+save();
+updateHome();
+render("shop");
+return;
+}
+var packBtn=target.closest("[data-pack]");
+if(packBtn){
+var pk=PACKS.find(function(x){return x.id===packBtn.getAttribute("data-pack")});
+if(pk)toast("Напишите "+SELLER+" для покупки "+pk.amt+" 💎 ("+pk.pr+")");
+return;
+}
+if(target.id==="promoBtn"){
+var inp=document.getElementById("promoIn");
+var code=(inp.value||"").trim().toUpperCase();
+if(!code)return toast("Введите промокод");
+if(st.usedCodes.indexOf(code)!==-1)return toast("Промокод уже активирован");
+if(!PROMO_CODES[code])return toast("Неверный промокод");
+st.usedCodes.push(code);
+st.diamonds+=PROMO_CODES[code];
+inp.value="";
+save();
+updateHome();
+toast("Промокод активирован: +"+PROMO_CODES[code]+" 💎");
+return;
+}
+if(target.id==="dailyBtn"){
+if(st.lastDailyDate===today())return;
+st.lastDailyDate=today();
+st.diamonds+=DAILY_REWARD;
+save();
+updateHome();
+render("bonus");
+toast("Получен подарок дня: +"+DAILY_REWARD+" 💎");
+return;
+}
+if(target.id==="copyRef"){
+var rInp=document.getElementById("refCodeInput");
+if(navigator.clipboard)navigator.clipboard.writeText(rInp.value);
+toast("Код "+rInp.value+" скопирован!");
+return;
+}
+if(target.id==="saveName"){
+var nInp=document.getElementById("nameIn");
+var val=(nInp.value||"").trim();
+if(!val)return toast("Имя не может быть пустым");
+st.name=val;
+save();
+updateHome();
+toast("Имя сохранено ✓");
+return;
+}
+var avBtn=target.closest("[data-av]");
+if(avBtn){
+if(avBtn.classList.contains("locked"))return toast("Аватар закрыт (нужен VIP или покупка)");
+st.avatar=avBtn.getAttribute("data-av");
+save();
+updateHome();
+render("profile");
+toast("Аватар обновлён!");
+return;
+}
+var sellItemBtn=target.closest("[data-sell]");
+if(sellItemBtn){
+var uid=sellItemBtn.getAttribute("data-sell");
+var idx=st.inventory.findIndex(function(x){return x.uid===uid});
+if(idx===-1)return;
+var gain=sPrice(st.inventory[idx].value);
+st.inventory.splice(idx,1);
+st.diamonds+=gain;
+st.sold+=1;
+st.earned+=gain;
+save();
+updateHome();
+render("profile");
+toast("Продано за "+gain+" 💎");
+return;
+}
+if(target.id==="sellAll"){
+if(!st.inventory.length)return;
+var totalGain=st.inventory.reduce(function(acc,it){return acc+sPrice(it.value)},0);
+st.sold+=st.inventory.length;
+st.earned+=totalGain;
+st.diamonds+=totalGain;
+st.inventory=[];
+save();
+updateHome();
+render("profile");
+toast("Всё продано за "+totalGain+" 💎");
+return;
+}
+if(target.id==="wheelSellBtn"){
+if(!lastUid)return;
+var wIdx=st.inventory.findIndex(function(x){return x.uid===lastUid});
+if(wIdx!==-1){
+var wGain=sPrice(st.inventory[wIdx].value);
+st.inventory.splice(wIdx,1);
+st.diamonds+=wGain;
+st.sold+=1;
+st.earned+=wGain;
+save();
+updateHome();
+if(curPage!=="home")render(curPage);
+toast("Продано за "+wGain+" 💎");
+}
+lastUid=null;
+document.getElementById("wheelModal").hidden=true;
+return;
+}
+if(target.id==="wheelCloseBtn"){
+lastUid=null;
+document.getElementById("wheelModal").hidden=true;
+if(curPage!=="home")render(curPage);
+return;
+}
+});
+initSnow();
+applySnow();
+updateHome();
+setInterval(tickEventTimers,1000);
